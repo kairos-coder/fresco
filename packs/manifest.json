@@ -5630,5 +5630,105 @@
  "sets/kewaqu/1000008305f.webp": {
   "sha256": "3dc2b624c54088ee10fcc870a92c8b75cf0bfa5e3a9c688f31322f0a8a1070df",
   "bytes": 199244
+ },
+ "sets/pick-a-card/athena-1.webp": {
+  "sha256": "b859610f7d5e299db0372bc9565fdd51fa6a7ecee63a6c52aa9e83cfafcd22bb",
+  "bytes": 183026
+ },
+ "sets/pick-a-card/athena-2.webp": {
+  "sha256": "9a4591e077ca90447b770ceb38156cd074358570bf3e743c49c0fd396959a9e4",
+  "bytes": 185566
+ },
+ "sets/pick-a-card/athena-3.webp": {
+  "sha256": "7cbc351788754c6e0157da738730afa9a22d903b45c9b0be8ca11a7c78469416",
+  "bytes": 182174
+ },
+ "sets/pick-a-card/athena-4.webp": {
+  "sha256": "68643617c2c4bb6464d8f7d5aecb6a417fc6ac057a3b645d934c596d56ab51d9",
+  "bytes": 185254
+ },
+ "sets/pick-a-card/athena-draw-grid.webp": {
+  "sha256": "528652e55bfc1adc69daafdfbc86fbc846de660c5cc32273a2ae2c98c95a3340",
+  "bytes": 712494
+ },
+ "sets/pick-a-card/card-backs-1.webp": {
+  "sha256": "589fbf7ea7a312920287454b8d6b8a7084ed959d14221a5e53c545469fb5ca02",
+  "bytes": 176622
+ },
+ "sets/pick-a-card/card-backs-2.webp": {
+  "sha256": "38c0b4e5be722f75767064a590297640328ffedd617019ff0578e5833b9021f0",
+  "bytes": 177546
+ },
+ "sets/pick-a-card/card-backs-3.webp": {
+  "sha256": "028a78d1469ffbdcc7f120ec8d6ece1697ebb2e77e75812b6f62ca141ae9b35f",
+  "bytes": 177808
+ },
+ "sets/pick-a-card/card-backs-4.webp": {
+  "sha256": "46c026fb6202446972b952f955d0870ff829e50035d894da573c6e11854faa0a",
+  "bytes": 181456
+ },
+ "sets/pick-a-card/card-backs-lantern-grid.webp": {
+  "sha256": "160e14cb403ea91994d366764f3a83902b1b9ea227cdb34eb33cad3b33c4ee93",
+  "bytes": 722065
+ },
+ "sets/pick-a-card/card-flip-aurora-grid.webp": {
+  "sha256": "afaab3bfcf3c8b9687dd445c99016bb51ebce2f9f419136a3cdf6424b246ed09",
+  "bytes": 529931
+ },
+ "sets/pick-a-card/flip-1.webp": {
+  "sha256": "41a13f5e4c72a8961d203ad89bc0fa8415313b4b6cc5a228b9c5c797394ae1e8",
+  "bytes": 97310
+ },
+ "sets/pick-a-card/flip-2.webp": {
+  "sha256": "4e3a4903bca062a9ee061d532b90e077d4447e9a0064e1fa572215a8a4c6f680",
+  "bytes": 126464
+ },
+ "sets/pick-a-card/flip-3.webp": {
+  "sha256": "ac7c670591c392a83d917ee9a99a434b88d29c2ea44aef752b7d7c97e4e3373e",
+  "bytes": 127634
+ },
+ "sets/pick-a-card/flip-4.webp": {
+  "sha256": "7f8ac64e1d58e61db372d6c5a1bd2c925061e6a7ccec9f31aecc7e51f6afa2db",
+  "bytes": 141204
+ },
+ "sets/pick-a-card/hades-hestia-1.webp": {
+  "sha256": "58773db60a2f75174fbafcd9a07e851548e4997123d86f6cdd525e3700121287",
+  "bytes": 159438
+ },
+ "sets/pick-a-card/hades-hestia-2.webp": {
+  "sha256": "f4809eb3735e0dd35f1fea76cf919502127fcdf62db4394e2a91de6a894cef7b",
+  "bytes": 161942
+ },
+ "sets/pick-a-card/hades-hestia-3.webp": {
+  "sha256": "b730651aad2de8827d9ee81f6ef33c3df4e702f59c11556595d74c4078b1c99d",
+  "bytes": 163642
+ },
+ "sets/pick-a-card/hades-hestia-4.webp": {
+  "sha256": "431a43d6fb442f506ca648cca490ad224cda585a5bd13bb5a1bd1a8ef11bdc4b",
+  "bytes": 160912
+ },
+ "sets/pick-a-card/hades-hestia-pick-grid.webp": {
+  "sha256": "f244f810f0bec07c7771dbc24d9acc82de0db886e0f0aa3cd78700165776a6d7",
+  "bytes": 682200
+ },
+ "sets/pick-a-card/observatory-1.webp": {
+  "sha256": "0dc214f3c2b28970f4389130b472b428897c41340f3e452a80ef5f8fbfa4247b",
+  "bytes": 155212
+ },
+ "sets/pick-a-card/observatory-2.webp": {
+  "sha256": "0d7c32aacfeda11bd2f3943968e417db238bae7bdc718fe8e64105188c88ffc8",
+  "bytes": 158056
+ },
+ "sets/pick-a-card/observatory-3.webp": {
+  "sha256": "8e647bcf1ce48d57b8561d15f6a7cb257af5da5a999dc5f0d7bf5906df733f2e",
+  "bytes": 156556
+ },
+ "sets/pick-a-card/observatory-4.webp": {
+  "sha256": "b482929309e1a30890725e145a3739320ac2d33cb95871259afefec03203ba0a",
+  "bytes": 161726
+ },
+ "sets/pick-a-card/observatory-keeper-grid.webp": {
+  "sha256": "1a4854ca6ab93e4349ceb1fbfa1bf08d9f7f831ab4d90d421870423e3ae849d2",
+  "bytes": 638986
  }
 }

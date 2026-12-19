@@ -1,10 +1,10 @@
 {
- "note": "2026-12-18 dump still finishing at clone time: 19/30 YouTube linked, 11 pending (v1s, serpent masters/phone, nested, plain v2, gameplay, first draft). No mp4s in repo.",
+ "note": "2026-12-18 YouTube dump COMPLETE 30/30 public @Digital_Divination. TikTok best six + pick-a-card cascade below. No mp4s in repo.",
  "youtube": {
-  "THE HUNGER THAT NEVER THAWS \u2014 Livia's Cut": "https://youtube.com/shorts/dDgqIoSKkE0",
-  "KEWAQU: The Ice That Wouldn't Thaw \u2014 Daedalus's Cut": "https://youtube.com/shorts/UxUhlj3ZwhE",
-  "KEWAQU: The Ice That Refuses to Thaw \u2014 Calliope's Cut": "https://youtube.com/shorts/xLTPmlrsg14",
-  "NOT ALL RIVERS HAVE GOLDEN AXES \u2014 Hermes": "https://youtube.com/shorts/yoYEQNI0GL4",
+  "THE HUNGER THAT NEVER THAWS — Livia's Cut": "https://youtube.com/shorts/dDgqIoSKkE0",
+  "KEWAQU: The Ice That Wouldn't Thaw — Daedalus's Cut": "https://youtube.com/shorts/UxUhlj3ZwhE",
+  "KEWAQU: The Ice That Refuses to Thaw — Calliope's Cut": "https://youtube.com/shorts/xLTPmlrsg14",
+  "NOT ALL RIVERS HAVE GOLDEN AXES — Hermes": "https://youtube.com/shorts/yoYEQNI0GL4",
   "Hermes and the Woodcutter v4": "https://youtube.com/shorts/-idZH3XwQMI",
   "Dionysus and Pentheus v4": "https://youtube.com/shorts/kgzroCuTxFw",
   "Aphrodite and Adonis v4": "https://youtube.com/shorts/gHFGbMqQPYg",
@@ -18,8 +18,19 @@
   "Dionysus and Pentheus v2": "https://youtube.com/shorts/QmOsYCmDLkc",
   "Aphrodite and Adonis v2": "https://youtube.com/shorts/Khkm9f063Yg",
   "Artemis and Actaeon v2": "https://youtube.com/shorts/qsUL0qvhK_E",
-  "Mategwas and the Otter \u2014 Aurora Loop": "https://youtube.com/shorts/NXSA-Naw_rM",
-  "Spiral Hare \u2014 Kewaqu": "https://youtube.com/shorts/-4hKm2yRll8"
+  "Mategwas and the Otter — Aurora Loop": "https://youtube.com/shorts/NXSA-Naw_rM",
+  "Spiral Hare — Kewaqu": "https://youtube.com/shorts/-4hKm2yRll8",
+  "Abenaki Ice Giant — First Draft (Weird Cut)": "https://youtube.com/shorts/P_jRd3dyjzQ",
+  "Hermes and the Woodcutter v1": "https://youtube.com/shorts/0TaBs9vbgMs",
+  "Dionysus and Pentheus v1": "https://youtube.com/shorts/V4WNfiDSoBI",
+  "Aphrodite and Adonis v1": "https://youtube.com/shorts/7YpbVYuErd8",
+  "Artemis and Actaeon v1": "https://youtube.com/shorts/YVlUJmicvD8",
+  "Kewaqu Mategwas Serpent Mash v2 (Phone)": "https://youtube.com/shorts/ZMjgV0Jw1GE",
+  "Kewaqu Mategwas Serpent Mash v2 (Master)": "https://youtube.com/shorts/d2ycOAg52-E",
+  "Kewaqu Nested Zoom Serpent (Rejected Cut)": "https://youtube.com/shorts/1FLigUp2yVs",
+  "SUMMON THE SERPENT — Kewaqu Mash (Phone)": "https://youtube.com/shorts/iw5v1jKoK58",
+  "SUMMON THE SERPENT — Kewaqu Mash (Master)": "https://youtube.com/shorts/gCmU3aiSdgE",
+  "Pugna Olympi Gameplay — OptiPlex Capture": "https://youtube.com/shorts/qXwdQH3SZQo"
  },
  "tiktok": {
   "NOT ALL RIVERS HAVE GOLDEN AXES": "https://www.tiktok.com/@ealdforn_author/video/7720804522204876063",
@@ -28,5 +39,28 @@
   "THE HUNGER THAT NEVER THAWS": "https://www.tiktok.com/@ealdforn_author/video/7720805978878250271",
   "Spiral Hare": "https://www.tiktok.com/@ealdforn_author/video/7720806464524127519",
   "Pugna Olympi gameplay": "https://www.tiktok.com/@ealdforn_author/video/7720807154243947807"
+ },
+ "pick_a_card": {
+  "facebook": {
+   "Love": "https://facebook.com/reel/2663316314135541/",
+   "Work": "https://facebook.com/reel/1131023999931954/",
+   "Draw": "https://facebook.com/reel/1516590090383592/",
+   "Daily": "https://facebook.com/reel/29932487699702825/",
+   "Deep": "https://facebook.com/reel/1779681466979039/"
+  },
+  "tiktok": {
+   "Love": "https://www.tiktok.com/@ealdforn_author/video/7720824127187111198",
+   "Work": "https://www.tiktok.com/@ealdforn_author/video/7720824638841851167",
+   "Draw": "https://www.tiktok.com/@ealdforn_author/video/7720825043613322527",
+   "Daily": "https://www.tiktok.com/@ealdforn_author/video/7720825402695929118",
+   "Deep": "https://www.tiktok.com/@ealdforn_author/video/7720825788106329374"
+  },
+  "youtube": {
+   "Love": "https://youtube.com/shorts/rwsdFdas90Y",
+   "Work": "https://youtube.com/shorts/VtZZySPm04c",
+   "Draw": "https://youtube.com/shorts/M4_y6jRD4sc",
+   "Daily": "https://youtube.com/shorts/fKaLZxxpMRI",
+   "Deep": "https://youtube.com/shorts/ww04NuEuJ3E"
+  }
  }
 }
