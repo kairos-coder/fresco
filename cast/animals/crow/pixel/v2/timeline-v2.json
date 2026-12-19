@@ -1,0 +1,123 @@
+{
+ "title": "Crow pixel v2 \u2014 face sharpen + transitions, 20s",
+ "duration": 20.0,
+ "fps": 24,
+ "grid": [
+  72,
+  128
+ ],
+ "segments": [
+  {
+   "poses": [
+    "fly-up",
+    "fly-down",
+    "fly-up",
+    "fly-down",
+    "fly-up",
+    "fly-down"
+   ],
+   "seconds": 2.4,
+   "caption": "A crow flew through the winter night,",
+   "effect": "flap-slide",
+   "start": 0.0
+  },
+  {
+   "poses": [
+    "landing"
+   ],
+   "seconds": 1.2,
+   "caption": "and landed on the snowy branch.",
+   "effect": "slide-down",
+   "start": 2.4
+  },
+  {
+   "poses": [
+    "perch-holds"
+   ],
+   "seconds": 2.6,
+   "caption": "She held her stolen cheese up to the moon.",
+   "effect": "zoom-in",
+   "start": 3.5999999999999996
+  },
+  {
+   "poses": [
+    "preen",
+    "perch-holds",
+    "preen",
+    "perch-holds"
+   ],
+   "seconds": 2.4,
+   "caption": "She preened, and nibbled, and glowed with pride.",
+   "effect": "bob",
+   "start": 6.199999999999999
+  },
+  {
+   "poses": [
+    "perch-holds"
+   ],
+   "seconds": 2.2,
+   "caption": "\"What a voice you must have!\" said the fox below.",
+   "effect": "zoom-in",
+   "start": 8.6
+  },
+  {
+   "poses": [
+    "caw"
+   ],
+   "seconds": 2.4,
+   "caption": "So the crow opened her beak \u2014 and cawed!",
+   "effect": "zoom-pulse",
+   "start": 10.8
+  },
+  {
+   "poses": [
+    "drops"
+   ],
+   "seconds": 2.8,
+   "caption": "Down fell the cheese, into the snow.",
+   "effect": "zoom-low",
+   "start": 13.200000000000001
+  },
+  {
+   "poses": [
+    "dejected"
+   ],
+   "seconds": 4.0,
+   "caption": "Flattery is not a friend.",
+   "effect": "zoom-out",
+   "start": 16.0
+  }
+ ],
+ "transitions": "Bayer pixel dissolve 0.36s between segments; flap hard cuts; slide-in/down; stepwise zoom holds; snow overlay; moon glow pulse. No alpha crossfade.",
+ "face": "head-ROI contrast1.38/sharp2.4/color1.35 pre-quantize; amber eye+glint and slate beak accent pixels post; cheese saturation2.3 + gold accent recolor",
+ "eye_frac": {
+  "fly-up": [
+   0.67,
+   0.357
+  ],
+  "fly-down": [
+   0.726,
+   0.327
+  ],
+  "landing": [
+   0.702,
+   0.494
+  ],
+  "perch-holds": [
+   0.666,
+   0.317
+  ],
+  "preen": [
+   0.698,
+   0.37
+  ],
+  "caw": [
+   0.57,
+   0.329
+  ],
+  "drops": [
+   0.828,
+   0.476
+  ]
+ }
+}
