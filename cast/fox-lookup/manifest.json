@@ -1,0 +1,190 @@
+{
+ "frame_w": 88,
+ "frame_h": 80,
+ "baseline": 77,
+ "anchor": [
+  44,
+  77
+ ],
+ "facing": "right",
+ "sequence": [
+  {
+   "frame": 0,
+   "hold": 1.0
+  },
+  {
+   "frame": 1,
+   "hold": 1.0
+  },
+  {
+   "frame": 2,
+   "hold": 1.0
+  },
+  {
+   "frame": 3,
+   "hold": 1.2
+  },
+  {
+   "frame": 4,
+   "hold": 0.55
+  },
+  {
+   "frame": 5,
+   "hold": 0.55
+  },
+  {
+   "frame": 6,
+   "hold": 0.55
+  },
+  {
+   "frame": 7,
+   "hold": 0.55
+  },
+  {
+   "frame": 4,
+   "hold": 0.55
+  },
+  {
+   "frame": 5,
+   "hold": 0.55
+  },
+  {
+   "frame": 6,
+   "hold": 0.55
+  },
+  {
+   "frame": 7,
+   "hold": 0.8
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "sit-look-up",
+   "src_bbox": [
+    34,
+    119,
+    495,
+    481
+   ],
+   "placed": [
+    5,
+    15,
+    80,
+    63
+   ]
+  },
+  {
+   "frame": 1,
+   "name": "sit-look-up-2",
+   "src_bbox": [
+    26,
+    121,
+    483,
+    481
+   ],
+   "placed": [
+    4,
+    15,
+    80,
+    63
+   ]
+  },
+  {
+   "frame": 2,
+   "name": "sit-look-up-3",
+   "src_bbox": [
+    16,
+    110,
+    465,
+    481
+   ],
+   "placed": [
+    2,
+    13,
+    78,
+    65
+   ]
+  },
+  {
+   "frame": 3,
+   "name": "sit-look-up-4",
+   "src_bbox": [
+    3,
+    108,
+    468,
+    481
+   ],
+   "placed": [
+    0,
+    13,
+    81,
+    65
+   ]
+  },
+  {
+   "frame": 4,
+   "name": "walk-away",
+   "src_bbox": [
+    34,
+    152,
+    491,
+    451
+   ],
+   "placed": [
+    5,
+    26,
+    80,
+    52
+   ]
+  },
+  {
+   "frame": 5,
+   "name": "walk-away-2",
+   "src_bbox": [
+    20,
+    140,
+    438,
+    451
+   ],
+   "placed": [
+    3,
+    23,
+    73,
+    54
+   ]
+  },
+  {
+   "frame": 6,
+   "name": "walk-away-3",
+   "src_bbox": [
+    17,
+    153,
+    439,
+    451
+   ],
+   "placed": [
+    2,
+    26,
+    74,
+    52
+   ]
+  },
+  {
+   "frame": 7,
+   "name": "walk-away-4",
+   "src_bbox": [
+    11,
+    153,
+    467,
+    451
+   ],
+   "placed": [
+    1,
+    26,
+    79,
+    52
+   ]
+  }
+ ]
+}

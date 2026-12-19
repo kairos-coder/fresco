@@ -1,0 +1,174 @@
+{
+ "frame_w": 88,
+ "frame_h": 80,
+ "baseline": 77,
+ "anchor": [
+  44,
+  77
+ ],
+ "facing": "right",
+ "sequence": [
+  {
+   "frame": 6,
+   "hold": 1.0
+  },
+  {
+   "frame": 0,
+   "hold": 0.8
+  },
+  {
+   "frame": 1,
+   "hold": 0.9
+  },
+  {
+   "frame": 2,
+   "hold": 0.9
+  },
+  {
+   "frame": 3,
+   "hold": 1.1
+  },
+  {
+   "frame": 4,
+   "hold": 1.1
+  },
+  {
+   "frame": 5,
+   "hold": 1.1
+  },
+  {
+   "frame": 7,
+   "hold": 1.6
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "bow-mid",
+   "src_bbox": [
+    24,
+    152,
+    487,
+    481
+   ],
+   "placed": [
+    4,
+    20,
+    81,
+    57
+   ]
+  },
+  {
+   "frame": 1,
+   "name": "bow-deep",
+   "src_bbox": [
+    16,
+    203,
+    486,
+    481
+   ],
+   "placed": [
+    2,
+    29,
+    82,
+    49
+   ]
+  },
+  {
+   "frame": 2,
+   "name": "bow-deep-2",
+   "src_bbox": [
+    5,
+    206,
+    472,
+    481
+   ],
+   "placed": [
+    0,
+    30,
+    81,
+    48
+   ]
+  },
+  {
+   "frame": 3,
+   "name": "bow-deep-3",
+   "src_bbox": [
+    -12,
+    209,
+    471,
+    481
+   ],
+   "placed": [
+    0,
+    30,
+    84,
+    47
+   ]
+  },
+  {
+   "frame": 4,
+   "name": "dejected",
+   "src_bbox": [
+    11,
+    160,
+    480,
+    451
+   ],
+   "placed": [
+    1,
+    27,
+    82,
+    51
+   ]
+  },
+  {
+   "frame": 5,
+   "name": "dejected-2",
+   "src_bbox": [
+    4,
+    151,
+    472,
+    451
+   ],
+   "placed": [
+    0,
+    25,
+    82,
+    52
+   ]
+  },
+  {
+   "frame": 6,
+   "name": "alert-upright",
+   "src_bbox": [
+    19,
+    58,
+    463,
+    451
+   ],
+   "placed": [
+    3,
+    9,
+    77,
+    69
+   ]
+  },
+  {
+   "frame": 7,
+   "name": "dejected-3",
+   "src_bbox": [
+    13,
+    139,
+    466,
+    451
+   ],
+   "placed": [
+    2,
+    23,
+    79,
+    54
+   ]
+  }
+ ]
+}

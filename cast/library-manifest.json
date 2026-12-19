@@ -1,0 +1,648 @@
+{
+  "library": "Ealdforn HTML Cartoon Library",
+  "created": "2026-12-15",
+  "laws": [
+    "stills-first refinement before animate",
+    "one council seat at a time",
+    "3 scenes/60s",
+    "lane separation no overlap",
+    "dense sequential narration no overlap",
+    "Matthew eye outranks score"
+  ],
+  "rulings": {
+    "fox": "A Sleek body + D Plush fluffy tail (Matthew 2026-12-15), pass2 stills APPROVED by Matthew 2026-12-15, legwork later \u2014 no Fox cut ships until finished v3 approved",
+    "crow": "pass1 too fat / body not round (Matthew 2026-12-15); pass2 slim stills APPROVED for v1 by Matthew 2026-12-15; next: Meta small-variation keyframe images -> OptiPlex extraction -> layered HTML pose-to-pose animation, one at a time"
+  },
+  "assets": [
+    {
+      "path": "animals/charon/README.md",
+      "bytes": 96,
+      "sha256_12": "8a76a292f308",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/BRIEF.md",
+      "bytes": 1412,
+      "sha256_12": "e742ef3e6717",
+      "subject": "crow",
+      "seat": "Clio",
+      "version": "brief",
+      "status": "ready-next-seat"
+    },
+    {
+      "path": "animals/crow/README.md",
+      "bytes": 919,
+      "sha256_12": "dfb129c0cf27",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/crow-pass2-phone.png",
+      "bytes": 479802,
+      "sha256_12": "094823a5664f",
+      "subject": "crow",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-pass2-phone",
+      "status": "approved-v1"
+    },
+    {
+      "path": "animals/crow/crow-pass2.html",
+      "bytes": 28558,
+      "sha256_12": "ceb0efd4f233",
+      "subject": "crow",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-pass2-slim-A-direction",
+      "status": "approved-v1"
+    },
+    {
+      "path": "animals/crow/crow-pass2.png",
+      "bytes": 423499,
+      "sha256_12": "7aebef76d739",
+      "subject": "crow",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-pass2-slim-sheet",
+      "status": "approved-v1"
+    },
+    {
+      "path": "animals/crow/crow-stills-A.png",
+      "bytes": 243158,
+      "sha256_12": "e6f4ce01e672",
+      "subject": "crow",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-v1",
+      "status": "pass1-superseded-by-pass2-pending-matthew"
+    },
+    {
+      "path": "animals/crow/crow-stills-B.png",
+      "bytes": 253861,
+      "sha256_12": "43726e90f723",
+      "subject": "crow",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-v1",
+      "status": "pass1-superseded-by-pass2-pending-matthew"
+    },
+    {
+      "path": "animals/crow/crow-stills-C.png",
+      "bytes": 265161,
+      "sha256_12": "63d0733ca111",
+      "subject": "crow",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-v1",
+      "status": "pass1-superseded-by-pass2-pending-matthew"
+    },
+    {
+      "path": "animals/crow/crow-stills-D.png",
+      "bytes": 254692,
+      "sha256_12": "53f7af8b63b7",
+      "subject": "crow",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-v1",
+      "status": "pass1-superseded-by-pass2-pending-matthew"
+    },
+    {
+      "path": "animals/crow/crow-stills.html",
+      "bytes": 26795,
+      "sha256_12": "0030ac905f9c",
+      "subject": "crow",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-v1",
+      "status": "pass1-superseded-by-pass2-pending-matthew"
+    },
+    {
+      "path": "animals/crow/crow-stills.png",
+      "bytes": 914711,
+      "sha256_12": "35f896f0b1f5",
+      "subject": "crow",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-v1",
+      "status": "pass1-superseded-by-pass2-pending-matthew"
+    },
+    {
+      "path": "animals/crow/daedalus-fox-crow-v2.html",
+      "bytes": 43805,
+      "sha256_12": "7afcc265c74b",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/daedalus-fox-v2-frame-10.jpg",
+      "bytes": 122690,
+      "sha256_12": "72eba234d7c2",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/daedalus-fox-v2-frame-2.jpg",
+      "bytes": 126514,
+      "sha256_12": "26716caa1c76",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/daedalus-fox-v2-frame-45.jpg",
+      "bytes": 129775,
+      "sha256_12": "5801569af073",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/daedalus-fox-v2-frame-55.jpg",
+      "bytes": 127449,
+      "sha256_12": "9a6e8b347cea",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/fox/README.md",
+      "bytes": 795,
+      "sha256_12": "f95bbdf14b29",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/fox/daedalus-fox-crow-v2.html",
+      "bytes": 43805,
+      "sha256_12": "7afcc265c74b",
+      "subject": "fox+crow",
+      "seat": "Daedalus/DeepSeek",
+      "version": "v2",
+      "status": "superseded-backwards-fox-do-not-ship"
+    },
+    {
+      "path": "animals/fox/daedalus-fox-v2-strip.jpg",
+      "bytes": 78983,
+      "sha256_12": "d784eda36f51",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/fox/fox-library-stills.html",
+      "bytes": 31851,
+      "sha256_12": "42c15d3d65ad",
+      "subject": "fox",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-v1",
+      "status": "pass1-superseded-by-pass2-pending-matthew"
+    },
+    {
+      "path": "animals/fox/fox-pass2-phone.png",
+      "bytes": 324381,
+      "sha256_12": "c7d59859e2eb",
+      "subject": "fox",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-pass2-phone-crop",
+      "status": "approved"
+    },
+    {
+      "path": "animals/fox/fox-pass2.html",
+      "bytes": 30687,
+      "sha256_12": "f87908c3c095",
+      "subject": "fox",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-pass2-A-plus-D-tail",
+      "status": "approved"
+    },
+    {
+      "path": "animals/fox/fox-pass2.png",
+      "bytes": 266481,
+      "sha256_12": "75a9bcb3c4be",
+      "subject": "fox",
+      "seat": "Daedalus/DeepSeek",
+      "version": "stills-pass2",
+      "status": "approved"
+    },
+    {
+      "path": "animals/fox/fox-stills-A.png",
+      "bytes": 192404,
+      "sha256_12": "d88814a29dd2",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/fox/fox-stills-B.png",
+      "bytes": 199027,
+      "sha256_12": "39110db8d0f6",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/fox/fox-stills-C.png",
+      "bytes": 195870,
+      "sha256_12": "e0c28fd2276e",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/fox/fox-stills-D.png",
+      "bytes": 221123,
+      "sha256_12": "b8dc9a2a3197",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/fox/fox-stills.png",
+      "bytes": 864051,
+      "sha256_12": "155e9b427fa7",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/hare/README.md",
+      "bytes": 335,
+      "sha256_12": "95568a590735",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/hare/livia-tortoise-hare-v6-depth.html",
+      "bytes": 23591,
+      "sha256_12": "106b5c7ac61c",
+      "subject": "hare+tortoise",
+      "seat": "Livia/ChatGPT+Gemini-depth",
+      "version": "v6",
+      "status": "approved-ship-2026-12-15"
+    },
+    {
+      "path": "animals/hare/livia-v6-frame-55.jpg",
+      "bytes": 117389,
+      "sha256_12": "9fc38d27fdd3",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/hare/livia-v6-frame-9.jpg",
+      "bytes": 99381,
+      "sha256_12": "56ffe764c067",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/hare/livia-v6-poster.jpg",
+      "bytes": 117389,
+      "sha256_12": "9fc38d27fdd3",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/keeper/README.md",
+      "bytes": 96,
+      "sha256_12": "478c8cf106ba",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/lion/README.md",
+      "bytes": 136,
+      "sha256_12": "edf45d280ad2",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/mategwas/README.md",
+      "bytes": 98,
+      "sha256_12": "01d4d5fdcd6e",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/mouse/README.md",
+      "bytes": 137,
+      "sha256_12": "1733d5d0dc01",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/sun/README.md",
+      "bytes": 135,
+      "sha256_12": "afaaeaf17e16",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/tortoise/README.md",
+      "bytes": 196,
+      "sha256_12": "b3a85ccad20c",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/tortoise/livia-tortoise-hare-v6-depth.html",
+      "bytes": 23591,
+      "sha256_12": "106b5c7ac61c",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/tortoise/livia-v6-frame-45.jpg",
+      "bytes": 108802,
+      "sha256_12": "666cc458c78b",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/tortoise/livia-v6-frame-58.jpg",
+      "bytes": 115620,
+      "sha256_12": "067c4ba5a4b3",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/tortoise/livia-v6-poster.jpg",
+      "bytes": 117389,
+      "sha256_12": "9fc38d27fdd3",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/wind/README.md",
+      "bytes": 136,
+      "sha256_12": "216bb7cb903a",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "scenes/README.md",
+      "bytes": 433,
+      "sha256_12": "d5f22dd40bbb",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "scenes/template-sheet.png",
+      "bytes": 885165,
+      "sha256_12": "b2a1b2b81411",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "scenes/template.html",
+      "bytes": 21630,
+      "sha256_12": "6b94485ede0e",
+      "subject": "rig",
+      "seat": "Clio",
+      "version": "v1",
+      "status": "bar-cleared-Matthew"
+    },
+    {
+      "path": "spec/GEMINI-DEPTH.md",
+      "bytes": 1992,
+      "sha256_12": "0b23deb981ee",
+      "subject": "depth",
+      "seat": "Gemini bench/OptiPlex",
+      "version": "v1",
+      "status": "canonical"
+    },
+    {
+      "path": "spec/PROMPT.md",
+      "bytes": 1226,
+      "sha256_12": "af899913b9d4",
+      "subject": "",
+      "seat": "",
+      "version": "",
+      "status": "harvested"
+    },
+    {
+      "path": "spec/SCENE-SPEC.md",
+      "bytes": 9973,
+      "sha256_12": "b148fb1755fe",
+      "subject": "spec",
+      "seat": "Clio+council lessons",
+      "version": "living",
+      "status": "canonical"
+    },
+    {
+      "path": "animals/crow/meta-template-crow.jpg",
+      "bytes": 597490,
+      "sha256_12": "6bbc8c55ccf2",
+      "subject": "crow",
+      "seat": "meta-template",
+      "version": "pass2",
+      "status": "approved-v1-template"
+    },
+    {
+      "path": "animals/crow/META-VARIATION-PACK.md",
+      "bytes": 5872,
+      "sha256_12": "8095fa69e010",
+      "subject": "crow",
+      "seat": "clio",
+      "version": "keyframe-pack",
+      "status": "ready-for-matthew"
+    },
+    {
+      "path": "animals/crow/extraction/REPORT.md",
+      "bytes": 4694,
+      "sha256_12": "f51eb791be9f",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/cheese-mask.png",
+      "bytes": 1069,
+      "sha256_12": "a10880eb7a89",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/contact-sheet.png",
+      "bytes": 842810,
+      "sha256_12": "ebca526fa409",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/crow-cutout-fullres.png",
+      "bytes": 2295074,
+      "sha256_12": "308bcf05c9f1",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/crow-cutout.png",
+      "bytes": 761066,
+      "sha256_12": "4277e9447bb7",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/crow-mask.png",
+      "bytes": 4250,
+      "sha256_12": "54624895a1ac",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/crow-silhouette.png",
+      "bytes": 5035,
+      "sha256_12": "18d2f617799d",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/crow-silhouette.svg",
+      "bytes": 3100,
+      "sha256_12": "6f00df7952a6",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/extract_crow.py",
+      "bytes": 17775,
+      "sha256_12": "d045ca8114cb",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/mask-overlay.png",
+      "bytes": 1211039,
+      "sha256_12": "1023701a759a",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/palette.json",
+      "bytes": 966,
+      "sha256_12": "feba6f2405a2",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/palette.png",
+      "bytes": 4011,
+      "sha256_12": "b1ec61d8bfd5",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/pixel-map.json",
+      "bytes": 12686,
+      "sha256_12": "d1b745d60acd",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/pixel-map.png",
+      "bytes": 15907,
+      "sha256_12": "fa6c1a055abb",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/pixel-map.svg",
+      "bytes": 145138,
+      "sha256_12": "6e50849d2c04",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/stats.json",
+      "bytes": 3799,
+      "sha256_12": "de8d4e2a16a4",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    },
+    {
+      "path": "animals/crow/extraction/variants.png",
+      "bytes": 455949,
+      "sha256_12": "4406b7c7246d",
+      "subject": "crow",
+      "seat": "optiplex-extraction",
+      "version": "pass2",
+      "status": "harvested"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+ "frame_w": 104,
+ "frame_h": 96,
+ "baseline": 92,
+ "anchor": [
+  52,
+  92
+ ],
+ "facing": "right",
+ "sequence": [
+  {
+   "frame": 0,
+   "hold": 1.1
+  },
+  {
+   "frame": 1,
+   "hold": 1.1
+  },
+  {
+   "frame": 2,
+   "hold": 1.1
+  },
+  {
+   "frame": 3,
+   "hold": 1.4
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "bay-0",
+   "cell": 1,
+   "src_bbox": [
+    15,
+    38,
+    470,
+    496
+   ],
+   "placed": [
+    6,
+    5,
+    87,
+    87
+   ]
+  },
+  {
+   "frame": 1,
+   "name": "bay-1",
+   "cell": 3,
+   "src_bbox": [
+    13,
+    30,
+    460,
+    495
+   ],
+   "placed": [
+    6,
+    4,
+    85,
+    89
+   ]
+  },
+  {
+   "frame": 2,
+   "name": "bay-2",
+   "cell": 5,
+   "src_bbox": [
+    9,
+    29,
+    457,
+    492
+   ],
+   "placed": [
+    5,
+    4,
+    85,
+    88
+   ]
+  },
+  {
+   "frame": 3,
+   "name": "bay-3",
+   "cell": 7,
+   "src_bbox": [
+    6,
+    25,
+    455,
+    489
+   ],
+   "placed": [
+    4,
+    3,
+    86,
+    88
+   ]
+  }
+ ]
+}

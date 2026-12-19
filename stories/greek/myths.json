@@ -1,0 +1,355 @@
+{
+ "myths": [
+  {
+   "beats": [
+    {
+     "actors": [
+      [
+       "woodcutter-axe",
+       0.3,
+       1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/sky/25-lake-galactic-sunrise.mp4",
+     "bg_off": 1,
+     "line": "Lie to a god about an axe. See what happens.",
+     "prop": "river"
+    },
+    {
+     "actors": [
+      [
+       "woodcutter-axe",
+       0.3,
+       1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/sky/25-lake-galactic-sunrise.mp4",
+     "bg_off": 1,
+     "line": "A woodcutter dropped his axe in the river, and sat down and wept. Hermes rose from the water holding an axe of gold. Is this yours?",
+     "prop": "river"
+    },
+    {
+     "actors": [
+      [
+       "woodcutter-axe",
+       0.25,
+       1
+      ],
+      [
+       "hermes-caduceus",
+       0.68,
+       -1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/sky/23-forest-galactic-sunrise.mp4",
+     "bg_off": 1,
+     "line": "No, said the woodcutter. Mine was iron. Hermes dove again, and brought up silver. Not mine either. The third time, he brought up the iron axe, worn and true.",
+     "prop": "goldaxe"
+    },
+    {
+     "actors": [
+      [
+       "woodcutter-axe",
+       0.3,
+       1
+      ],
+      [
+       "hermes-caduceus",
+       0.66,
+       -1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/02-hermit-lantern.mp4",
+     "bg_off": 2,
+     "line": "That one is mine. So Hermes gave him all three, for telling the truth when lying would have paid. The first gate of Olympus is not strength. It is honesty.",
+     "prop": "gate"
+    },
+    {
+     "actors": [],
+     "bg": "reels-queue-2026-12-11/02-hermit-lantern.mp4",
+     "bg_off": 2,
+     "line": "PUGNA OLYMPI. Battle Olympus. The myth is the gate.",
+     "prop": "gate"
+    }
+   ],
+   "id": "ring1-hermes-woodcutter",
+   "music": {
+    "mode": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     9,
+     10
+    ],
+    "root": 110.0,
+    "seed": 101
+   },
+   "ring": 1,
+   "source": "Aesop, Perry 173",
+   "title": "HERMES AND THE WOODCUTTER"
+  },
+  {
+   "beats": [
+    {
+     "actors": [
+      [
+       "pentheus-king",
+       0.3,
+       1
+      ],
+      [
+       "dionysus-thyrsus",
+       0.68,
+       -1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/01-tower-falls.mp4",
+     "bg_off": 2,
+     "line": "He banned the god's worship. Then he climbed a tree to spy on it.",
+     "prop": "chains"
+    },
+    {
+     "actors": [
+      [
+       "pentheus-king",
+       0.3,
+       1
+      ],
+      [
+       "dionysus-thyrsus",
+       0.68,
+       -1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/01-tower-falls.mp4",
+     "bg_off": 2,
+     "line": "Pentheus, king of Thebes, banned the rites of Dionysus and chained the stranger who brought them. But chains would not hold a god.",
+     "prop": "chains"
+    },
+    {
+     "actors": [
+      [
+       "dionysus-thyrsus",
+       0.5,
+       1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/03-temple-door.mp4",
+     "bg_off": 6,
+     "line": "Dionysus dressed the king as a maenad and led him to Mount Cithaeron, and bent a pine to the ground so Pentheus could climb and watch the women dance.",
+     "prop": "quake"
+    },
+    {
+     "actors": [
+      [
+       "dionysus-thyrsus",
+       0.5,
+       -1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/sky/23-forest-galactic-sunrise.mp4",
+     "bg_off": 4,
+     "line": "The women saw him. His own mother saw a lion, not a son. The myth does not ask if the god was cruel. It asks what happens when you try to cage ecstasy.",
+     "prop": "gate"
+    },
+    {
+     "actors": [],
+     "bg": "reels-queue-2026-12-11/sky/23-forest-galactic-sunrise.mp4",
+     "bg_off": 4,
+     "line": "PUGNA OLYMPI. Battle Olympus. The myth is the gate.",
+     "prop": "gate"
+    }
+   ],
+   "id": "ring2-dionysus-pentheus",
+   "music": {
+    "mode": [
+     0,
+     1,
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "root": 98.0,
+    "seed": 202
+   },
+   "ring": 2,
+   "source": "Euripides, Bacchae",
+   "title": "DIONYSUS AND PENTHEUS"
+  },
+  {
+   "beats": [
+    {
+     "actors": [
+      [
+       "aphrodite-roses",
+       0.32,
+       1
+      ],
+      [
+       "adonis-hunter",
+       0.68,
+       -1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/sky/23-forest-galactic-sunrise.mp4",
+     "bg_off": 2,
+     "line": "Aphrodite warned him off great beasts. He hunted anyway.",
+     "prop": "roses"
+    },
+    {
+     "actors": [
+      [
+       "aphrodite-roses",
+       0.32,
+       1
+      ],
+      [
+       "adonis-hunter",
+       0.68,
+       -1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/sky/23-forest-galactic-sunrise.mp4",
+     "bg_off": 2,
+     "line": "Adonis was so beautiful that Aphrodite hid him in a chest, and when Persephone saw him, she would not give him back. So the year was divided: a third for each goddess, a third his own.",
+     "prop": "roses"
+    },
+    {
+     "actors": [
+      [
+       "adonis-hunter",
+       0.5,
+       1
+      ]
+     ],
+     "bg": "dd-forest-reel/dd-forest-cut.mp4",
+     "bg_off": 4,
+     "line": "He spent his third with Aphrodite, and she warned him: hunt small game, never the great beasts. But Adonis took his spear against a boar.",
+     "prop": "spear"
+    },
+    {
+     "actors": [
+      [
+       "aphrodite-roses",
+       0.5,
+       -1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/sky/25-lake-galactic-sunrise.mp4",
+     "bg_off": 3,
+     "line": "The boar turned, and gored him, and Aphrodite came too late. From his blood she made the anemone, brief and red, blooming and falling with the wind.",
+     "prop": "flower"
+    },
+    {
+     "actors": [],
+     "bg": "reels-queue-2026-12-11/sky/25-lake-galactic-sunrise.mp4",
+     "bg_off": 3,
+     "line": "PUGNA OLYMPI. Battle Olympus. The myth is the gate.",
+     "prop": "flower"
+    }
+   ],
+   "id": "ring3-aphrodite-adonis",
+   "music": {
+    "mode": [
+     0,
+     2,
+     4,
+     5,
+     7,
+     9,
+     11
+    ],
+    "root": 130.81,
+    "seed": 303
+   },
+   "ring": 3,
+   "source": "Apollodorus 3.14.4; Ovid, Metamorphoses 10",
+   "title": "APHRODITE AND ADONIS"
+  },
+  {
+   "beats": [
+    {
+     "actors": [
+      [
+       "actaeon-hunter",
+       0.45,
+       1
+      ]
+     ],
+     "bg": "dd-forest-reel/dd-forest-cut.mp4",
+     "bg_off": 16,
+     "line": "He saw Artemis bathing. She made sure he could never tell.",
+     "prop": "spring"
+    },
+    {
+     "actors": [
+      [
+       "actaeon-hunter",
+       0.45,
+       1
+      ]
+     ],
+     "bg": "dd-forest-reel/dd-forest-cut.mp4",
+     "bg_off": 16,
+     "line": "Actaeon hunted the groves of Cithaeron with his hounds, and by chance, at noon, he came upon a spring where Artemis was bathing, unseen by mortal eyes.",
+     "prop": "spring"
+    },
+    {
+     "actors": [
+      [
+       "artemis-bowrun",
+       0.55,
+       -1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/sky/25-lake-galactic-sunrise.mp4",
+     "bg_off": 5,
+     "line": "She splashed water in his face. Now tell them you saw me, if you can. Horns rose from his head. His neck lengthened. The hunter became a stag.",
+     "prop": "spring"
+    },
+    {
+     "actors": [
+      [
+       "actaeon-hound",
+       0.5,
+       1
+      ]
+     ],
+     "bg": "reels-queue-2026-12-11/batch3/27-hare-winter-door.mp4",
+     "bg_off": 2,
+     "line": "His own hounds caught his scent, and tore down their master, calling for Actaeon who could not answer. The grove keeps its secrets. So does the goddess.",
+     "prop": "gate"
+    },
+    {
+     "actors": [],
+     "bg": "reels-queue-2026-12-11/batch3/27-hare-winter-door.mp4",
+     "bg_off": 2,
+     "line": "PUGNA OLYMPI. Battle Olympus. The myth is the gate.",
+     "prop": "gate"
+    }
+   ],
+   "id": "ring4-artemis-actaeon",
+   "music": {
+    "mode": [
+     0,
+     1,
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "root": 87.31,
+    "seed": 404
+   },
+   "ring": 4,
+   "source": "Apollodorus 3.4.4; Ovid, Metamorphoses 3",
+   "title": "ARTEMIS AND ACTAEON"
+  }
+ ],
+ "provenance": "SCRIPT.md myth-test-script-2026-12-18 (Gemini workshop script, Matthew-supplied source). Render tailoring Clio synthesis; Calliope seat not visited by subagent (no live browser)."
+}

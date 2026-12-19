@@ -1,0 +1,83 @@
+{ "frames": [
+   {
+    "filename": "flap-a.png",
+    "frame": { "x": 0, "y": 0, "w": 84, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 84, "h": 124 },
+    "sourceSize": { "w": 84, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "flap-b.png",
+    "frame": { "x": 84, "y": 0, "w": 84, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 84, "h": 124 },
+    "sourceSize": { "w": 84, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "flap-c.png",
+    "frame": { "x": 168, "y": 0, "w": 84, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 84, "h": 124 },
+    "sourceSize": { "w": 84, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "flap-d.png",
+    "frame": { "x": 252, "y": 0, "w": 84, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 84, "h": 124 },
+    "sourceSize": { "w": 84, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "flap-e.png",
+    "frame": { "x": 336, "y": 0, "w": 84, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 84, "h": 124 },
+    "sourceSize": { "w": 84, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "flap-f.png",
+    "frame": { "x": 420, "y": 0, "w": 84, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 84, "h": 124 },
+    "sourceSize": { "w": 84, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "flap-g.png",
+    "frame": { "x": 0, "y": 124, "w": 84, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 84, "h": 124 },
+    "sourceSize": { "w": 84, "h": 124 },
+    "duration": 100
+   },
+   {
+    "filename": "flap-h.png",
+    "frame": { "x": 84, "y": 124, "w": 84, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 84, "h": 124 },
+    "sourceSize": { "w": 84, "h": 124 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://github.com/LibreSprite/LibreSprite/",
+  "version": "1.2-dev (local build)",
+  "image": "crow-flap-sheet.png",
+  "format": "RGBA8888",
+  "size": { "w": 512, "h": 256 },
+  "scale": "1"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "ring2-dionysus-pentheus",
+ "title": "DIONYSUS AND PENTHEUS",
+ "source": "Ring 2 \u00b7 Euripides, Bacchae",
+ "grid": "sets/scene-grids/dionysus-scene-grid.webp",
+ "focal": [
+  0.48,
+  0.48,
+  0.44,
+  0.48
+ ],
+ "caps": [
+  "He banned the god's worship.",
+  "Chains will not hold a god.",
+  "Climb, king. Watch.",
+  "You cannot cage ecstasy.",
+  "PUGNA OLYMPI"
+ ],
+ "lines": [
+  "He banned the god's worship. Then he climbed a tree to spy on it.",
+  "Pentheus, king of Thebes, banned the rites of Dionysus and chained the stranger who brought them. But chains would not hold a god.",
+  "Dionysus dressed the king as a worshipper and led him to the mountain. He bent a tall pine to the ground, so Pentheus could climb up and watch the women dance.",
+  "The women saw him. His own mother saw a lion, not a son. The myth does not ask if the god was cruel. It asks what happens when you try to cage ecstasy.",
+  "Pugna Olympi. The myth is the gate."
+ ],
+ "layout": "stack4",
+ "door": "kairos-coder.github.io/gaia/battle-olympus",
+ "tradition": "recorded Greek myth, public domain; narration is Ealdforn retelling"
+}

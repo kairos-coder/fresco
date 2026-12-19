@@ -1,0 +1,174 @@
+{
+ "frame_w": 56,
+ "frame_h": 56,
+ "baseline": 52,
+ "anchor": [
+  28,
+  52
+ ],
+ "facing": "right",
+ "sequence": [
+  {
+   "frame": 0,
+   "hold": 0.8
+  },
+  {
+   "frame": 1,
+   "hold": 0.8
+  },
+  {
+   "frame": 2,
+   "hold": 0.8
+  },
+  {
+   "frame": 3,
+   "hold": 0.8
+  },
+  {
+   "frame": 4,
+   "hold": 0.8
+  },
+  {
+   "frame": 5,
+   "hold": 0.8
+  },
+  {
+   "frame": 6,
+   "hold": 0.8
+  },
+  {
+   "frame": 7,
+   "hold": 0.8
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "vine-0",
+   "src_bbox": [
+    347,
+    20,
+    502,
+    166
+   ],
+   "placed": [
+    1,
+    2,
+    53,
+    50
+   ]
+  },
+  {
+   "frame": 1,
+   "name": "vine-1",
+   "src_bbox": [
+    336,
+    16,
+    491,
+    162
+   ],
+   "placed": [
+    1,
+    2,
+    53,
+    50
+   ]
+  },
+  {
+   "frame": 2,
+   "name": "vine-2",
+   "src_bbox": [
+    318,
+    14,
+    471,
+    159
+   ],
+   "placed": [
+    2,
+    2,
+    52,
+    50
+   ]
+  },
+  {
+   "frame": 3,
+   "name": "vine-3",
+   "src_bbox": [
+    318,
+    15,
+    473,
+    161
+   ],
+   "placed": [
+    1,
+    2,
+    53,
+    50
+   ]
+  },
+  {
+   "frame": 4,
+   "name": "vine-4",
+   "src_bbox": [
+    328,
+    12,
+    482,
+    159
+   ],
+   "placed": [
+    1,
+    2,
+    53,
+    50
+   ]
+  },
+  {
+   "frame": 5,
+   "name": "vine-5",
+   "src_bbox": [
+    332,
+    22,
+    486,
+    169
+   ],
+   "placed": [
+    1,
+    2,
+    53,
+    50
+   ]
+  },
+  {
+   "frame": 6,
+   "name": "vine-6",
+   "src_bbox": [
+    324,
+    30,
+    478,
+    174
+   ],
+   "placed": [
+    1,
+    2,
+    53,
+    49
+   ]
+  },
+  {
+   "frame": 7,
+   "name": "vine-7",
+   "src_bbox": [
+    324,
+    23,
+    481,
+    170
+   ],
+   "placed": [
+    1,
+    2,
+    54,
+    50
+   ]
+  }
+ ]
+}

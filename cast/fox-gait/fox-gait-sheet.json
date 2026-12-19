@@ -1,0 +1,83 @@
+{ "frames": [
+   {
+    "filename": "gait-a.png",
+    "frame": { "x": 0, "y": 0, "w": 88, "h": 68 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 68 },
+    "sourceSize": { "w": 88, "h": 68 },
+    "duration": 100
+   },
+   {
+    "filename": "gait-b.png",
+    "frame": { "x": 88, "y": 0, "w": 88, "h": 68 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 68 },
+    "sourceSize": { "w": 88, "h": 68 },
+    "duration": 100
+   },
+   {
+    "filename": "gait-c.png",
+    "frame": { "x": 176, "y": 0, "w": 88, "h": 68 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 68 },
+    "sourceSize": { "w": 88, "h": 68 },
+    "duration": 100
+   },
+   {
+    "filename": "gait-d.png",
+    "frame": { "x": 264, "y": 0, "w": 88, "h": 68 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 68 },
+    "sourceSize": { "w": 88, "h": 68 },
+    "duration": 100
+   },
+   {
+    "filename": "gait-e.png",
+    "frame": { "x": 0, "y": 68, "w": 88, "h": 68 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 68 },
+    "sourceSize": { "w": 88, "h": 68 },
+    "duration": 100
+   },
+   {
+    "filename": "gait-f.png",
+    "frame": { "x": 88, "y": 68, "w": 88, "h": 68 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 68 },
+    "sourceSize": { "w": 88, "h": 68 },
+    "duration": 100
+   },
+   {
+    "filename": "gait-g.png",
+    "frame": { "x": 176, "y": 68, "w": 88, "h": 68 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 68 },
+    "sourceSize": { "w": 88, "h": 68 },
+    "duration": 100
+   },
+   {
+    "filename": "gait-h.png",
+    "frame": { "x": 264, "y": 68, "w": 88, "h": 68 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 88, "h": 68 },
+    "sourceSize": { "w": 88, "h": 68 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://github.com/LibreSprite/LibreSprite/",
+  "version": "1.2-dev (local build)",
+  "image": "fox-gait-sheet.png",
+  "format": "RGBA8888",
+  "size": { "w": 352, "h": 136 },
+  "scale": "1"
+ }
+}

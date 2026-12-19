@@ -1,0 +1,57 @@
+{
+ "grid": [
+  72,
+  128
+ ],
+ "slides": [
+  {
+   "i": 0,
+   "label": "hold"
+  },
+  {
+   "i": 1,
+   "label": "tail sway R"
+  },
+  {
+   "i": 2,
+   "label": "tail R + eye blink"
+  },
+  {
+   "i": 3,
+   "label": "ear twitch"
+  },
+  {
+   "i": 4,
+   "label": "hold + muzzle sniff"
+  },
+  {
+   "i": 5,
+   "label": "tail sway L"
+  },
+  {
+   "i": 6,
+   "label": "tail L + eye blink"
+  },
+  {
+   "i": 7,
+   "label": "ear flick"
+  },
+  {
+   "i": 8,
+   "label": "hold"
+  },
+  {
+   "i": 9,
+   "label": "tail R + ear dip + sniff"
+  }
+ ],
+ "layers": [
+  "bg",
+  "cloud",
+  "body",
+  "tail",
+  "head",
+  "ear"
+ ],
+ "method": "segmented pixel layers, discrete held slides, tail row-sway, head anchored (never translated), ear-only twitch/flick/dip, 1-2px eye-blink/muzzle-sniff detail edits, cloud drift, soft display-res snow"
+}

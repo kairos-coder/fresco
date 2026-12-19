@@ -1,0 +1,66 @@
+{
+ "key": "chrysomallos-ram",
+ "source": "1000008158_2_toto.webp",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 172,
+ "baseline_mode": "ground",
+ "label": "Chrysomallos golden winged ram (Hermes)",
+ "note": "golden-fleeced winged ram trot, head lowers frames 4-7 into charge; solid black bg, component cut",
+ "sheet": "sheet.png",
+ "sheet_embed": "sheet-embed.png",
+ "sheet_embed_bytes": 26666,
+ "sheet_bytes": 109186,
+ "source_boxes": [
+  [
+   32,
+   133,
+   528,
+   592
+  ],
+  [
+   528,
+   133,
+   1022,
+   593
+  ],
+  [
+   1032,
+   135,
+   1521,
+   592
+  ],
+  [
+   1528,
+   134,
+   2021,
+   593
+  ],
+  [
+   19,
+   687,
+   507,
+   1081
+  ],
+  [
+   514,
+   698,
+   1013,
+   1080
+  ],
+  [
+   979,
+   725,
+   1520,
+   1081
+  ],
+  [
+   1484,
+   736,
+   2040,
+   1085
+  ]
+ ],
+ "sha256": "f00eb955b27c86ffd2b7c3dc394865a5485805a781a1aa99d92cc4382dbc9cd8"
+}

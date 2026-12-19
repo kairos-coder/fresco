@@ -1,0 +1,14 @@
+{
+ "key": "ceryneian-hind",
+ "source": "1000008150_10_ubpl.webp",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 172,
+ "sha256": "1d1f4451bf52c9cea744114ec98375376c5ac996217d291e7d4152065fe233da",
+ "label": "Artemis Ceryneian Hind (golden antlers, bronze hooves, crescent flank)",
+ "baseline_mode": "ground",
+ "sheet": "sheet.png",
+ "sheet_quantized": "sheet-quant.png",
+ "method": "connected-components on whole grid (creatures cross 4x2 cells); luminance silhouette + filled dark interior holes + luminance feather; uniform scale, fit width; palette-quantized sheet-quant.png (256c)"
+}

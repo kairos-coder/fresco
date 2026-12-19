@@ -1,0 +1,66 @@
+{
+ "key": "ares-boar",
+ "source": "1000008154_4_5lfg.webp",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 172,
+ "baseline_mode": "ground",
+ "label": "Ares boar with bronze collar",
+ "note": "dark boar, bronze Greek-key collar with helmet medallion, scarred flank; charge with dust frames 4-7; solid black bg, luminance-alpha + component cut, geodesic dust-bridge split frames 6/7 (tail kept whole)",
+ "sheet": "sheet.png",
+ "sheet_embed": "sheet-embed.png",
+ "sheet_embed_bytes": 22909,
+ "sheet_bytes": 105932,
+ "source_boxes": [
+  [
+   0,
+   144,
+   521,
+   548
+  ],
+  [
+   501,
+   144,
+   1017,
+   529
+  ],
+  [
+   1001,
+   160,
+   1511,
+   546
+  ],
+  [
+   1503,
+   176,
+   2043,
+   550
+  ],
+  [
+   0,
+   656,
+   497,
+   1039
+  ],
+  [
+   486,
+   653,
+   993,
+   1055
+  ],
+  [
+   963,
+   640,
+   1519,
+   1042
+  ],
+  [
+   1496,
+   627,
+   2048,
+   1036
+  ]
+ ],
+ "sha256": "eda06bc15aa47858778b2cf154888abefbd27229ec60d231bd6f341254bfb8bf"
+}

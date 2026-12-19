@@ -1,0 +1,219 @@
+{
+ "frame_w": 88,
+ "frame_h": 80,
+ "baseline": 77,
+ "anchor": [
+  44,
+  77
+ ],
+ "sequence": [
+  {
+   "frame": 0,
+   "hold": 1.6
+  },
+  {
+   "frame": 1,
+   "hold": 1.4
+  },
+  {
+   "frame": 2,
+   "hold": 1.6
+  },
+  {
+   "frame": 3,
+   "hold": 2.0
+  },
+  {
+   "frame": 4,
+   "hold": 1.8
+  },
+  {
+   "frame": 5,
+   "hold": 1.8
+  },
+  {
+   "frame": 7,
+   "hold": 2.4
+  },
+  {
+   "frame": 6,
+   "hold": 0.7
+  },
+  {
+   "frame": 7,
+   "hold": 2.4
+  },
+  {
+   "frame": 5,
+   "hold": 1.8
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "sit-alert",
+   "src_bbox": [
+    66,
+    56,
+    465,
+    483
+   ],
+   "placed": [
+    11,
+    2,
+    70,
+    74
+   ],
+   "dup_tail_erased_px": 7054
+  },
+  {
+   "frame": 1,
+   "name": "sit",
+   "src_bbox": [
+    36,
+    57,
+    463,
+    483
+   ],
+   "placed": [
+    6,
+    2,
+    74,
+    74
+   ],
+   "dup_tail_erased_px": 6899
+  },
+  {
+   "frame": 2,
+   "name": "sit-eyes-closed",
+   "src_bbox": [
+    57,
+    66,
+    459,
+    483
+   ],
+   "placed": [
+    9,
+    4,
+    70,
+    73
+   ],
+   "dup_tail_erased_px": 6790
+  },
+  {
+   "frame": 3,
+   "name": "lie",
+   "src_bbox": [
+    22,
+    186,
+    498,
+    479
+   ],
+   "placed": [
+    3,
+    25,
+    83,
+    51
+   ],
+   "dup_tail_erased_px": 0
+  },
+  {
+   "frame": 4,
+   "name": "sleep",
+   "src_bbox": [
+    39,
+    228,
+    506,
+    445
+   ],
+   "placed": [
+    6,
+    38,
+    81,
+    38
+   ],
+   "dup_tail_erased_px": 0
+  },
+  {
+   "frame": 5,
+   "name": "sleep-breath",
+   "src_bbox": [
+    44,
+    219,
+    497,
+    446
+   ],
+   "placed": [
+    7,
+    36,
+    79,
+    40
+   ],
+   "dup_tail_erased_px": 0
+  },
+  {
+   "frame": 6,
+   "name": "sleep-eye-open",
+   "src_bbox": [
+    40,
+    232,
+    503,
+    446
+   ],
+   "placed": [
+    6,
+    38,
+    81,
+    37
+   ],
+   "dup_tail_erased_px": 0
+  },
+  {
+   "frame": 7,
+   "name": "sleep-deep",
+   "src_bbox": [
+    29,
+    236,
+    481,
+    435
+   ],
+   "placed": [
+    5,
+    40,
+    79,
+    35
+   ],
+   "dup_tail_erased_px": 0
+  }
+ ],
+ "dup_tail_polygon": [
+  [
+   336,
+   352
+  ],
+  [
+   398,
+   340
+  ],
+  [
+   438,
+   385
+  ],
+  [
+   434,
+   452
+  ],
+  [
+   392,
+   468
+  ],
+  [
+   352,
+   458
+  ],
+  [
+   336,
+   430
+  ]
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "key": "demeter-serpent",
+ "source": "1000008152_8_giaw.webp",
+ "label": "Demeter winged serpent with wheat sheaf",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 88,
+ "baseline_type": "center",
+ "scale": 0.2068,
+ "sheet": "sheet.png",
+ "sheet_quant": "sheet-quant.png",
+ "src_bboxes": [
+  [
+   0,
+   172,
+   528,
+   536
+  ],
+  [
+   513,
+   169,
+   1009,
+   546
+  ],
+  [
+   984,
+   104,
+   1544,
+   535
+  ],
+  [
+   1226,
+   104,
+   2048,
+   496
+  ],
+  [
+   0,
+   696,
+   536,
+   1064
+  ],
+  [
+   501,
+   632,
+   975,
+   1064
+  ],
+  [
+   960,
+   561,
+   1416,
+   1058
+  ],
+  [
+   1344,
+   592,
+   2048,
+   1056
+  ]
+ ],
+ "note": "golden winged serpent, wheat sheaf in coils; frame 3 body stretches across cell boundary, kept whole; tail/head touch source edges frames 0,3,4,7",
+ "sha256": "a2389116d9d5fd72e1af0f6f012ab356aa4f5cb7bf621b3374bea52aff2ecbd7"
+}

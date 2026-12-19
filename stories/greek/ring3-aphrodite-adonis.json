@@ -1,0 +1,29 @@
+{
+ "id": "ring3-aphrodite-adonis",
+ "title": "APHRODITE AND ADONIS",
+ "source": "Ring 3 \u00b7 Apollodorus \u00b7 Ovid, Met. 10",
+ "grid": "sets/scene-grids/aphrodite-scene-grid.webp",
+ "focal": [
+  0.48,
+  0.48,
+  0.52,
+  0.58
+ ],
+ "caps": [
+  "She warned him off great beasts.",
+  "A year divided in thirds.",
+  "Never the great beasts.",
+  "Brief and red: the anemone.",
+  "PUGNA OLYMPI"
+ ],
+ "lines": [
+  "Aphrodite warned him off the great beasts. He hunted anyway.",
+  "Adonis was so beautiful that Aphrodite hid him away, and when Persephone saw him, she would not give him back. So the year was divided: a third for each goddess, and a third his own.",
+  "He spent his third with Aphrodite, and she warned him: hunt small game, never the great beasts. But Adonis took his spear against a wild boar.",
+  "The boar turned, and gored him, and Aphrodite came too late. From his blood she made the anemone: brief and red, blooming and falling with the wind.",
+  "Pugna Olympi. The myth is the gate."
+ ],
+ "layout": "stack4",
+ "door": "kairos-coder.github.io/gaia/battle-olympus",
+ "tradition": "recorded Greek myth, public domain; narration is Ealdforn retelling"
+}

@@ -1,0 +1,174 @@
+{
+ "frame_w": 88,
+ "frame_h": 80,
+ "baseline": 77,
+ "anchor": [
+  44,
+  77
+ ],
+ "facing": "right",
+ "sequence": [
+  {
+   "frame": 0,
+   "hold": 0.8
+  },
+  {
+   "frame": 1,
+   "hold": 0.4
+  },
+  {
+   "frame": 2,
+   "hold": 0.4
+  },
+  {
+   "frame": 3,
+   "hold": 0.45
+  },
+  {
+   "frame": 4,
+   "hold": 0.4
+  },
+  {
+   "frame": 5,
+   "hold": 0.4
+  },
+  {
+   "frame": 6,
+   "hold": 0.55
+  },
+  {
+   "frame": 7,
+   "hold": 1.2
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "sit-watch-cheese",
+   "src_bbox": [
+    48,
+    97,
+    503,
+    481
+   ],
+   "placed": [
+    8,
+    11,
+    79,
+    67
+   ]
+  },
+  {
+   "frame": 1,
+   "name": "rear-up",
+   "src_bbox": [
+    16,
+    30,
+    473,
+    481
+   ],
+   "placed": [
+    2,
+    0,
+    80,
+    79
+   ]
+  },
+  {
+   "frame": 2,
+   "name": "rear-catch",
+   "src_bbox": [
+    23,
+    33,
+    455,
+    481
+   ],
+   "placed": [
+    3,
+    0,
+    75,
+    78
+   ]
+  },
+  {
+   "frame": 3,
+   "name": "airborne-catch",
+   "src_bbox": [
+    -19,
+    80,
+    451,
+    481
+   ],
+   "placed": [
+    0,
+    8,
+    82,
+    70
+   ]
+  },
+  {
+   "frame": 4,
+   "name": "descend-cheese",
+   "src_bbox": [
+    16,
+    120,
+    470,
+    451
+   ],
+   "placed": [
+    2,
+    20,
+    79,
+    58
+   ]
+  },
+  {
+   "frame": 5,
+   "name": "descend-2",
+   "src_bbox": [
+    -2,
+    152,
+    467,
+    451
+   ],
+   "placed": [
+    0,
+    26,
+    82,
+    52
+   ]
+  },
+  {
+   "frame": 6,
+   "name": "land-trot-cheese",
+   "src_bbox": [
+    -14,
+    214,
+    473,
+    451
+   ],
+   "placed": [
+    0,
+    36,
+    85,
+    41
+   ]
+  },
+  {
+   "frame": 7,
+   "name": "sit-cheese",
+   "src_bbox": [
+    -48,
+    189,
+    466,
+    451
+   ],
+   "placed": [
+    0,
+    32,
+    88,
+    45
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "key": "poseidon-hippocamp",
+ "source": "1000008147_13_0n64.webp",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 88,
+ "sha256": "717ffa0cc2fcbe48f896225b5f7b3396735fe829a4b3ce3c2340f482e4b975cd",
+ "label": "Poseidon hippocamp (blue sea horse)",
+ "baseline_mode": "center",
+ "sheet": "sheet.png",
+ "sheet_quantized": "sheet-quant.png",
+ "method": "connected-components on whole grid (creatures cross 4x2 cells); luminance silhouette + filled dark interior holes + luminance feather; uniform scale, fit width; palette-quantized sheet-quant.png (256c)"
+}

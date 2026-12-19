@@ -1,0 +1,66 @@
+{
+ "key": "aphrodite-dove",
+ "source": "1000008155_5_im9x.webp",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 88,
+ "baseline_mode": "center",
+ "label": "Aphrodite dove",
+ "note": "white dove with rose blush, full flap cycle; solid black bg, component cut",
+ "sheet": "sheet.png",
+ "sheet_embed": "sheet-embed.png",
+ "sheet_embed_bytes": 21204,
+ "sheet_bytes": 84276,
+ "source_boxes": [
+  [
+   16,
+   2,
+   512,
+   528
+  ],
+  [
+   520,
+   88,
+   1003,
+   523
+  ],
+  [
+   1008,
+   250,
+   1545,
+   538
+  ],
+  [
+   1527,
+   250,
+   2046,
+   585
+  ],
+  [
+   3,
+   771,
+   505,
+   984
+  ],
+  [
+   512,
+   764,
+   1004,
+   991
+  ],
+  [
+   1030,
+   647,
+   1488,
+   1070
+  ],
+  [
+   1552,
+   568,
+   2000,
+   1080
+  ]
+ ],
+ "sha256": "0cf13f174dad7b7d4319cd80b04e71b87307a9429ca7b2378db97fafc86501c0"
+}

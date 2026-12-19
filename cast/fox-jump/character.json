@@ -1,0 +1,11 @@
+{
+ "action": "fox-jump",
+ "character": "fox",
+ "frames": 11,
+ "fps": 8,
+ "loop": true,
+ "format": "webp q92 (PNG masters: Gaia pixel-workshop / OptiPlex)",
+ "key_color": "#00FF00 default, #FF00FF magenta for green subjects",
+ "status": "working",
+ "provenance": "Meta AI generation directed by Matthew, sliced/keyed 2026-12"
+}

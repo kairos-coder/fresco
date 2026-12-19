@@ -1,0 +1,176 @@
+{
+ "frame_w": 96,
+ "frame_h": 80,
+ "baseline": 77,
+ "anchor": [
+  48,
+  77
+ ],
+ "facing": "right",
+ "sequence": [
+  {
+   "frame": 0,
+   "hold": 1.4
+  },
+  {
+   "frame": 1,
+   "hold": 0.9
+  },
+  {
+   "frame": 2,
+   "hold": 0.9
+  },
+  {
+   "frame": 3,
+   "hold": 0.9
+  },
+  {
+   "frame": 4,
+   "hold": 1.1
+  },
+  {
+   "frame": 5,
+   "hold": 1.1
+  },
+  {
+   "frame": 6,
+   "hold": 1.1
+  },
+  {
+   "frame": 7,
+   "hold": 1.8
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "hold-cheese",
+   "src_bbox": [
+    52,
+    82,
+    491,
+    471
+   ],
+   "placed": [
+    9,
+    3,
+    84,
+    75
+   ]
+  },
+  {
+   "frame": 1,
+   "name": "bite-1",
+   "src_bbox": [
+    40,
+    104,
+    442,
+    471
+   ],
+   "placed": [
+    7,
+    7,
+    77,
+    71
+   ]
+  },
+  {
+   "frame": 2,
+   "name": "bite-2",
+   "src_bbox": [
+    42,
+    95,
+    437,
+    471
+   ],
+   "placed": [
+    7,
+    5,
+    76,
+    72
+   ]
+  },
+  {
+   "frame": 3,
+   "name": "bite-3",
+   "src_bbox": [
+    38,
+    88,
+    442,
+    471
+   ],
+   "placed": [
+    6,
+    4,
+    78,
+    74
+   ]
+  },
+  {
+   "frame": 4,
+   "name": "chew-1",
+   "src_bbox": [
+    48,
+    86,
+    440,
+    459
+   ],
+   "placed": [
+    8,
+    6,
+    75,
+    72
+   ]
+  },
+  {
+   "frame": 5,
+   "name": "chew-2",
+   "src_bbox": [
+    42,
+    89,
+    476,
+    459
+   ],
+   "placed": [
+    7,
+    7,
+    83,
+    71
+   ]
+  },
+  {
+   "frame": 6,
+   "name": "chew-3",
+   "src_bbox": [
+    44,
+    86,
+    479,
+    459
+   ],
+   "placed": [
+    7,
+    6,
+    84,
+    72
+   ]
+  },
+  {
+   "frame": 7,
+   "name": "lick-done",
+   "src_bbox": [
+    42,
+    81,
+    421,
+    459
+   ],
+   "placed": [
+    7,
+    5,
+    73,
+    73
+   ]
+  }
+ ],
+ "tails": 1,
+ "source": "eat-sheet.jpg"
+}

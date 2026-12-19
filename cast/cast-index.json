@@ -1,0 +1,446 @@
+{
+ "actions": [
+  {
+   "action": "aphrodite-dove",
+   "frames": 11
+  },
+  {
+   "action": "aphrodite-roses",
+   "frames": 10
+  },
+  {
+   "action": "aphrodite-walk",
+   "frames": 10
+  },
+  {
+   "action": "apollo-bowwalk",
+   "frames": 10
+  },
+  {
+   "action": "apollo-lyre",
+   "frames": 10
+  },
+  {
+   "action": "apollo-shoot",
+   "frames": 10
+  },
+  {
+   "action": "apollo-walk",
+   "frames": 10
+  },
+  {
+   "action": "apollo-walk-green",
+   "frames": 10
+  },
+  {
+   "action": "apollo-wolf",
+   "frames": 11
+  },
+  {
+   "action": "ares-attack",
+   "frames": 10
+  },
+  {
+   "action": "ares-boar",
+   "frames": 11
+  },
+  {
+   "action": "ares-walk",
+   "frames": 10
+  },
+  {
+   "action": "aristotle-lecture",
+   "frames": 10
+  },
+  {
+   "action": "artemis-bowrun",
+   "frames": 10
+  },
+  {
+   "action": "artemis-loose",
+   "frames": 10
+  },
+  {
+   "action": "artemis-walk",
+   "frames": 10
+  },
+  {
+   "action": "athena-owl",
+   "frames": 11
+  },
+  {
+   "action": "athena-thrust",
+   "frames": 10
+  },
+  {
+   "action": "athena-walk",
+   "frames": 10
+  },
+  {
+   "action": "atropos-shears",
+   "frames": 10
+  },
+  {
+   "action": "backup-pre-finer-crow",
+   "frames": 6
+  },
+  {
+   "action": "bellerophon-bridle",
+   "frames": 10
+  },
+  {
+   "action": "ceryneian-hind",
+   "frames": 11
+  },
+  {
+   "action": "chariot-goddess",
+   "frames": 10
+  },
+  {
+   "action": "charon-ferry",
+   "frames": 10
+  },
+  {
+   "action": "chrysomallos-ram",
+   "frames": 11
+  },
+  {
+   "action": "clotho-spindle",
+   "frames": 10
+  },
+  {
+   "action": "collar-prop",
+   "frames": 12
+  },
+  {
+   "action": "crow-flap",
+   "frames": 11
+  },
+  {
+   "action": "crow-idle",
+   "frames": 11
+  },
+  {
+   "action": "demeter-scatter",
+   "frames": 10
+  },
+  {
+   "action": "demeter-serpent",
+   "frames": 11
+  },
+  {
+   "action": "demeter-walk",
+   "frames": 10
+  },
+  {
+   "action": "dionysus-cup",
+   "frames": 10
+  },
+  {
+   "action": "dionysus-panther",
+   "frames": 11
+  },
+  {
+   "action": "dionysus-thyrsus",
+   "frames": 10
+  },
+  {
+   "action": "erinyes-whip",
+   "frames": 10
+  },
+  {
+   "action": "eris-apple",
+   "frames": 10
+  },
+  {
+   "action": "eris-offer",
+   "frames": 10
+  },
+  {
+   "action": "euclid-circle",
+   "frames": 10
+  },
+  {
+   "action": "fox-bow",
+   "frames": 11
+  },
+  {
+   "action": "fox-eat",
+   "frames": 11
+  },
+  {
+   "action": "fox-gait",
+   "frames": 12
+  },
+  {
+   "action": "fox-idle",
+   "frames": 12
+  },
+  {
+   "action": "fox-jump",
+   "frames": 11
+  },
+  {
+   "action": "fox-leap",
+   "frames": 11
+  },
+  {
+   "action": "fox-lookup",
+   "frames": 11
+  },
+  {
+   "action": "fox-rest",
+   "frames": 12
+  },
+  {
+   "action": "grapes-vine",
+   "frames": 12
+  },
+  {
+   "action": "hades-axe-spin",
+   "frames": 10
+  },
+  {
+   "action": "hades-axe-swing",
+   "frames": 10
+  },
+  {
+   "action": "hades-axe-walk",
+   "frames": 10
+  },
+  {
+   "action": "hades-cast",
+   "frames": 10
+  },
+  {
+   "action": "hades-hurt",
+   "frames": 10
+  },
+  {
+   "action": "hades-victory",
+   "frames": 10
+  },
+  {
+   "action": "hades-walk-v2",
+   "frames": 10
+  },
+  {
+   "action": "hare-boast",
+   "frames": 11
+  },
+  {
+   "action": "hare-nap",
+   "frames": 11
+  },
+  {
+   "action": "hare-run",
+   "frames": 11
+  },
+  {
+   "action": "hare-wake",
+   "frames": 11
+  },
+  {
+   "action": "hecate-torches",
+   "frames": 10
+  },
+  {
+   "action": "hephaestus-bronze-bull",
+   "frames": 11
+  },
+  {
+   "action": "hephaestus-hammer",
+   "frames": 10
+  },
+  {
+   "action": "hephaestus-walk",
+   "frames": 10
+  },
+  {
+   "action": "hera-decree",
+   "frames": 10
+  },
+  {
+   "action": "hera-peacock",
+   "frames": 11
+  },
+  {
+   "action": "hera-walk",
+   "frames": 10
+  },
+  {
+   "action": "hermes-axe",
+   "frames": 10
+  },
+  {
+   "action": "hermes-caduceus",
+   "frames": 10
+  },
+  {
+   "action": "hestia-axe-swing",
+   "frames": 10
+  },
+  {
+   "action": "hestia-tend",
+   "frames": 10
+  },
+  {
+   "action": "hestia-walk",
+   "frames": 10
+  },
+  {
+   "action": "hippocrates-herbs",
+   "frames": 10
+  },
+  {
+   "action": "homer-recite",
+   "frames": 10
+  },
+  {
+   "action": "hound-bay",
+   "frames": 7
+  },
+  {
+   "action": "hound-idle",
+   "frames": 11
+  },
+  {
+   "action": "hound-run",
+   "frames": 11
+  },
+  {
+   "action": "hypnos-drift",
+   "frames": 10
+  },
+  {
+   "action": "hypnos-poppy",
+   "frames": 10
+  },
+  {
+   "action": "icarus-feather",
+   "frames": 10
+  },
+  {
+   "action": "lachesis-measure",
+   "frames": 10
+  },
+  {
+   "action": "melinoe-nightmare",
+   "frames": 10
+  },
+  {
+   "action": "moirae-trio",
+   "frames": 10
+  },
+  {
+   "action": "moros-doom",
+   "frames": 10
+  },
+  {
+   "action": "nemesis-scales",
+   "frames": 10
+  },
+  {
+   "action": "nemesis-sword",
+   "frames": 10
+  },
+  {
+   "action": "nyx-veil",
+   "frames": 10
+  },
+  {
+   "action": "orpheus-lyre",
+   "frames": 10
+  },
+  {
+   "action": "pegasus",
+   "frames": 10
+  },
+  {
+   "action": "persephone-pomegranate",
+   "frames": 10
+  },
+  {
+   "action": "phaethon-sun",
+   "frames": 10
+  },
+  {
+   "action": "plato-forms",
+   "frames": 10
+  },
+  {
+   "action": "poseidon-hippocamp",
+   "frames": 11
+  },
+  {
+   "action": "poseidon-ketos",
+   "frames": 11
+  },
+  {
+   "action": "poseidon-strike",
+   "frames": 10
+  },
+  {
+   "action": "poseidon-walk",
+   "frames": 10
+  },
+  {
+   "action": "prometheus-chained",
+   "frames": 10
+  },
+  {
+   "action": "socrates-question",
+   "frames": 10
+  },
+  {
+   "action": "thanatos-sword",
+   "frames": 10
+  },
+  {
+   "action": "tortoise-idle",
+   "frames": 11
+  },
+  {
+   "action": "tortoise-trophy",
+   "frames": 11
+  },
+  {
+   "action": "tortoise-walk",
+   "frames": 12
+  },
+  {
+   "action": "virgil-guide",
+   "frames": 10
+  },
+  {
+   "action": "wolf-howl",
+   "frames": 7
+  },
+  {
+   "action": "wolf-idle",
+   "frames": 11
+  },
+  {
+   "action": "wolf-run",
+   "frames": 11
+  },
+  {
+   "action": "zagreus-pomegranate",
+   "frames": 10
+  },
+  {
+   "action": "zeus-bolt",
+   "frames": 10
+  },
+  {
+   "action": "zeus-eagle",
+   "frames": 11
+  },
+  {
+   "action": "zeus-walk",
+   "frames": 10
+  }
+ ],
+ "total_actions": 110,
+ "note": "277 sprites / 38 characters / 138 actions at workshop count 2026-12-18; frames here are webp working copies"
+}

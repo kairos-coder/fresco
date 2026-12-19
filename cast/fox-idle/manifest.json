@@ -1,0 +1,182 @@
+{
+ "frame_w": 88,
+ "frame_h": 80,
+ "baseline": 77,
+ "anchor": [
+  44,
+  77
+ ],
+ "sequence": [
+  {
+   "frame": 0,
+   "hold": 1.8
+  },
+  {
+   "frame": 1,
+   "hold": 1.2
+  },
+  {
+   "frame": 2,
+   "hold": 0.9
+  },
+  {
+   "frame": 3,
+   "hold": 0.9
+  },
+  {
+   "frame": 6,
+   "hold": 1.8
+  },
+  {
+   "frame": 4,
+   "hold": 1.2
+  },
+  {
+   "frame": 5,
+   "hold": 1.2
+  },
+  {
+   "frame": 7,
+   "hold": 1.8
+  },
+  {
+   "frame": 2,
+   "hold": 0.7
+  },
+  {
+   "frame": 0,
+   "hold": 1.8
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "sit-alert",
+   "src_bbox": [
+    22,
+    56,
+    486,
+    481
+   ],
+   "placed": [
+    3,
+    4,
+    81,
+    74
+   ]
+  },
+  {
+   "frame": 1,
+   "name": "sit-breath",
+   "src_bbox": [
+    15,
+    58,
+    479,
+    481
+   ],
+   "placed": [
+    2,
+    4,
+    81,
+    74
+   ]
+  },
+  {
+   "frame": 2,
+   "name": "sit-blink",
+   "src_bbox": [
+    5,
+    58,
+    469,
+    481
+   ],
+   "placed": [
+    0,
+    4,
+    81,
+    74
+   ]
+  },
+  {
+   "frame": 3,
+   "name": "sit-blink-deep",
+   "src_bbox": [
+    0,
+    76,
+    442,
+    477
+   ],
+   "placed": [
+    -1,
+    8,
+    77,
+    70
+   ]
+  },
+  {
+   "frame": 4,
+   "name": "sit-ear",
+   "src_bbox": [
+    10,
+    34,
+    475,
+    451
+   ],
+   "placed": [
+    1,
+    5,
+    81,
+    73
+   ]
+  },
+  {
+   "frame": 5,
+   "name": "sit-breath-2",
+   "src_bbox": [
+    4,
+    22,
+    469,
+    451
+   ],
+   "placed": [
+    0,
+    3,
+    81,
+    75
+   ]
+  },
+  {
+   "frame": 6,
+   "name": "sit-alert-2",
+   "src_bbox": [
+    0,
+    32,
+    464,
+    451
+   ],
+   "placed": [
+    -1,
+    5,
+    81,
+    73
+   ]
+  },
+  {
+   "frame": 7,
+   "name": "sit-alert-3",
+   "src_bbox": [
+    0,
+    25,
+    466,
+    451
+   ],
+   "placed": [
+    -1,
+    3,
+    81,
+    74
+   ]
+  }
+ ],
+ "tails": 1
+}

@@ -1,0 +1,192 @@
+{
+ "frames": [
+  {
+   "filename": "run-a.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 80
+   },
+   "duration": 110
+  },
+  {
+   "filename": "run-b.png",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 80
+   },
+   "duration": 110
+  },
+  {
+   "filename": "run-c.png",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 80
+   },
+   "duration": 110
+  },
+  {
+   "filename": "run-d.png",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 80
+   },
+   "duration": 110
+  },
+  {
+   "filename": "run-e.png",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 80
+   },
+   "duration": 110
+  },
+  {
+   "filename": "run-f.png",
+   "frame": {
+    "x": 0,
+    "y": 80,
+    "w": 120,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 80
+   },
+   "duration": 110
+  },
+  {
+   "filename": "run-g.png",
+   "frame": {
+    "x": 120,
+    "y": 80,
+    "w": 120,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 80
+   },
+   "duration": 110
+  },
+  {
+   "filename": "run-h.png",
+   "frame": {
+    "x": 240,
+    "y": 80,
+    "w": 120,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 80
+   },
+   "duration": 110
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/LibreSprite/LibreSprite/",
+  "version": "1.2-dev (local build)",
+  "image": "wolf-run-sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 600,
+   "h": 160
+  },
+  "scale": "1",
+  "note": "packed locally in LibreSprite format"
+ }
+}

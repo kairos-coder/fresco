@@ -1,0 +1,246 @@
+{
+ "frame_w": 120,
+ "frame_h": 80,
+ "baseline": 74,
+ "anchor": [
+  60,
+  74
+ ],
+ "facing": "right",
+ "sequence": [
+  {
+   "frame": 0,
+   "hold": 0.11
+  },
+  {
+   "frame": 1,
+   "hold": 0.11
+  },
+  {
+   "frame": 2,
+   "hold": 0.11
+  },
+  {
+   "frame": 3,
+   "hold": 0.11
+  },
+  {
+   "frame": 4,
+   "hold": 0.11
+  },
+  {
+   "frame": 5,
+   "hold": 0.11
+  },
+  {
+   "frame": 6,
+   "hold": 0.11
+  },
+  {
+   "frame": 7,
+   "hold": 0.11
+  },
+  {
+   "frame": 0,
+   "hold": 0.11
+  },
+  {
+   "frame": 1,
+   "hold": 0.11
+  },
+  {
+   "frame": 2,
+   "hold": 0.11
+  },
+  {
+   "frame": 3,
+   "hold": 0.11
+  },
+  {
+   "frame": 4,
+   "hold": 0.11
+  },
+  {
+   "frame": 5,
+   "hold": 0.11
+  },
+  {
+   "frame": 6,
+   "hold": 0.11
+  },
+  {
+   "frame": 7,
+   "hold": 0.11
+  },
+  {
+   "frame": 0,
+   "hold": 0.11
+  },
+  {
+   "frame": 1,
+   "hold": 0.11
+  },
+  {
+   "frame": 2,
+   "hold": 0.11
+  },
+  {
+   "frame": 3,
+   "hold": 0.11
+  },
+  {
+   "frame": 4,
+   "hold": 0.11
+  },
+  {
+   "frame": 5,
+   "hold": 0.11
+  },
+  {
+   "frame": 6,
+   "hold": 0.11
+  },
+  {
+   "frame": 7,
+   "hold": 0.11
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "gallop-0",
+   "cell": 0,
+   "src_bbox": [
+    0,
+    114,
+    512,
+    438
+   ],
+   "placed": [
+    6,
+    5,
+    108,
+    68
+   ]
+  },
+  {
+   "frame": 1,
+   "name": "gallop-1",
+   "cell": 1,
+   "src_bbox": [
+    -24,
+    145,
+    507,
+    413
+   ],
+   "placed": [
+    1,
+    12,
+    112,
+    56
+   ]
+  },
+  {
+   "frame": 2,
+   "name": "gallop-2",
+   "cell": 2,
+   "src_bbox": [
+    -11,
+    151,
+    525,
+    383
+   ],
+   "placed": [
+    4,
+    13,
+    113,
+    49
+   ]
+  },
+  {
+   "frame": 3,
+   "name": "gallop-3",
+   "cell": 3,
+   "src_bbox": [
+    10,
+    99,
+    511,
+    406
+   ],
+   "placed": [
+    8,
+    2,
+    105,
+    65
+   ]
+  },
+  {
+   "frame": 4,
+   "name": "gallop-4",
+   "cell": 4,
+   "src_bbox": [
+    8,
+    154,
+    512,
+    422
+   ],
+   "placed": [
+    8,
+    14,
+    106,
+    56
+   ]
+  },
+  {
+   "frame": 5,
+   "name": "gather",
+   "cell": 5,
+   "src_bbox": [
+    23,
+    120,
+    494,
+    342
+   ],
+   "placed": [
+    11,
+    6,
+    99,
+    47
+   ]
+  },
+  {
+   "frame": 6,
+   "name": "land",
+   "cell": 6,
+   "src_bbox": [
+    12,
+    154,
+    505,
+    416
+   ],
+   "placed": [
+    9,
+    14,
+    104,
+    55
+   ]
+  },
+  {
+   "frame": 7,
+   "name": "gallop-7",
+   "cell": 7,
+   "src_bbox": [
+    -37,
+    161,
+    504,
+    421
+   ],
+   "placed": [
+    0,
+    15,
+    114,
+    55
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "key": "poseidon-ketos",
+ "source": "1000008148_12_k7fg.webp",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 88,
+ "sha256": "065cbab0ece6a648f4b15778ebd16056733c5a30d5aff21c45d8831a67d20165",
+ "label": "Poseidon Ketos (blue sea serpent)",
+ "baseline_mode": "center",
+ "sheet": "sheet.png",
+ "sheet_quantized": "sheet-quant.png",
+ "method": "connected-components on whole grid (creatures cross 4x2 cells); luminance silhouette + filled dark interior holes + luminance feather; uniform scale, fit width; palette-quantized sheet-quant.png (256c)"
+}

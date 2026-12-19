@@ -1,0 +1,178 @@
+{
+ "frame_w": 84,
+ "frame_h": 88,
+ "baseline": 84,
+ "anchor": [
+  42,
+  84
+ ],
+ "facing": "right",
+ "sequence": [
+  {
+   "frame": 0,
+   "hold": 1.4
+  },
+  {
+   "frame": 1,
+   "hold": 1.2
+  },
+  {
+   "frame": 2,
+   "hold": 0.8
+  },
+  {
+   "frame": 3,
+   "hold": 1.4
+  },
+  {
+   "frame": 4,
+   "hold": 1.1
+  },
+  {
+   "frame": 5,
+   "hold": 1.1
+  },
+  {
+   "frame": 6,
+   "hold": 1.2
+  },
+  {
+   "frame": 2,
+   "hold": 0.7
+  },
+  {
+   "frame": 7,
+   "hold": 1.6
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "alert",
+   "src_bbox": [
+    20,
+    119,
+    431,
+    553
+   ],
+   "placed": [
+    0,
+    0,
+    82,
+    87
+   ]
+  },
+  {
+   "frame": 1,
+   "name": "alert-2",
+   "src_bbox": [
+    23,
+    118,
+    432,
+    555
+   ],
+   "placed": [
+    0,
+    0,
+    82,
+    88
+   ]
+  },
+  {
+   "frame": 2,
+   "name": "blink",
+   "src_bbox": [
+    26,
+    118,
+    438,
+    556
+   ],
+   "placed": [
+    0,
+    0,
+    83,
+    88
+   ]
+  },
+  {
+   "frame": 3,
+   "name": "alert-3",
+   "src_bbox": [
+    29,
+    116,
+    422,
+    559
+   ],
+   "placed": [
+    0,
+    0,
+    78,
+    88
+   ]
+  },
+  {
+   "frame": 4,
+   "name": "head-down",
+   "src_bbox": [
+    20,
+    129,
+    438,
+    548
+   ],
+   "placed": [
+    0,
+    0,
+    84,
+    84
+   ]
+  },
+  {
+   "frame": 5,
+   "name": "preen",
+   "src_bbox": [
+    -17,
+    145,
+    451,
+    539
+   ],
+   "placed": [
+    0,
+    1,
+    84,
+    71
+   ]
+  },
+  {
+   "frame": 6,
+   "name": "alert-4",
+   "src_bbox": [
+    0,
+    124,
+    455,
+    576
+   ],
+   "placed": [
+    0,
+    0,
+    84,
+    84
+   ]
+  },
+  {
+   "frame": 7,
+   "name": "alert-5",
+   "src_bbox": [
+    27,
+    114,
+    439,
+    548
+   ],
+   "placed": [
+    0,
+    0,
+    83,
+    87
+   ]
+  }
+ ]
+}

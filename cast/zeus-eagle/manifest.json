@@ -1,0 +1,66 @@
+{
+ "key": "zeus-eagle",
+ "source": "1000008159_1_inpo.webp",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 88,
+ "baseline_mode": "center",
+ "label": "Zeus eagle with thunderbolt",
+ "note": "dark brown eagle, gold head, lightning bolt in talons; wings up frames 0-2, fold 3-5, dive 6-7; solid black bg, luminance-alpha + component cut",
+ "sheet": "sheet.png",
+ "sheet_embed": "sheet-embed.png",
+ "sheet_embed_bytes": 18341,
+ "sheet_bytes": 89273,
+ "source_boxes": [
+  [
+   9,
+   14,
+   536,
+   592
+  ],
+  [
+   508,
+   1,
+   1035,
+   591
+  ],
+  [
+   1018,
+   82,
+   1535,
+   592
+  ],
+  [
+   1502,
+   259,
+   2040,
+   591
+  ],
+  [
+   8,
+   754,
+   536,
+   1040
+  ],
+  [
+   504,
+   750,
+   1025,
+   1041
+  ],
+  [
+   1008,
+   714,
+   1529,
+   1074
+  ],
+  [
+   1504,
+   698,
+   2048,
+   1120
+  ]
+ ],
+ "sha256": "b95ec4bc0804080984fa7dc58f7437cc29f711cdb5e952f08742178f2733142d"
+}

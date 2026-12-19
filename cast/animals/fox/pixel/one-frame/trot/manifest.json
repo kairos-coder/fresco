@@ -1,0 +1,135 @@
+{
+ "frames": [
+  "trot"
+ ],
+ "grid": [
+  72,
+  128
+ ],
+ "fps": 12,
+ "rendered_frames": 72,
+ "duration_s": 6.0,
+ "steps": [
+  {
+   "caption": "A - subtle trot",
+   "frame": "trot",
+   "hold": 3,
+   "motion": {
+    "bob": 1,
+    "bob_cycles": 2,
+    "zoom": 0.025,
+    "zoom_mode": "pingpong"
+   },
+   "snow": {
+    "density": 75,
+    "drift": 1,
+    "seed": 7,
+    "speed": 0.7
+   },
+   "warp": [
+    {
+     "box": [
+      0.05,
+      0.35,
+      0.44,
+      0.57
+     ],
+     "cycles": 2,
+     "dy": -0.4,
+     "feather": 4,
+     "mode": "oscillate",
+     "shear_x": -0.5
+    },
+    {
+     "box": [
+      0.16,
+      0.66,
+      0.58,
+      0.93
+     ],
+     "cycles": 2,
+     "dx": -0.4,
+     "dy": 0.3,
+     "feather": 3,
+     "mode": "oscillate",
+     "phase": 0.5
+    },
+    {
+     "box": [
+      0.48,
+      0.62,
+      1.0,
+      0.92
+     ],
+     "cycles": 1,
+     "dy": 0.4,
+     "feather": 4,
+     "mode": "oscillate",
+     "shear_x": 0.5
+    }
+   ]
+  },
+  {
+   "caption": "B - lively trot",
+   "frame": "trot",
+   "hold": 3,
+   "motion": {
+    "bob": 1,
+    "bob_cycles": 4,
+    "zoom": 0.05,
+    "zoom_mode": "pingpong"
+   },
+   "snow": {
+    "density": 130,
+    "drift": 1,
+    "seed": 11,
+    "speed": 1.2
+   },
+   "warp": [
+    {
+     "box": [
+      0.05,
+      0.35,
+      0.44,
+      0.57
+     ],
+     "cycles": 2,
+     "dx": -0.5,
+     "dy": -0.7,
+     "feather": 4,
+     "mode": "oscillate",
+     "shear_x": -1.0
+    },
+    {
+     "box": [
+      0.16,
+      0.66,
+      0.58,
+      0.93
+     ],
+     "cycles": 4,
+     "dx": -0.7,
+     "dy": 0.5,
+     "feather": 3,
+     "mode": "oscillate",
+     "phase": 0.5
+    },
+    {
+     "box": [
+      0.48,
+      0.62,
+      1.0,
+      0.92
+     ],
+     "cycles": 2,
+     "dx": 0.5,
+     "dy": 0.7,
+     "feather": 4,
+     "mode": "oscillate",
+     "phase": 0.3,
+     "shear_x": 1.0
+    }
+   ]
+  }
+ ]
+}

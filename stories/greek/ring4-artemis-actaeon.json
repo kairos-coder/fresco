@@ -1,0 +1,29 @@
+{
+ "id": "ring4-artemis-actaeon",
+ "title": "ARTEMIS AND ACTAEON",
+ "source": "Ring 4 \u00b7 Ovid, Metamorphoses 3",
+ "grid": "sets/scene-grids/artemis-scene-grid.webp",
+ "focal": [
+  0.52,
+  0.52,
+  0.58,
+  0.62
+ ],
+ "caps": [
+  "He saw Artemis bathing.",
+  "By chance, at noon.",
+  "Tell them you saw me. If you can.",
+  "The grove keeps its secrets.",
+  "PUGNA OLYMPI"
+ ],
+ "lines": [
+  "He saw Artemis bathing. She made sure he could never tell.",
+  "Actaeon hunted the groves with his hounds, and by chance, at noon, he came upon a spring where Artemis was bathing, unseen by mortal eyes.",
+  "She splashed water in his face. Now tell them you saw me, if you can. Horns rose from his head. His neck lengthened. The hunter became a stag.",
+  "His own hounds caught his scent, and tore down their master, calling for Actaeon, who could not answer. The grove keeps its secrets. So does the goddess.",
+  "Pugna Olympi. The myth is the gate."
+ ],
+ "layout": "stack4",
+ "door": "kairos-coder.github.io/gaia/battle-olympus",
+ "tradition": "recorded Greek myth, public domain; narration is Ealdforn retelling"
+}

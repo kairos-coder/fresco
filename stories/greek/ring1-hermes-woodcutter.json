@@ -1,0 +1,29 @@
+{
+ "id": "ring1-hermes-woodcutter",
+ "title": "HERMES AND THE WOODCUTTER",
+ "source": "Ring 1 \u00b7 Aesop, Perry 173",
+ "grid": "sets/scene-grids/hermes-scene-grid.webp",
+ "focal": [
+  0.42,
+  0.48,
+  0.48,
+  0.55
+ ],
+ "caps": [
+  "Lie to a god about an axe.",
+  "Is this yours?",
+  "No. Mine was iron.",
+  "Honesty opens the first gate.",
+  "PUGNA OLYMPI"
+ ],
+ "lines": [
+  "Lie to a god about an axe, and see what happens.",
+  "A woodcutter lost his axe in the river, and sat down and wept. Hermes rose from the water holding an axe made of gold. Is this yours, he asked.",
+  "No, said the woodcutter. Mine was iron. Hermes dove again, and brought up silver. Not mine either. The third time, he brought up the worn iron axe.",
+  "That one is mine. So Hermes gave him all three, because he told the truth when lying would have paid. The first gate of Olympus is not strength. It is honesty.",
+  "Pugna Olympi. The myth is the gate."
+ ],
+ "layout": "stack4",
+ "door": "kairos-coder.github.io/gaia/battle-olympus",
+ "tradition": "recorded Greek myth, public domain; narration is Ealdforn retelling"
+}

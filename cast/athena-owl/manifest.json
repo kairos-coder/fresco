@@ -1,0 +1,65 @@
+{
+ "key": "athena-owl",
+ "source": "1000008156_6_6df8.webp",
+ "label": "Athena owl with olive sprig",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 88,
+ "baseline_type": "center",
+ "scale": 0.3,
+ "sheet": "sheet.png",
+ "sheet_quant": "sheet-quant.png",
+ "src_bboxes": [
+  [
+   40,
+   0,
+   512,
+   560
+  ],
+  [
+   520,
+   80,
+   1000,
+   552
+  ],
+  [
+   1002,
+   256,
+   1562,
+   544
+  ],
+  [
+   1520,
+   256,
+   2048,
+   610
+  ],
+  [
+   8,
+   768,
+   504,
+   992
+  ],
+  [
+   516,
+   768,
+   1008,
+   1008
+  ],
+  [
+   1008,
+   576,
+   1481,
+   1078
+  ],
+  [
+   1527,
+   576,
+   2000,
+   1080
+  ]
+ ],
+ "note": "little owl in flight, olive sprig in talons; wing clipped at top frame 0 and right edge frame 3 in source",
+ "sha256": "abf425e08d4987b12b226574bb5639baf064f10609f398893fd176c8dd5247b3"
+}

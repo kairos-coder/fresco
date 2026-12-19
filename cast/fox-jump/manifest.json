@@ -1,0 +1,190 @@
+{
+ "frame_w": 88,
+ "frame_h": 80,
+ "baseline": 77,
+ "anchor": [
+  44,
+  77
+ ],
+ "facing": "right",
+ "sequence": [
+  {
+   "frame": 0,
+   "hold": 0.9
+  },
+  {
+   "frame": 1,
+   "hold": 0.7
+  },
+  {
+   "frame": 2,
+   "hold": 0.45
+  },
+  {
+   "frame": 3,
+   "hold": 0.5
+  },
+  {
+   "frame": 4,
+   "hold": 0.45
+  },
+  {
+   "frame": 5,
+   "hold": 0.5
+  },
+  {
+   "frame": 6,
+   "hold": 0.8
+  },
+  {
+   "frame": 2,
+   "hold": 0.45
+  },
+  {
+   "frame": 3,
+   "hold": 0.5
+  },
+  {
+   "frame": 4,
+   "hold": 0.45
+  },
+  {
+   "frame": 5,
+   "hold": 0.5
+  },
+  {
+   "frame": 7,
+   "hold": 1.4
+  }
+ ],
+ "frames": [
+  {
+   "frame": 0,
+   "name": "sit-look",
+   "src_bbox": [
+    33,
+    181,
+    491,
+    481
+   ],
+   "placed": [
+    5,
+    25,
+    80,
+    52
+   ]
+  },
+  {
+   "frame": 1,
+   "name": "sit-look-2",
+   "src_bbox": [
+    22,
+    188,
+    478,
+    481
+   ],
+   "placed": [
+    3,
+    27,
+    79,
+    51
+   ]
+  },
+  {
+   "frame": 2,
+   "name": "rear-up",
+   "src_bbox": [
+    34,
+    78,
+    409,
+    477
+   ],
+   "placed": [
+    5,
+    7,
+    65,
+    70
+   ]
+  },
+  {
+   "frame": 3,
+   "name": "airborne-reach",
+   "src_bbox": [
+    32,
+    71,
+    413,
+    466
+   ],
+   "placed": [
+    5,
+    6,
+    66,
+    69
+   ]
+  },
+  {
+   "frame": 4,
+   "name": "descend",
+   "src_bbox": [
+    49,
+    60,
+    427,
+    451
+   ],
+   "placed": [
+    8,
+    10,
+    66,
+    68
+   ]
+  },
+  {
+   "frame": 5,
+   "name": "land",
+   "src_bbox": [
+    29,
+    109,
+    423,
+    451
+   ],
+   "placed": [
+    5,
+    18,
+    69,
+    60
+   ]
+  },
+  {
+   "frame": 6,
+   "name": "crouch-look",
+   "src_bbox": [
+    12,
+    184,
+    404,
+    451
+   ],
+   "placed": [
+    2,
+    31,
+    68,
+    47
+   ]
+  },
+  {
+   "frame": 7,
+   "name": "sit-look-3",
+   "src_bbox": [
+    9,
+    173,
+    439,
+    451
+   ],
+   "placed": [
+    1,
+    29,
+    75,
+    49
+   ]
+  }
+ ]
+}

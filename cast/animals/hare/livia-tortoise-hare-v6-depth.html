@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Tortoise &amp; the Hare — Livia v6 + Gemini depth</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d18}
+body{display:grid;place-items:center;font-family:ui-rounded,"Avenir Next","Segoe UI",system-ui,sans-serif}
+#wrap{position:relative;width:720px;height:1280px;overflow:hidden;flex:none;transform-origin:center center;background:#13233a}
+svg{display:block;width:720px;height:1280px}
+#caption{position:absolute;z-index:5;top:64px;left:42px;right:42px;min-height:132px;padding:17px 24px 19px;border:1px solid #ffffff42;border-radius:22px;background:linear-gradient(145deg,#071326ed,#0a172bdc);color:#fff8e8;text-align:center;box-shadow:0 12px 30px #0007}
+#kicker{font-size:16px;letter-spacing:.34em;text-transform:uppercase;color:#ffd98a;font-weight:850}
+#line{font-size:34px;line-height:1.13;font-weight:800;margin-top:8px;text-wrap:balance}
+#dots{position:absolute;z-index:6;top:28px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+#dots i{display:block;width:32px;height:6px;border-radius:10px;background:#ffffff48}
+#dots i.on{background:#ffd98a;box-shadow:0 0 12px #ffd98a}
+</style>
+</head>
+<body>
+<div id="wrap">
+<svg id="stage" viewBox="0 0 720 1280" role="img" aria-label="The Tortoise and the Hare in three animated scenes"></svg>
+<div id="dots"><i></i><i></i><i></i></div>
+<div id="caption"><div id="kicker">The Tortoise &amp; the Hare</div><div id="line"></div></div>
+</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),svg=$("#stage");
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
+const pulse=t=>Math.sin(t* Math.PI*2);
+function rng(seed){let x=seed>>>0;return()=>((x=(1664525*x+1013904223)>>>0)/4294967296)}
+const CONFIG={title:"The Tortoise & the Hare",duration:60,beats:[
+ {name:"scene-1-start-line",start:0,end:18,caption:"“No one can beat me!” boasts the Hare."},
+ {name:"scene-2-forest-climb",start:18,end:43,caption:"He naps. Tortoise climbs steadily past."},
+ {name:"scene-3-finish-hill",start:43,end:60,caption:"Tortoise wins. Slow and steady wins the race."}
+]};
+const defs=`<defs>
+ <linearGradient id="skyA" x2="0" y2="1"><stop stop-color="#09152e"/><stop offset=".55" stop-color="#294967"/><stop offset="1" stop-color="#9bb8c3"/></linearGradient>
+ <linearGradient id="skyB" x2="0" y2="1"><stop stop-color="#102238"/><stop offset=".58" stop-color="#31544f"/><stop offset="1" stop-color="#a8bdb0"/></linearGradient>
+ <linearGradient id="skyC" x2="0" y2="1"><stop stop-color="#1b3151"/><stop offset=".55" stop-color="#66899b"/><stop offset="1" stop-color="#f1d7a4"/></linearGradient>
+ <linearGradient id="road" x2="1" y2="1"><stop stop-color="#66513b"/><stop offset=".5" stop-color="#443c32"/><stop offset="1" stop-color="#594637"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#ffe9a8" stop-opacity=".82"/><stop offset="1" stop-color="#ffd16e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#f5fbff"/><stop offset="1" stop-color="#b8cedd"/></linearGradient>
+ <linearGradient id="fogFar" x2="0" y2="1"><stop stop-color="#8fa3bf" stop-opacity="0"/><stop offset=".55" stop-color="#8fa3bf" stop-opacity=".34"/><stop offset="1" stop-color="#cbe3ef" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="fogNear" x2="0" y2="1"><stop stop-color="#cbe3ef" stop-opacity="0"/><stop offset="1" stop-color="#cbe3ef" stop-opacity=".20"/></linearGradient>
+ <radialGradient id="vignette" cx=".5" cy=".46" r=".78"><stop offset=".58" stop-color="#03050a" stop-opacity="0"/><stop offset="1" stop-color="#03050a" stop-opacity=".62"/></radialGradient>
+ <radialGradient id="moonGlow"><stop stop-color="#fff5cc" stop-opacity=".9"/><stop offset=".45" stop-color="#ffd27f" stop-opacity=".34"/><stop offset="1" stop-color="#ffd27f" stop-opacity="0"/></radialGradient>
+ </defs>`;
+function eye(x,y,closed=false){return closed?`<path d="M${x-7} ${y}q7 7 14 0" stroke="#302833" stroke-width="4" fill="none" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="${y}" rx="5.5" ry="6" fill="#24202a"/><circle cx="${x+2}" cy="${y-2}" r="1.8" fill="white"/>`}
+function hare({closed=false,ear=0,step=0,look=false}={}){
+ const bob=Math.abs(Math.sin(step*6.28))*5;
+ return `<g transform="translate(0,${-bob})">
+ <ellipse cx="0" cy="5" rx="86" ry="13" fill="#172536" opacity=".18"/>
+ <ellipse cx="-32" cy="-31" rx="34" ry="25" fill="#e8ddc9"/>
+ <ellipse cx="-52" cy="-48" rx="19" ry="18" fill="#f2e9d8"/>
+ <path d="M-58 -55Q-68 -118 -16 -134Q42 -144 66 -91Q82 -48 40 -17Q-16 2 -58 -55Z" fill="#e9ddc8"/>
+ <ellipse cx="23" cy="-55" rx="35" ry="43" fill="#f7efdf"/>
+ <g transform="translate(43,-126)">
+  <g transform="rotate(${-10+ear} -9 -18)"><path d="M-19 -12Q-38 -100 -12 -124Q10 -109 2 -7Z" fill="#e8dcc8"/><path d="M-13 -23Q-27 -93 -12 -108Q1 -91 -4 -20Z" fill="#e9a0b2"/></g>
+  <g transform="rotate(${10-ear*.55} 15 -16)"><path d="M4 -12Q0 -104 24 -121Q43 -100 24 -6Z" fill="#ddc9ad"/><path d="M12 -23Q12 -93 24 -106Q35 -86 22 -19Z" fill="#e99bb0"/></g>
+  <circle cx="7" cy="0" r="39" fill="#f0e5d1"/><ellipse cx="36" cy="13" rx="20" ry="15" fill="#faf3e4"/>
+  ${eye(look?-1:19,-9,closed)}
+  <path d="M49 7q8 3 2 9q-7 4-12-2Z" fill="#d66c83"/><path d="M41 22q9 7 18 1" stroke="#92785d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="5" cy="17" r="9" fill="#e9a0b2" opacity=".48"/>
+ </g></g>`;
+}
+function tortoise({step=0,blink=false}={}){
+ return `<g>
+ <ellipse cx="0" cy="5" rx="86" ry="13" fill="#172536" opacity=".2"/>
+ <g fill="#77945c">${[-43,-7,31].map((x,i)=>`<ellipse cx="${x}" cy="-8" rx="19" ry="13" transform="rotate(${Math.sin(step*6+i*2)*11} ${x} -8)"/>`).join("")}</g>
+ <path d="M-78 -5Q-85 -79 -13 -104Q63 -108 81 -42Q88 -9 44 -3L-43 -1Q-72 0 -78 -5Z" fill="#587744" stroke="#405d34" stroke-width="5"/>
+ <g fill="none" stroke="#3e5a32" stroke-width="5"><path d="M-50 -91L-20 -69L-50 -38L-77 -58Z"/><path d="M-20 -69L18 -88L49 -52L8 -27L-50 -38Z"/><path d="M18 -88L58 -73L73 -35L49 -52Z"/><path d="M-50 -38L8 -27L2 -4L-53 -4Z"/></g>
+ <path d="M48 -53Q75 -78 100 -56Q121 -35 106 -13Q91 6 61 -8L42 -22Z" fill="#8eae68"/><ellipse cx="92" cy="-37" rx="27" ry="20" fill="#a6c47a"/>
+ ${eye(99,-43,blink)}<path d="M109 -24q8 5 16 -1" stroke="#4e6739" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ </g>`;
+}
+function pine(x,y,s,p=0){const c=[["#174b3e","#205b49","#2e6b55"],["#25465a","#315b6d","#487789"],["#1e493d","#32634d","#47795a"]][p];return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-7" y="-12" width="14" height="30" fill="#493725"/>${[0,1,2,3].map(i=>{let w=126-i*18,yy=-320+i*69;return `<path d="M0 ${yy}L${w} ${yy+130}Q0 ${yy+89} ${-w} ${yy+130}Z" fill="${c[i%3]}"/><path d="M0 ${yy}L${w*.54} ${yy+70}Q0 ${yy+50} ${-w*.54} ${yy+70}Z" fill="#dce9e7" opacity=".34"/>`}).join("")}</g>`}
+function woods(seed,count,y,lo,hi,p){let r=rng(seed);return Array.from({length:count},(_,i)=>pine(-45+i*810/(count-1),y,lo+r()*(hi-lo),p)).join("")}
+function stars(seed,count,t,top=210,span=430){let r=rng(seed);return Array.from({length:count},(_,i)=>{let x=r()*720,y=top+r()*span,z=.8+r()*1.8;return `<circle cx="${x}" cy="${y}" r="${z}" fill="#fff" opacity="${.35+.35*Math.abs(Math.sin(t*.7+i))}"/>`}).join("")}
+function lamp(x,y,r=130){return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#lamp)"/><g transform="translate(${x},${y})"><rect x="-10" y="-18" width="20" height="32" rx="6" fill="#332c24"/><rect x="-6" y="-13" width="12" height="23" rx="3" fill="#ffd783"/><path d="M-10 -18Q0 -31 10 -18" stroke="#332c24" stroke-width="4" fill="none"/></g>`}
+function ground(y,fill="#dceaf2"){return `<path d="M-30 ${y}Q145 ${y-75} 340 ${y-8}T750 ${y-42}V1280H-30Z" fill="${fill}"/><path d="M-20 ${y+130}Q180 ${y+65} 360 ${y+135}T740 ${y+95}" fill="none" stroke="#a9c5d7" stroke-width="5" stroke-dasharray="20 17" opacity=".8"/>`}
+function shadow(x,y,rx,ry){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#203449" opacity=".27"/>`}
+function flag(x,y){return `<g><path d="M${x} ${y}v160" stroke="#493727" stroke-width="8"/><path d="M${x+5} ${y+5}h92v58h-92Z" fill="#f4f0df" stroke="#26252a" stroke-width="3"/>${Array.from({length:4},(_,r)=>Array.from({length:6},(_,c)=>`<rect x="${x+5+c*15.3}" y="${y+5+r*14.5}" width="15.3" height="14.5" fill="${(r+c)%2?"#f8f5e9":"#24242b"}"/>`).join("")).join("")}</g>`}
+function confetti(t){return Array.from({length:46},(_,i)=>{let r=rng(700+i),x=360+(r()-.5)*510,y=660+((t-8)*26+r()*390)%490;return `<rect x="${x}" y="${y}" width="${6+r()*7}" height="9" rx="2" fill="${["#ffd47d","#ee9aa9","#79d4bb","#a5c8ef"][i%4]}" opacity=".88" transform="rotate(${i*37+t*55} ${x} ${y})"/>`}).join("")}
+
+/* Scene 1: close start-line composition. The camera tracks the hare's real run
+   while the forest and ground slide past; the tortoise begins its steady travel. */
+function scene1(t){
+ const run=smooth(t/16),hx=lerp(175,540,run),tx=lerp(120,245,smooth(t/18));
+ const hy=875+Math.sin(t*7)*5,ty=1090+Math.sin(t*2.1)*2;
+ const bgShift=(t*23)%180;
+ const trees=`<g transform="translate(${-bgShift},0)">${woods(101,13,830,.68,.96,0)}${woods(102,12,1010,.9,1.16,2)}</g>`;
+ const snow=Array.from({length:22},(_,i)=>{let x=(i*107+t*(10+i%4)*2)%760-20,y=(i*61+t*(9+i%5)*2)%830+310;return `<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="#fff" opacity=".55"/>`}).join("");
+ const speedlines=t>4&&t<15?Array.from({length:9},(_,i)=>`<path d="M${hx-170-i*13} ${hy-60+i*18}h${25+i%3*12}" stroke="#fff0c3" stroke-width="4" opacity="${.45*(1-i/12)}" stroke-linecap="round"/>`).join(""):"";
+ return `<rect width="720" height="1280" fill="url(#skyA)"/><circle cx="565" cy="365" r="58" fill="#fff0c9" opacity=".9"/><circle cx="565" cy="365" r="100" fill="#fff0c9" opacity=".1"/>${stars(101,66,t,220,430)}
+ <path d="M0 700Q170 590 350 690T720 640V1280H0Z" fill="#1a5144"/>${trees}
+ ${ground(940)}<path d="M0 1100H720" stroke="#9dbbd1" stroke-width="5" stroke-dasharray="22 16"/>${snow}${lamp(70,915,140)}${lamp(650,900,140)}
+ ${speedlines}
+ ${shadow(hx,hy+12,92,15)}<g transform="translate(${hx},${hy}) scale(1.05)">${hare({ear:Math.sin(t*3)*8,step:t*2.6})}</g>
+ ${shadow(tx,ty+12,115,16)}<g transform="translate(${tx},${ty}) scale(1.16)">${tortoise({step:t*.8})}</g>
+ <path d="M70 1120H650" stroke="#222832" stroke-width="12" stroke-dasharray="18 14" opacity=".95"/>`;
+}
+
+/* Scene 2: narrow, earthy switchback track through dense layered woodland.
+   Lane A (hare/right) and Lane B (tortoise/left) remain visibly separate. */
+function scene2(t){
+ // A narrow woodland footpath forms a long switchback loop: it climbs from
+ // the lower-left to the upper-right, then curls back down toward the lower-left.
+ // The racers use the ascending leg; the return leg makes the route legible
+ // as a winding trail rather than a broad road.
+ const upPath="M82 1305 C135 1195 365 1195 388 1070 C414 935 125 930 126 795 C127 660 470 670 492 530 C514 395 285 385 330 245 C350 180 500 135 615 105";
+ const downPath="M615 105 C700 205 615 300 520 395 C420 495 650 600 560 720 C470 840 655 930 515 1040 C400 1145 270 1220 82 1305";
+ const trail=(d)=>`<path d="${d}" fill="none" stroke="#2d2215" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><path d="${d}" pathLength="100" fill="none" stroke="#514435" stroke-width="46" stroke-dasharray="30 70" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#5d4832" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" pathLength="100" fill="none" stroke="#8c6d48" stroke-width="34" stroke-dasharray="30 70" stroke-linecap="round" opacity=".9"/><path d="${d}" fill="none" stroke="#a4835a" stroke-width="7" stroke-linecap="round" opacity=".30"/><path d="${d}" fill="none" stroke="#c9ad7e" stroke-width="2.5" stroke-dasharray="2 26" stroke-linecap="round" opacity=".55"/>`;
+ // Large overlapping firs occupy the whole depth of the forest, not just its edges.
+ const forest=(seed,rowCount)=>{
+  let r=rng(seed),out="";
+  for(let row=0;row<rowCount;row++){
+   const baseY=535+row*235,step=93+row*9;
+   for(let x=-115;x<850;x+=step){
+    const xx=x+(r()-.5)*58,yy=baseY+(r()-.5)*72;
+    const sc=1.12+row*.22+r()*.34;
+    out+=pine(xx,yy,sc,(row+Math.floor(r()*3))%3);
+   }
+  }
+  return out;
+ };
+ const deep=forest(521,3);
+ const near=forest(522,2);
+ const fireflies=Array.from({length:30},(_,i)=>{let r=rng(930+i),x=r()*720,y=210+r()*1000;return `<circle cx="${x}" cy="${y}" r="${2+r()*2.5}" fill="#f4d58a" opacity="${.2+.3*Math.abs(Math.sin(t*.8+i))}"/>`}).join("");
+ const dust=t<10?Array.from({length:15},(_,i)=>{let r=rng(610+i),x=110+(r()-.5)*110-(t*27)%130,y=1120+r()*100;return `<circle cx="${x}" cy="${y}" r="${3+r()*4}" fill="#c5ad82" opacity="${.5-i*.022}"/>`}).join(""):"";
+ // Deterministic keyframe interpolation for both racers.
+ const at=(keys,time)=>{
+  if(time<=keys[0][0])return [keys[0][1],keys[0][2]];
+  for(let i=1;i<keys.length;i++)if(time<=keys[i][0]){
+   const a=keys[i-1],b=keys[i],q=smooth((time-a[0])/(b[0]-a[0]));
+   return [lerp(a[1],b[1],q),lerp(a[2],b[2],q)];
+  }
+  const k=keys[keys.length-1];return [k[1],k[2]];
+ };
+ // Hare dashes through each bend, glances back, then settles upright off the trail.
+ const [hx,hy]=at([[0,105,1120],[2,320,1030],[4,145,850],[6,405,690],[8,215,520],[10,545,300],[11,625,430],[12,570,545]],t);
+ const look=t>=9.4&&t<11.6;
+ const sleeping=t>=12;
+ const hareX=sleeping?570:hx,hareY=sleeping?545:hy;
+ // The tortoise follows the climb and passes the resting hare in the open,
+ // remaining on screen for the full overtake and continuing toward the summit.
+ const [tx,ty]=at([[0,92,1190],[6,250,1050],[11,145,875],[16,270,720],[19,405,625],[21,408,528],[23,370,430],[25,300,315]],t);
+ const hareScale=.9,tortScale=.92;
+ const zzz=sleeping?`<g font-family="system-ui" font-weight="900" fill="#fff3d5" stroke="#243a36" stroke-width="3" paint-order="stroke" text-anchor="middle"><text x="${hareX-48}" y="${hareY-185}" font-size="36">Z</text><text x="${hareX-76}" y="${hareY-232}" font-size="46">Z</text><text x="${hareX-104}" y="${hareY-282}" font-size="56">Z</text></g>`:"";
+ const runningDust=t<10?Array.from({length:11},(_,i)=>{let r=rng(720+i),x=hx-70-r()*55,y=hy+20+r()*75;return `<circle cx="${x}" cy="${y}" r="${3+r()*4}" fill="#c9b38c" opacity="${.55-i*.035}"/>`}).join(""):"";
+ const passSpark=t>19&&t<24?`<path d="M${tx+115} ${ty-95}q36 -25 63 -4" fill="none" stroke="#f8dfa0" stroke-width="4" stroke-dasharray="7 9" opacity=".9"/>`:"";
+ const driftX=Math.sin(t*.5)*12,driftY=Math.cos(t*.3)*8;
+ const fgTrunk=(x,w,lean)=>`<g transform="translate(${x},0) rotate(${lean} 0 1280)"><path d="M0 1280L${w*.32} 210L${w*.68} 210L${w} 1280Z" fill="#17100a"/><path d="M${w*.38} 1280L${w*.46} 300M${w*.62} 1280L${w*.58} 420" stroke="#33241a" stroke-width="7" fill="none" opacity=".8"/><path d="M${w/2} 235L${w*1.9} 390L${w/2} 340L${-w*.9} 390Z" fill="#102e28"/><path d="M${w/2} 150L${w*1.55} 275L${w/2} 235L${-w*.55} 275Z" fill="#173d33"/></g>`;
+ return `<rect width="720" height="1280" fill="url(#skyB)"/>
+ <circle cx="585" cy="300" r="150" fill="url(#moonGlow)"/><circle cx="585" cy="300" r="42" fill="#fff3cf" opacity=".85"/>
+ <path d="M0 0H720V1280H0Z" fill="#123c34" opacity=".28"/>
+ ${stars(523,48,t,190,560)}
+ <g transform="translate(${-driftX*.2},${-driftY*.2})" opacity=".72">${deep}</g>
+ <rect width="720" height="1280" fill="url(#fogFar)"/>
+ <g transform="translate(${-driftX*.5},${-driftY*.5})">${near}</g>
+ ${trail(downPath)}${trail(upPath)}
+ <rect y="760" width="720" height="520" fill="url(#fogNear)"/>
+ ${fireflies}${lamp(70,925,118)}${lamp(650,790,112)}
+ ${dust}${runningDust}
+ ${shadow(hareX,hareY+8,76,13)}<g transform="translate(${hareX},${hareY}) scale(${hareScale})">${hare({closed:sleeping,ear:sleeping?0:Math.sin(t*5)*8,step:sleeping?0:t*4,look})}</g>
+ ${shadow(tx,ty+9,84*tortScale,13*tortScale)}<g transform="translate(${tx},${ty}) scale(${tortScale})">${tortoise({step:t*1.2,blink:t>22})}</g>
+ ${zzz}${passSpark}
+ <g transform="translate(${-driftX},0)">${fgTrunk(-82,118,1.2)}${fgTrunk(686,104,-1.4)}</g>`;
+}
+/* Scene 3: clear finish hill, grounded feet, checkered finish and held victory. */
+function scene3(t){
+ const finishX=455;
+ const race=smooth(t/8.2);
+ const tx=lerp(112,535,race),ty=1092;
+ const hareWake=t>=10.5;
+ const hareRun=smooth((t-11.2)/4.8);
+ const hx=hareWake?lerp(560,512,hareRun):560;
+ const hy=hareWake?lerp(680,818,hareRun):680;
+ const crossed=t>=7.2;
+ const report=t>=7.3;
+ const trophyIn=smooth((t-8.6)/1.2);
+ const dejected=t>=15.5;
+ const forestFar=woods(311,14,790,.72,1.12,1);
+ const forestMid=woods(312,15,960,1.0,1.35,2);
+ const forestNear=woods(313,12,1080,1.18,1.48,0);
+ const groundShape=`<path d="M-30 850Q130 740 310 820T750 770V1280H-30Z" fill="#315c4c"/><path d="M-30 1000Q140 900 330 980T750 920V1280H-30Z" fill="url(#snow)"/><path d="M-30 1130Q160 1050 355 1110T750 1070V1280H-30Z" fill="#c7d9e2"/>`;
+ const finishStripe=Array.from({length:12},(_,i)=>`<rect x="${finishX-14+(i%2)*14}" y="${940+Math.floor(i/2)*28}" width="14" height="28" fill="${(i+Math.floor(i/2))%2?'#f8f4e9':'#222832'}"/>`).join("");
+ const flagTop=`<path d="M${finishX} 820v390" stroke="#292b2b" stroke-width="8" stroke-dasharray="14 10"/><g transform="translate(${finishX+12},850)"><path d="M0 0h100v65H0Z" fill="#f6f0df" stroke="#292b2b" stroke-width="3"/>${Array.from({length:4},(_,r)=>Array.from({length:6},(_,c)=>`<rect x="${c*16.67}" y="${r*16.25}" width="16.67" height="16.25" fill="${(r+c)%2?'#f8f4e9':'#24242b'}"/>`).join("")).join("")}</g>`;
+ // Ceremonial starter's pistol is held upright by the finish steward and fires
+ // only a stylized starburst, sound rings and confetti -- no projectile or impact.
+ const pistol=`<g transform="translate(104,1000)"><ellipse cx="0" cy="38" rx="62" ry="12" fill="#243449" opacity=".2"/><path d="M-18 0h58q10 0 10 10v13H-18Z" fill="#55432f" stroke="#2c2a27" stroke-width="4"/><path d="M-10 22h22l-4 42h-19Z" fill="#71543a" stroke="#2c2a27" stroke-width="4"/><path d="M35 4l17 -15" stroke="#d6bd8c" stroke-width="7" stroke-linecap="round"/><circle cx="48" cy="-12" r="7" fill="#e7d6ad"/></g>`;
+ const muzzleFlash=(report&&t<8.0)?`<g transform="translate(164,980)"><path d="M0 -58l13 36 39 -20 -23 35 39 14 -43 8 15 39 -34 -26 -28 34 8 -43 -42 -3 38 -20 -24 -34 39 16Z" fill="#fff2b7" stroke="#e8b95d" stroke-width="5"/><circle r="68" fill="#ffe69b" opacity=".22"/><path d="M-76 -7q-30 -28 -48 -4M75 -5q32 -25 49 -2M0 -85q-5 -24 8 -40" fill="none" stroke="#fff1bc" stroke-width="6" stroke-linecap="round"/></g>`:"";
+ const soundRings=report?`<g fill="none" stroke="#fff0b6" stroke-width="6" opacity="${Math.max(.18,1-(t-7.3)/2.2)}"><path d="M178 920q60 55 0 110"/><path d="M194 900q88 75 0 150"/><path d="M210 880q116 95 0 190"/></g>`:"";
+ const confettiBurst=report?Array.from({length:72},(_,i)=>{let r=rng(880+i),age=Math.max(0,t-7.3),x=360+(r()-.5)*Math.min(560,180+age*110),y=965+r()*-210+age*age*(8+r()*3);return `<rect x="${x}" y="${y}" width="${6+r()*8}" height="${9+r()*8}" rx="2" fill="${['#ffd47d','#ee9aa9','#79d4bb','#a5c8ef'][i%4]}" opacity="${clamp(1-age/9,.15,.95)}" transform="rotate(${i*39+age*75} ${x} ${y})"/>`}).join(""):"";
+ const trophy=`<g transform="translate(590,850) scale(${trophyIn})"><ellipse cx="0" cy="86" rx="62" ry="12" fill="#243449" opacity=".24"/><path d="M-35 -38h70v42q0 48 -35 55Q-35 52 -35 4Z" fill="#f4c84f" stroke="#9b702b" stroke-width="6"/><path d="M-35 -25q-46 -4 -42 28q4 30 45 24M35 -25q46 -4 42 28q-4 30 -45 24" fill="none" stroke="#e7b83e" stroke-width="10"/><path d="M-8 59h16v18h-16Z" fill="#c58b32"/><path d="M-35 76h70v13h-70Z" fill="#80552c"/><path d="M-15 -18l15 -10 15 10 -6 18H-9Z" fill="#fff0a4" opacity=".8"/></g>`;
+ const sleepyHare=`<g transform="translate(${hx},${hy}) scale(${hareWake?lerp(.48,.72,hareRun):.48})">${hare({closed:!hareWake,ear:hareWake?(dejected?36:18):0,step:hareWake?t*2:0,look:hareWake})}</g>`;
+ const hareZ= !hareWake?`<g font-family="system-ui" font-weight="900" fill="#fff3d5" stroke="#243a36" stroke-width="3" paint-order="stroke"><text x="590" y="565" font-size="28">Z</text><text x="615" y="530" font-size="35">Z</text><text x="642" y="490" font-size="42">Z</text></g>`:"";
+ const tortoiseGroup=`<g transform="translate(${tx},${ty}) scale(1.24)">${tortoise({step:t<8?t*1.4:0,blink:t>12})}</g>`;
+ const victorySpark= crossed?`<g fill="#fff4cf"><path d="M330 760l12 28 31 3-24 20 7 30-26-17-26 17 8-30-24-20 31-3Z"/><path d="M470 700l8 20 22 2-17 14 5 22-18-12-18 12 5-22-17-14 22-2Z"/></g>`:"";
+ const sadMarks=dejected?`<g stroke="#6e7c83" stroke-width="5" fill="none" stroke-linecap="round"><path d="M625 760l-10 12 10 12M650 760l-10 12 10 12"/></g>`:"";
+ return `<rect width="720" height="1280" fill="url(#skyC)"/><circle cx="565" cy="355" r="94" fill="#ffe7ad" opacity=".92"/><circle cx="565" cy="355" r="150" fill="#ffe7ad" opacity=".12"/>${stars(313,50,t,210,440)}
+ <g opacity=".72">${forestFar}</g>${groundShape}<g opacity=".94">${forestMid}</g><g>${forestNear}</g>
+ <path d="M0 1160Q180 1090 360 1140T720 1100" fill="none" stroke="#9dbbd0" stroke-width="6" stroke-dasharray="20 16"/>
+ ${lamp(70,900,135)}${lamp(650,875,135)}
+ <!-- distant sleeping hare on the far hillside -->
+ ${shadow(560,755,49,9)}${sleepyHare}${hareZ}
+ <!-- finish line and foreground race lane -->
+ <path d="M0 1180H720" stroke="#24252b" stroke-width="14" stroke-dasharray="18 13" opacity=".85"/>
+ ${flagTop}${finishStripe}
+ ${pistol}${muzzleFlash}${soundRings}
+ ${shadow(tx,ty+14,112,17)}${tortoiseGroup}
+ ${trophy}${confettiBurst}${victorySpark}${sadMarks}
+ <g opacity="${crossed?1:0}"><path d="M245 875q-30 -32 -58 -5M390 850q28 -36 56 -7" fill="none" stroke="#ffe7a6" stroke-width="7" stroke-linecap="round"/></g>`;
+}
+function render(t){
+ const a=18,b=43,fade=1.1;
+ if(t<a-fade/2)return scene1(t);
+ if(t<a+fade/2){let q=clamp((t-(a-fade/2))/fade);return `<g opacity="${1-q}">${scene1(a)}</g><g opacity="${q}">${scene2(0)}</g>`}
+ if(t<b-fade/2)return scene2(t-a);
+ if(t<b+fade/2){let q=clamp((t-(b-fade/2))/fade);return `<g opacity="${1-q}">${scene2(b-a)}</g><g opacity="${q}">${scene3(0)}</g>`}
+ return scene3(t-b);
+}
+let current=0,playing=false,raf=0,origin=0;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const query=new URLSearchParams(location.search);
+function setBeat(t){
+ current=clamp(Number(t)||0,0,CONFIG.duration);
+ svg.innerHTML=defs+render(current)+`<rect width="720" height="1280" fill="url(#vignette)"/>`;
+ const beat=CONFIG.beats.find(x=>current>=x.start&&current<x.end)||CONFIG.beats[2];
+ $("#kicker").textContent=CONFIG.title;$("#line").textContent=beat.caption;
+ [...$("#dots").children].forEach((el,i)=>el.classList.toggle("on",CONFIG.beats[i]===beat));
+ return current;
+}
+function tick(now){setBeat(((now-origin)/1000)%CONFIG.duration);if(playing)raf=requestAnimationFrame(tick)}
+function play(){if(reduced)return;playing=true;origin=performance.now()-current*1000;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function pause(){playing=false;cancelAnimationFrame(raf)}
+function fit(){const s=Math.min(innerWidth/720,innerHeight/1280);$("#wrap").style.transform=`scale(${s})`}
+addEventListener("resize",fit);fit();
+window.__scene={duration:CONFIG.duration,beats:CONFIG.beats,setBeat,play,pause,get time(){return current},config:CONFIG};
+if(query.has("still")){setBeat(query.get("still"));pause()}else{setBeat(0);if(!reduced)play()}
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "key": "dionysus-panther",
+ "source": "1000008149_11_m6od.webp",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 172,
+ "sha256": "24965a2d08f116a3bf3847f20225a0d516ca175c3deac531be412f5cf3bd917a",
+ "label": "Dionysus black panther (grapevine collar)",
+ "baseline_mode": "ground",
+ "sheet": "sheet.png",
+ "sheet_quantized": "sheet-quant.png",
+ "method": "connected-components on whole grid (creatures cross 4x2 cells); luminance silhouette + filled dark interior holes + luminance feather; uniform scale, fit width; palette-quantized sheet-quant.png (256c)"
+}

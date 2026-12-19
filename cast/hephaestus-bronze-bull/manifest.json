@@ -1,0 +1,65 @@
+{
+ "key": "hephaestus-bronze-bull",
+ "source": "1000008153_9_hes2.webp",
+ "label": "Hephaestus bronze bull breathing fire",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 172,
+ "baseline_type": "ground",
+ "scale": 0.2801,
+ "sheet": "sheet.png",
+ "sheet_quant": "sheet-quant.png",
+ "src_bboxes": [
+  [
+   0,
+   150,
+   568,
+   533
+  ],
+  [
+   477,
+   144,
+   1056,
+   544
+  ],
+  [
+   960,
+   160,
+   1544,
+   544
+  ],
+  [
+   1465,
+   164,
+   2048,
+   544
+  ],
+  [
+   0,
+   656,
+   560,
+   1016
+  ],
+  [
+   445,
+   656,
+   1052,
+   1031
+  ],
+  [
+   942,
+   640,
+   1503,
+   1044
+  ],
+  [
+   1464,
+   608,
+   2048,
+   1048
+  ]
+ ],
+ "note": "bronze automaton bull, glowing seams, fire breath frames 6-7; frame 6 fire touches frame 7 rump in source, watershed+fire-color split; frame 7 fire clipped at right source edge",
+ "sha256": "a40c1e1aca5d95f5356e2e0c78692921282a0e4f73fdf54ac1cff4da8f7f2dc2"
+}

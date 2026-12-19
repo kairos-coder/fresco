@@ -1,0 +1,66 @@
+{
+ "key": "hera-peacock",
+ "source": "1000008157_3_smyd.webp",
+ "frame_w": 176,
+ "frame_h": 176,
+ "frames": 8,
+ "baseline": 172,
+ "baseline_mode": "ground",
+ "label": "Hera peacock",
+ "note": "peacock stride frames 0-2, tail lifting 3, full fan display 4-7; frame 0 tail tip touches source left edge; solid black bg, component cut",
+ "sheet": "sheet.png",
+ "sheet_embed": "sheet-embed.png",
+ "sheet_embed_bytes": 27551,
+ "sheet_bytes": 105753,
+ "source_boxes": [
+  [
+   0,
+   128,
+   500,
+   570
+  ],
+  [
+   440,
+   128,
+   996,
+   560
+  ],
+  [
+   971,
+   128,
+   1489,
+   566
+  ],
+  [
+   1538,
+   86,
+   2009,
+   513
+  ],
+  [
+   45,
+   542,
+   496,
+   1104
+  ],
+  [
+   525,
+   535,
+   999,
+   1104
+  ],
+  [
+   1024,
+   529,
+   1501,
+   1104
+  ],
+  [
+   1520,
+   532,
+   2007,
+   1104
+  ]
+ ],
+ "sha256": "35106fcb253528a340907bbcdcacea25483d8b56b7523d5201fac25c147effae"
+}

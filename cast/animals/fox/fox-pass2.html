@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fox Library Pass 2 — A Sleek + D Plush Tail — Stills Only</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#efeae0;color:#1c1813;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.sheet{max-width:1560px;margin:0 auto;padding:26px 24px 64px}
+header.top{border-bottom:2px solid #1c1813;padding-bottom:14px;margin-bottom:22px}
+header.top h1{font-size:28px;letter-spacing:.04em;margin:0 0 8px}
+header.top .sub{font-size:13.5px;color:#554d40;line-height:1.55;max-width:1250px}
+.tag{display:inline-block;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;background:#1c1813;color:#f6f1e6;padding:5px 9px;border-radius:6px;margin-right:8px}
+section.var{margin:0 0 32px;padding:16px 16px 12px;background:#f8f5ee;border:1px solid #d8d1c1;border-radius:16px}
+.vhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.letter{font:800 32px/1 ui-sans-serif;background:#1c1813;color:#f8f5ee;border-radius:10px;padding:6px 13px}
+.vhead h2{margin:0;font-size:21px;letter-spacing:.1em}
+.vnote{font-size:13.5px;color:#554d40;margin:0}
+.poses{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.cell{background:#fffdf8;border:1px solid #ddd5c4;border-radius:12px;padding:8px 8px 6px}
+.clabel{font:700 11px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#2b251d;margin:0 2px 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.clabel span{font-weight:500;color:#7a705e;letter-spacing:.02em;text-transform:none}
+.params{margin-top:12px;font:12px/1.6 ui-monospace,Menlo,monospace;color:#554d40;background:#efe9db;border-radius:8px;padding:8px 10px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle;margin:0 3px 0 4px;border:1px solid #0002}
+svg{display:block}
+footer.foot{margin-top:8px;padding-top:12px;border-top:1px solid #c9c1b0;font-size:12.5px;color:#554d40;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <h1><span class="tag">STILLS ONLY · PASS 2</span>FOX — A SLEEK BODY + D PLUSH TAIL</h1>
+    <div class="sub">
+      Daedalus for Matthew, 2026-12-15. Matthew's pick applied: <b>A Sleek</b> body, legs, head, muzzle, ears, proportions and markings unchanged — <b>D Plush's fluffy tail</b> grafted on.
+      No animation, no playback, no Fox &amp; Crow v3 — waiting on approval. Same sheet structure and labels as pass 1.
+      Tail colours are A's (coat / cream tip / dark stroke) so it reads as one fox; D supplies volume, fur amplitude and the big cream tip, scaled to A's rump and rooted with a small coat-coloured collar so the join is masked. Helpers unchanged: <code>drawFox(body, pose, tail)</code>.
+    </div>
+  </header>
+  <div id="sheet"></div>
+  <footer class="foot">
+    <b>Pass 2 graft note:</b> tail drawn behind the rump (root hidden inside torso), root tapered to 70% so its base matches A's slimmer rump, three-lobe fur collar in A's coat over the seam. Droop curve shortened so the plush tip rests at the ground line instead of sinking below it.
+  </footer>
+</div>
+<script>
+"use strict";
+const R2D=Math.PI/180;
+const f=x=>Math.round(x*10)/10;
+const pa=a=>f(a[0])+' '+f(a[1]);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
+const rot=(x,y,deg)=>{const a=deg*R2D,c=Math.cos(a),s=Math.sin(a);return [x*c-y*s, x*s+y*c];};
+function bezPt(p0,p1,p2,p3,t){
+  const u=1-t;
+  return [
+    u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],
+    u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]
+  ];
+}
+
+/* ============ A SLEEK BODY (unchanged from pass 1) ============ */
+const A={
+  legL:98, legT:10, uf:0.46, ufH:0.52, torsoLen:106, torsoDepth:44, tuck:12, chest:8,
+  neckDX:30, neckDY:30, headR:21, snout:36, earH:30, earW:14, earTilt:-8,
+  fur:0.12,
+  coat:'#d4652a', dark:'#a94a1c', cream:'#f3e7d2', sock:'#2b1c14', sockDark:'#1c120d',
+  tip:'#f3e7d2', earIn:'#e7ac86', nose:'#191411',
+  bib:0.45, cheekRuff:0.3, bellyCream:0.15, backFur:0.15,
+  blackEar:false, blaze:false, mask:false
+};
+
+/* ============ D PLUSH TAIL SPEC (shape/volume/fur/tip only) ============ */
+const T={
+  len:118,          /* D 130, scaled to A */
+  w:22,             /* D 28, scaled to A's rump */
+  bulge:1.68,       /* D 1.72 */
+  tipW:14,          /* D 18 */
+  tipFrac:0.34,     /* D 0.34 kept */
+  fur:0.52,         /* D 0.55 */
+  rootScale:0.70    /* graft: root tapered into A's rump */
+};
+
+/* ================= HEAD / FACE HELPERS ================= */
+function ear(v, bx, by, angle, sc, far, flip){
+  const w=v.earW*sc, h=v.earH*sc, t=v.earTilt;
+  const tipx=t*0.35;
+  return `<g transform="translate(${f(bx)},${f(by)}) rotate(${f(angle)})${flip?' scale(-1,1)':''}">
+    <path d="M${f(-w*0.55)} ${f(w*0.35)} Q${f(-w*0.35)} ${f(-h*0.5)} ${f(tipx)} ${f(-h)} Q${f(w*0.45)} ${f(-h*0.45)} ${f(w*0.62)} ${f(w*0.3)} Z" fill="${far?v.dark:v.coat}" stroke="${v.dark}" stroke-width="1.5" stroke-linejoin="round"/>
+    ${far?'':`<path d="M${f(-w*0.18)} ${f(w*0.06)} L${f(tipx - w*0.06)} ${f(-h*0.7)} L${f(w*0.42)} ${f(w*0.08)} Z" fill="${v.earIn}" opacity=".95"/>`}
+    ${v.blackEar?`<path d="M${f(tipx - w*0.22)} ${f(-h*0.78)} L${f(tipx)} ${f(-h)} L${f(tipx + w*0.26)} ${f(-h*0.74)} Z" fill="#221912"/>`:''}
+  </g>`;
+}
+function eye(v,x,y,s,state,brow){
+  let g='';
+  if(state==='closed'){
+    g=`<path d="M${f(x-s)} ${f(y)} Q${f(x)} ${f(y+s*0.8)} ${f(x+s)} ${f(y)}" stroke="#1d1410" stroke-width="${f(s*0.36)}" fill="none" stroke-linecap="round"/>`;
+  } else {
+    g+=`<path d="M${f(x-s)} ${f(y)} Q${f(x)} ${f(y-s*0.95)} ${f(x+s)} ${f(y)} Q${f(x)} ${f(y+s*0.78)} ${f(x-s)} ${f(y)} Z" fill="#e2a13a" stroke="#1d1410" stroke-width="1.6"/>`;
+    g+=`<circle cx="${f(x+s*0.16)}" cy="${f(y-s*0.02)}" r="${f(s*0.42)}" fill="#120d09"/><circle cx="${f(x-s*0.05)}" cy="${f(y-s*0.28)}" r="${f(s*0.16)}" fill="#fff" opacity=".92"/>`;
+    if(state==='half'||state==='proud'){
+      g+=`<path d="M${f(x-s*1.15)} ${f(y-s*0.05)} L${f(x+s*1.15)} ${f(y-s*0.05)} L${f(x+s*1.2)} ${f(y-s*1.15)} L${f(x-s*1.2)} ${f(y-s*1.15)} Z" fill="${v.coat}"/><path d="M${f(x-s*1.1)} ${f(y-s*0.06)} L${f(x+s*1.1)} ${f(y-s*0.06)}" stroke="#1d1410" stroke-width="2"/>`;
+    }
+  }
+  g+=`<path d="M${f(x-s*1.25)} ${f(y-s*(1.15+brow*0.4))} Q${f(x)} ${f(y-s*(1.75+brow*0.8))} ${f(x+s*1.25)} ${f(y-s*(1.15+brow*0.4))}" stroke="${v.dark}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+  return g;
+}
+function headProfile(v,o){
+  const R=v.headR, SL=v.snout, ER=o.earRot||0;
+  const tipX=R*0.95+SL;
+  let s='';
+  s+=ear(v, -R*0.42, -R*0.62, ER-12, 0.94, true, false);
+  if(v.cheekRuff>0.25){
+    s+=`<path d="M${f(-R*0.8)} ${f(R*0.05)} C${f(-R*1.35)} ${f(R*0.1)} ${f(-R*1.25)} ${f(R*0.5)} ${f(-R*0.95)} ${f(R*0.42)} C${f(-R*1.2)} ${f(R*0.72)} ${f(-R*0.9)} ${f(R*0.95)} ${f(-R*0.62)} ${f(R*0.62)} C${f(-R*0.5)} ${f(R*0.92)} ${f(-R*0.15)} ${f(R*0.95)} ${f(-R*0.1)} ${f(R*0.6)} Z" fill="${v.cream}" stroke="${v.dark}" stroke-width="1.2"/>`;
+  }
+  s+=`<ellipse cx="0" cy="0" rx="${f(R*1.02)}" ry="${f(R*0.94)}" fill="${v.coat}"/>`;
+  s+=`<path d="M${f(R*0.25)} ${f(-R*0.62)} C${f(R*0.75)} ${f(-R*0.6)} ${f(R*0.55+SL*0.5)} ${f(-R*0.28)} ${f(tipX)} ${f(R*0.02)} L${f(tipX-1)} ${f(R*0.14)} L${f(R*0.15)} ${f(R*0.4)} Z" fill="${v.coat}"/>`;
+  s+=`<path d="M${f(R*0.08)} ${f(R*0.34)} C${f(R*0.5+SL*0.35)} ${f(R*0.42)} ${f(R*0.75+SL*0.5)} ${f(R*0.34)} ${f(tipX-3)} ${f(R*0.12)} L${f(tipX-9)} ${f(R*0.2)} C${f(R*0.6+SL*0.35)} ${f(R*0.52)} ${f(R*0.3)} ${f(R*0.62)} ${f(R*0.02)} ${f(R*0.6)} Z" fill="${v.cream}"/>`;
+  s+=`<ellipse cx="${f(R*0.05)}" cy="${f(R*0.42)}" rx="${f(R*0.45)}" ry="${f(R*0.3)}" fill="${v.cream}" opacity=".95"/>`;
+  if(v.blaze){
+    s+=`<path d="M${f(-R*0.1)} ${f(-R*0.9)} C${f(R*0.3)} ${f(-R*0.85)} ${f(R*0.6+SL*0.4)} ${f(-R*0.5)} ${f(tipX-6)} ${f(-R*0.02)} L${f(tipX-10)} ${f(R*0.06)} C${f(R*0.55+SL*0.35)} ${f(-R*0.36)} ${f(R*0.2)} ${f(-R*0.6)} ${f(-R*0.15)} ${f(-R*0.62)} Z" fill="${v.cream}" opacity=".9"/>`;
+  }
+  if(v.mask){
+    s+=`<path d="M${f(R*0.2)} ${f(-R*0.25)} L${f(R*0.7+SL*0.6)} ${f(-R*0.05)}" stroke="${v.dark}" stroke-width="3" opacity=".7" fill="none"/>`;
+  }
+  const mo=clamp(o.mouth||0);
+  if(mo>0.03){
+    s+=`<path d="M${f(R*0.35)} ${f(R*0.34)} L${f(tipX-10)} ${f(R*0.18)} L${f(tipX-16)} ${f(R*0.22+16*mo)} L${f(R*0.42)} ${f(R*0.42+10*mo)} Z" fill="#5e2320"/>`;
+    s+=`<path d="M${f(R*0.3)} ${f(R*0.44+9*mo)} L${f(tipX-18)} ${f(R*0.22+16*mo)} L${f(tipX-26)} ${f(R*0.32+16*mo)} L${f(R*0.3)} ${f(R*0.62+8*mo)} Z" fill="${v.cream}"/>`;
+  }
+  s+=`<path d="M${f(R*0.3)} ${f(R*0.36)} Q${f(R*0.65+SL*0.3)} ${f(R*0.42)} ${f(tipX-8)} ${f(R*0.2)}" stroke="${v.dark}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="${f(tipX-2)}" cy="${f(R*0.06)}" rx="6.5" ry="5.5" fill="${v.nose}"/><circle cx="${f(tipX-4)}" cy="${f(R*0.01)}" r="1.7" fill="#fff" opacity=".55"/>`;
+  s+=eye(v, R*0.42, -R*0.12, R*0.26, o.eye||'open', o.brow||0);
+  s+=ear(v, R*0.04, -R*0.66, ER, 1.0, false, false);
+  return s;
+}
+function headFront(v,o){
+  const R=v.headR;
+  let s='';
+  s+=ear(v, -R*0.52, -R*0.6, -14, 0.98, false, true);
+  s+=ear(v,  R*0.52, -R*0.6,  14, 0.98, false, false);
+  s+=`<ellipse cx="0" cy="0" rx="${f(R*1.06)}" ry="${f(R*1.0)}" fill="${v.coat}"/>`;
+  s+=`<ellipse cx="${f(-R*0.78)}" cy="${f(R*0.22)}" rx="${f(R*0.44)}" ry="${f(R*0.34)}" fill="${v.cream}"/>`;
+  s+=`<ellipse cx="${f(R*0.78)}" cy="${f(R*0.22)}" rx="${f(R*0.44)}" ry="${f(R*0.34)}" fill="${v.cream}"/>`;
+  if(v.cheekRuff>0.4){
+    s+=`<path d="M${f(-R*1.05)} ${f(R*0.2)} l${f(-R*0.3)} ${f(R*0.1)} l${f(R*0.18)} ${f(R*0.16)} l${f(-R*0.22)} ${f(R*0.18)} l${f(R*0.32)} ${f(R*0.06)} Z" fill="${v.cream}" stroke="${v.dark}" stroke-width="1"/>`;
+    s+=`<path d="M${f(R*1.05)} ${f(R*0.2)} l${f(R*0.3)} ${f(R*0.1)} l${f(-R*0.18)} ${f(R*0.16)} l${f(R*0.22)} ${f(R*0.18)} l${f(-R*0.32)} ${f(R*0.06)} Z" fill="${v.cream}" stroke="${v.dark}" stroke-width="1"/>`;
+  }
+  s+=`<path d="M${f(-R*0.38)} ${f(R*0.05)} C${f(-R*0.36)} ${f(R*0.55)} ${f(-R*0.14)} ${f(R*0.92)} ${f(R*0.06)} ${f(R*0.94)} C${f(R*0.32)} ${f(R*0.92)} ${f(R*0.44)} ${f(R*0.52)} ${f(R*0.4)} ${f(R*0.05)} Z" fill="${v.coat}"/>`;
+  s+=`<path d="M${f(-R*0.34)} ${f(R*0.45)} C${f(-R*0.3)} ${f(R*0.72)} ${f(-R*0.12)} ${f(R*0.92)} ${f(R*0.06)} ${f(R*0.94)} C${f(R*0.28)} ${f(R*0.9)} ${f(R*0.4)} ${f(R*0.66)} ${f(R*0.38)} ${f(R*0.44)} C${f(R*0.2)} ${f(R*0.56)} ${f(-R*0.16)} ${f(R*0.56)} ${f(-R*0.34)} ${f(R*0.45)} Z" fill="${v.cream}"/>`;
+  if(v.blaze){
+    s+=`<path d="M${f(-R*0.2)} ${f(-R*0.95)} C${f(R*0.05)} ${f(-R*0.85)} ${f(R*0.16)} ${f(-R*0.4)} ${f(R*0.1)} ${f(R*0.5)} L${f(-R*0.08)} ${f(R*0.5)} C${f(-R*0.12)} ${f(-R*0.4)} ${f(-R*0.26)} ${f(-R*0.8)} ${f(-R*0.2)} ${f(-R*0.95)} Z" fill="${v.cream}"/>`;
+  }
+  s+=`<ellipse cx="${f(R*0.06)}" cy="${f(R*0.9)}" rx="6.6" ry="5.4" fill="${v.nose}"/><circle cx="${f(R*0.04)}" cy="${f(R*0.85)}" r="1.6" fill="#fff" opacity=".55"/>`;
+  s+=`<path d="M${f(R*0.06)} ${f(R*0.96)} L${f(R*0.06)} ${f(R*1.06)} M${f(-R*0.16)} ${f(R*1.06)} Q${f(R*0.06)} ${f(R*1.18)} ${f(R*0.28)} ${f(R*1.06)}" stroke="${v.dark}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  s+=eye(v, -R*0.42, -R*0.06, R*0.25, o.eye||'open', 0);
+  s+=eye(v,  R*0.44, -R*0.08, R*0.23, o.eye||'open', 0);
+  return s;
+}
+
+/* ================= NECK / TORSO / TAIL / LEGS ================= */
+function neckSvg(v, hc, hrot, TD, yK, yB){
+  const TL=v.torsoLen, R=v.headR;
+  const baseTop=[TL-12, yK+TD*0.30];
+  const baseBot=[TL, yB-8];
+  const bt=rot(-R*0.62,-R*0.45,hrot), bb=rot(-R*0.5,R*0.6,hrot);
+  const hbt=[hc[0]+bt[0], hc[1]+bt[1]], hbb=[hc[0]+bb[0], hc[1]+bb[1]];
+  const midT=[(baseTop[0]+hbt[0])/2 - TD*0.06, (baseTop[1]+hbt[1])/2 - TD*0.05];
+  const midB=[(baseBot[0]+hbb[0])/2 - TD*0.02, (baseBot[1]+hbb[1])/2 + TD*0.06];
+  let s=`<path d="M${pa(baseTop)} Q${pa(midT)} ${pa(hbt)} L${pa(hbb)} Q${pa(midB)} ${pa(baseBot)} Z" fill="${v.coat}" stroke="${v.dark}" stroke-width="2"/>`;
+  if(v.bib>0.3){
+    const t2=[lerp(hbb[0],hbt[0],0.42), lerp(hbb[1],hbt[1],0.42)];
+    s+=`<path d="M${pa([lerp(baseBot[0],baseTop[0],0.35), lerp(baseBot[1],baseTop[1],0.35)])} Q${pa(midB)} ${pa(hbb)} L${pa(t2)} Q${pa([midB[0]-TD*0.12, midB[1]-TD*0.02])} ${pa([baseBot[0]-TD*0.14, baseBot[1]-TD*0.28])} Z" fill="${v.cream}" opacity=".95"/>`;
+  }
+  return s;
+}
+function torsoD(v, slump=0){
+  const TL=v.torsoLen, TD=v.torsoDepth, tuck=v.tuck||0, chest=v.chest||0;
+  const yK=10-TD, yB=10;
+  const A=[-8, yK+14];
+  const c1=[14, yK-8-slump*18];
+  const c2=[TL-24, yK-10-slump*18];
+  const B=[TL+4, yK+4+slump*8];
+  const c3=[TL+18+chest*0.5, yK+TD*0.32];
+  const c4=[TL+16, yB-18];
+  const C=[TL+4, yB+2];
+  const c5=[TL-14, yB+10];
+  const c6=[30, yB+12];
+  const D=[14, yB+6-tuck];
+  const c7=[-8, yB-2];
+  const c8=[-14, yK+26];
+  return `M${pa(A)} C${pa(c1)} ${pa(c2)} ${pa(B)} C${pa(c3)} ${pa(c4)} ${pa(C)} C${pa(c5)} ${pa(c6)} ${pa(D)} C${pa(c7)} ${pa(c8)} ${pa(A)} Z`;
+}
+function torsoExtras(v, slump=0){
+  const TL=v.torsoLen, TD=v.torsoDepth, yK=10-TD, yB=10;
+  let s='';
+  if(v.bellyCream>0.1){
+    s+=`<path d="M${f(TL-22)} ${f(yB-18)} C${f(TL-44)} ${f(yB-8)} ${f(38)} ${f(yB-6)} ${f(20)} ${f(yB-14-slump*6)} C${f(28)} ${f(yB+2)} ${f(TL-30)} ${f(yB+4)} ${f(TL-10)} ${f(yB-6)} Z" fill="${v.cream}" opacity="${f(.55+.45*v.bellyCream)}"/>`;
+  }
+  if(v.backFur>0.05){
+    for(let i=0;i<6;i++){
+      const t=i/5, x=lerp(16, TL-16, t);
+      const y=yK+2-Math.sin(t*Math.PI)*TD*0.07-slump*14*Math.sin(t*Math.PI);
+      const h=5+11*v.backFur;
+      s+=`<path d="M${f(x-7)} ${f(y+5)} L${f(x-1)} ${f(y+5)} L${f(x-9)} ${f(y-h)} Z" fill="${v.dark}" opacity=".95"/>`;
+    }
+  }
+  if(v.bib>0.05){
+    s+=`<path d="M${f(TL-12)} ${f(yK+TD*0.30)} C${f(TL+4+6*v.bib)} ${f(yK+TD*0.42)} ${f(TL+10+8*v.bib)} ${f(yK+TD*0.78)} ${f(TL)} ${f(yB+4)} C${f(TL-14)} ${f(yB+6)} ${f(TL-24)} ${f(yB-8)} ${f(TL-18)} ${f(yK+TD*0.55)} Z" fill="${v.cream}"/>`;
+    for(let i=0;i<4;i++){
+      const yy=yK+TD*(0.42+i*0.14), xx=TL+2+(6+6*v.bib)*Math.sin(Math.PI*(0.22+i*0.2));
+      s+=`<path d="M${f(xx-4)} ${f(yy)} l6 5 l-6 4" stroke="${v.cream}" stroke-width="4" fill="none" stroke-linejoin="round"/>`;
+    }
+  }
+  if(v.fur>0.28){
+    for(let i=0;i<5;i++){
+      const x=lerp(TL-34, 24, i/4), y=yB+3;
+      s+=`<path d="M${f(x-9)} ${f(y-3)} L${f(x+9)} ${f(y-3)} L${f(x-2)} ${f(y+7+v.fur*7)} Z" fill="${v.coat}"/>`;
+    }
+  }
+  return s;
+}
+function rootCollar(v){
+  /* three fur lobes in A's coat over the tail seam */
+  return `<g>
+    <path d="M2 -8 C-8 -16 -18 -16 -24 -10 C-16 -6 -8 -4 2 0 Z" fill="${v.coat}" stroke="${v.dark}" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M2 2 C-10 -2 -20 2 -26 8 C-16 10 -6 8 3 5 Z" fill="${v.coat}" stroke="${v.dark}" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M0 -2 C-10 -6 -22 -4 -30 -1 C-20 4 -8 4 2 3 Z" fill="${v.coat}" opacity=".92"/>
+  </g>`;
+}
+function tailParams(name){
+  if(name==='wagLow') return {c1x:-0.28,c1y:0.16,c2x:-0.6,c2y:0.24,tx:-0.9,ty:0.14,rot:0};
+  if(name==='wagUp')  return {c1x:-0.28,c1y:0.02,c2x:-0.58,c2y:-0.18,tx:-0.86,ty:-0.42,rot:0};
+  if(name==='droop')  return {c1x:-0.12,c1y:0.30,c2x:-0.30,c2y:0.64,tx:-0.50,ty:0.82,rot:0};
+  if(name==='stream') return {c1x:-0.34,c1y:0.02,c2x:-0.70,c2y:-0.04,tx:-1.0,ty:-0.02,rot:0};
+  if(name==='up')     return {c1x:-0.20,c1y:-0.10,c2x:-0.50,c2y:-0.42,tx:-0.78,ty:-0.72,rot:0};
+  return {c1x:-0.28,c1y:0.10,c2x:-0.60,c2y:0.06,tx:-0.92,ty:-0.14,rot:0};
+}
+function tailSvg(v,P,T){
+  const L=T.len;
+  const b=[0,0], c1=[P.c1x*L,P.c1y*L], c2=[P.c2x*L,P.c2y*L], e=[P.tx*L,P.ty*L];
+  const n=18, pts=[];
+  for(let i=0;i<=n;i++) pts.push(bezPt(b,c1,c2,e,i/n));
+  const widthAt=t=>{
+    const base=lerp(T.w, T.tipW, Math.pow(t,1.6));
+    const bulge=1+(T.bulge-1)*Math.pow(Math.sin(Math.PI*Math.min(1,t)),0.85);
+    const rb=T.rootScale+(1-T.rootScale)*smooth(clamp(t/0.16));
+    return base*bulge*rb;
+  };
+  const edge=(i,sign,mul)=>{
+    const p=pts[i], p0=pts[Math.max(0,i-1)], p1=pts[Math.min(n,i+1)];
+    let dx=p1[0]-p0[0], dy=p1[1]-p0[1]; const len=Math.hypot(dx,dy)||1; dx/=len; dy/=len;
+    const nx=-dy, ny=dx, w=widthAt(i/n)*mul;
+    return [p[0]+nx*w*sign*0.5, p[1]+ny*w*sign*0.5];
+  };
+  const build=(t0,t1,color,widen)=>{
+    const i0=Math.round(t0*n), i1=Math.round(t1*n);
+    const top=[], bot=[];
+    for(let i=i0;i<=i1;i++){
+      const fz=T.fur*0.55;
+      const mt=1+(fz?(i%2? fz*1.1: -fz*0.3):0);
+      const mb=1+(fz?(i%2? fz*0.3: fz*1.15):0);
+      top.push(edge(i,-1,mt*(widen||1)));
+      bot.push(edge(i, 1,mb*(widen||1)));
+    }
+    let d='M'+pa(top[0]);
+    for(let i=1;i<top.length;i++) d+=' L'+pa(top[i]);
+    for(let i=bot.length-1;i>=0;i--) d+=' L'+pa(bot[i]);
+    d+=' Z';
+    return `<path d="${d}" fill="${color}" stroke="${v.dark}" stroke-width="1.5" stroke-linejoin="round"/>`;
+  };
+  const t0=Math.max(0, 1-T.tipFrac);
+  let s=build(0,Math.min(1,t0+0.02),v.coat,1);
+  let cl='M'+pa(pts[2]);
+  for(let i=3;i<=n-2;i++) cl+=' L'+pa(pts[i]);
+  s+=`<path d="${cl}" stroke="${v.dark}" stroke-width="1.8" fill="none" opacity=".28"/>`;
+  s+=`<path d="${cl}" stroke="#ffffff" stroke-width="2.2" fill="none" opacity=".10" transform="translate(-2,-3)"/>`;
+  s+=build(t0,1,v.tip,1.06);
+  return `<g transform="rotate(${f(P.rot||0)})">${s}</g>`;
+}
+function legSvg(v,jx,jy,len,a1,a2,planted,far,hind){
+  const uf = hind? v.ufH : v.uf;
+  const lu0=len*uf, ll0=len*(1-uf);
+  const c1=Math.cos(a1*R2D), c2=Math.cos(a2*R2D);
+  let k=1;
+  if(planted){ const drop=c1*lu0+c2*ll0; if(drop>1) k=Math.max(0.55,Math.min(1.75,(-jy)/drop)); }
+  const lu=lu0*k, ll=ll0*k;
+  const kx=jx+Math.sin(a1*R2D)*lu, ky=jy+c1*lu;
+  const fx=kx+Math.sin(a2*R2D)*ll, fy=ky+c2*ll;
+  const coat=far?v.dark:v.coat;
+  const sock=far?(v.sockDark||'#1b120c'):v.sock;
+  const wU=v.legT*(hind?1.26:1.0)*(far?0.9:1);
+  const wL=v.legT*0.78*(far?0.9:1);
+  let s='';
+  if(hind && v.fur>0.3 && !far){
+    s+=`<path d="M${f(kx-6)} ${f(ky)} l-10 6 l9 6 l-6 8 l12 -4 Z" fill="${v.coat}" opacity=".9"/>`;
+  }
+  s+=`<path d="M${f(jx)} ${f(jy)} L${f(kx)} ${f(ky)}" stroke="${coat}" stroke-width="${f(wU)}" stroke-linecap="round" fill="none"/>`;
+  s+=`<path d="M${f(kx)} ${f(ky)} L${f(fx)} ${f(fy)}" stroke="${sock}" stroke-width="${f(wL)}" stroke-linecap="round" fill="none"/>`;
+  s+=`<path d="M${f(jx-2)} ${f(jy)} L${f(kx-2)} ${f(ky)}" stroke="#ffffff" stroke-width="1.3" opacity=".14" fill="none" stroke-linecap="round"/>`;
+  const prot = planted? 0 : a2*0.3;
+  s+=`<g transform="translate(${f(fx)},${f(fy)}) rotate(${f(prot)})">
+     <ellipse cx="${f(v.legT*0.55)}" cy="${f(-v.legT*0.22)}" rx="${f(v.legT*1.0)}" ry="${f(v.legT*0.46)}" fill="${sock}"/>
+     <path d="M${f(v.legT*0.55)} ${f(v.legT*0.1)} l${f(v.legT*0.4)} 0 M${f(v.legT*0.9)} ${f(v.legT*0.05)} l${f(v.legT*0.35)} 0" stroke="#000" stroke-opacity=".35" stroke-width="1"/>
+   </g>`;
+  return s;
+}
+
+/* ================= DRAW ONE FOX ================= */
+function drawFox(v, pose, T){
+  const TL=v.torsoLen, TD=v.torsoDepth, L=v.legL, R=v.headR;
+  const yK=10-TD, yB=10;
+
+  if(pose.kind==='sit'){
+    const tilt=pose.tilt??32, bow=pose.bow||0;
+    const jointY=-(TD*0.30+6)-bow*TD*0.06;
+    const hipW=-TL*0.58;
+    const L2W=(lx,ly)=>{const r=rot(lx,ly,-tilt); return [hipW+r[0], jointY+r[1]];};
+    const shadow=`<ellipse cx="${f(hipW+TL*0.42)}" cy="-1" rx="${f(TL*0.52)}" ry="7.5" fill="#000" opacity=".12"/>`;
+    const thighFar=`<g transform="translate(${f(hipW+4)},${f(-TD*0.26)}) rotate(16)"><ellipse rx="${f(TL*0.24)}" ry="${f(TD*0.30)}" fill="${v.dark}"/></g>`;
+    const footFar=`<path d="M${f(hipW+14)} ${f(-TD*0.06)} Q${f(hipW+44)} ${f(-3)} ${f(hipW+62)} ${f(-5)}" stroke="${v.sockDark}" stroke-width="${f(v.legT*0.8)}" fill="none" stroke-linecap="round"/><ellipse cx="${f(hipW+70)}" cy="-4" rx="${f(v.legT*0.95)}" ry="${f(v.legT*0.45)}" fill="${v.sockDark}"/>`;
+    const thighNear=`<g transform="translate(${f(hipW+16)},${f(-TD*0.30)}) rotate(18)"><ellipse rx="${f(TL*0.27)}" ry="${f(TD*0.34)}" fill="${v.coat}" stroke="${v.dark}" stroke-width="2"/>${v.bellyCream>0.3?`<ellipse cx="${f(TL*0.05)}" cy="${f(TD*0.06)}" rx="${f(TL*0.13)}" ry="${f(TD*0.16)}" fill="${v.cream}" opacity=".85"/>`:''}${v.fur>0.35?`<path d="M${f(-TL*0.2)} ${f(TD*0.12)} l-10 12 l14 -2 l-6 12 l16 -6" stroke="${v.dark}" stroke-width="2" fill="none"/>`:''}</g>`;
+    const footNear=`<path d="M${f(hipW+30)} ${f(-TD*0.08)} Q${f(hipW+56)} ${f(-4)} ${f(hipW+72)} ${f(-5)}" stroke="${v.sock}" stroke-width="${f(v.legT*0.9)}" fill="none" stroke-linecap="round"/><ellipse cx="${f(hipW+81)}" cy="-4" rx="${f(v.legT*1.02)}" ry="${f(v.legT*0.48)}" fill="${v.sock}"/>`;
+    const tb=L2W(-4, 8);
+    const Lt=T.len, dyT=Math.max(6, -tb[1]);
+    const LP={c1x:-0.04, c1y:(dyT*0.5)/Lt, c2x:0.36, c2y:(dyT*0.95)/Lt, tx:0.8, ty:(dyT*0.78)/Lt, rot:0};
+    const tailG=`<g transform="translate(${f(tb[0])},${f(tb[1])})">${tailSvg(v,LP,T)}</g>`;
+    const SJ=L2W(TL-8, 6);
+    const fa=bow?[38,44]:[10,4], fb=bow?[46,52]:[4,0];
+    const foreNear=legSvg(v,SJ[0],SJ[1],L*1.02,fa[0],fa[1],true,false,false);
+    const foreFar=legSvg(v,SJ[0]-L*0.12,SJ[1]+2,L*1.0,fb[0],fb[1],true,true,false);
+    let hc,hrot,earRot,eyeState='open';
+    if(bow){
+      hc=[TL+v.neckDX*0.86+TD*0.18, yK - v.neckDY*0.42 + TD*0.34];
+      hrot=42; earRot=-18; eyeState='half';
+    } else {
+      hc=[TL+v.neckDX*0.95, yK - v.neckDY*0.92 + 4];
+      hrot=-4; earRot=3;
+    }
+    const neck=neckSvg(v,hc,hrot,TD,yK,yB);
+    const headS=`<g transform="translate(${f(hc[0])},${f(hc[1])}) rotate(${f(hrot)})">${headProfile(v,{eye:eyeState,earRot})}</g>`;
+    const torsoG=`<g transform="translate(${f(hipW)},${f(jointY)}) rotate(${f(-tilt)})">
+      <path d="${torsoD(v, bow*0.5)}" fill="${v.coat}" stroke="${v.dark}" stroke-width="2.2"/>
+      ${torsoExtras(v, bow*0.5)}
+      <g transform="translate(-4,8) scale(.9)">${rootCollar(v)}</g>
+      ${neck}${headS}
+    </g>`;
+    return shadow+thighFar+footFar+tailG+torsoG+foreFar+thighNear+footNear+foreNear;
+  }
+
+  /* ---- stand / leap ---- */
+  const o=pose, legs=o.legs;
+  let dropSum=0, cnt=0;
+  for(const k of ['NF','FF','NH','HF']){
+    const lg=legs[k]; if(!lg) continue;
+    const hind=(k==='NH'||k==='HF'); const uf=hind?v.ufH:v.uf;
+    if(lg[2]){ dropSum+=Math.cos(lg[0]*R2D)*uf+Math.cos(lg[1]*R2D)*(1-uf); cnt++; }
+  }
+  const drop = cnt? dropSum/cnt : 0.97;
+  const jf = o.jointFactor ?? drop;
+  const jointY = -L * jf;
+  const tilt=o.tilt||0;
+  const hipW=-TL/2;
+  const L2W=(lx,ly)=>{const r=rot(lx,ly,-tilt); return [hipW+r[0], jointY+r[1]];};
+  const legFor=k=>{
+    const lg=legs[k]; const hind=(k==='NH'||k==='HF'); const far=(k==='FF'||k==='HF');
+    const jl = hind? (far?[-3,5]:[10,5]) : (far?[TL-21,5]:[TL-8,5]);
+    const w=L2W(jl[0],jl[1]);
+    return legSvg(v,w[0],w[1],hind?L*0.96:L,lg[0],lg[1],!!lg[2],far,hind);
+  };
+  const farLegs=legFor('HF')+legFor('FF');
+  const nearLegs=legFor('NH')+legFor('NF');
+  const hd=o.head||{};
+  const hc=[TL+v.neckDX+(hd.dx||0), yK - v.neckDY + (hd.dy||0)];
+  const hrot=hd.rot||0;
+  const neck=neckSvg(v,hc,hrot,TD,yK,yB);
+  let headS;
+  if(hd.mode==='front'){
+    headS=`<g transform="translate(${f(hc[0])},${f(hc[1])}) rotate(${f(hrot)})">${headFront(v,{eye:hd.eye||'open',mouth:hd.mouth||0})}</g>`;
+  } else {
+    const flip=hd.mode==='flip';
+    headS=`<g transform="translate(${f(hc[0])},${f(hc[1])}) rotate(${f(hrot)}) scale(${flip?-1:1},1)">${headProfile(v,{eye:hd.eye||'open',mouth:hd.mouth||0,earRot:hd.earRot||0,brow:hd.brow||0})}</g>`;
+  }
+  const tailBase=[-4, yK+TD*0.30];
+  const tailP=tailParams(o.tail||'neutral');
+  const torsoG=`<g transform="translate(${f(hipW)},${f(jointY)}) rotate(${f(-tilt)})">
+      <g transform="translate(${f(tailBase[0])},${f(tailBase[1])})">${tailSvg(v,tailP,T)}</g>
+      <path d="${torsoD(v,o.slump||0)}" fill="${v.coat}" stroke="${v.dark}" stroke-width="2.2"/>
+      ${torsoExtras(v,o.slump||0)}
+      <g transform="translate(${f(tailBase[0])},${f(tailBase[1])})">${rootCollar(v)}</g>
+      ${neck}${headS}
+    </g>`;
+  const shadow=`<ellipse cx="${f(hipW+TL*0.05)}" cy="-1" rx="${f(TL*(o.shadowScale??0.56))}" ry="${f(o.shadowRy??7.5)}" fill="#000" opacity="${o.shadowOp??0.12}"/>`;
+  let body=farLegs+torsoG+nearLegs;
+  if(o.bodyRot||o.dy){
+    body=`<g transform="translate(0,${f(o.dy||0)}) rotate(${f(o.bodyRot||0)} 0 ${f(-(L*0.8+TD*0.35))})">${body}</g>`;
+  }
+  return shadow+body;
+}
+
+/* ================= SHEET ================= */
+const SCALE=0.56;
+function multiSvg(v,T,poses,labels,o){
+  const w=o.w, h=o.h||205, ground=o.ground||176, spacing=o.spacing||180, startX=o.startX??90;
+  let inner=`<line x1="6" y1="${ground}" x2="${w-6}" y2="${ground}" stroke="#bdb5a4" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  poses.forEach((p,i)=>{
+    const cx=startX+i*spacing;
+    inner+=`<g transform="translate(${cx},${ground}) scale(${SCALE})">${drawFox(v,p,T)}</g>`;
+    inner+=`<text x="${cx}" y="${h-7}" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#5a5245">${labels[i]}</text>`;
+  });
+  if(o.extraTop) inner+=o.extraTop;
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${inner}</svg>`;
+}
+function singleSvg(v,T,pose){
+  const w=220,h=205,ground=176;
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+   <line x1="6" y1="${ground}" x2="${w-6}" y2="${ground}" stroke="#bdb5a4" stroke-width="1.3" stroke-dasharray="5 4"/>
+   <g transform="translate(${w/2},${ground}) scale(${SCALE})">${drawFox(v,pose,T)}</g></svg>`;
+}
+const WALK=[
+ {name:'CONTACT', legs:{NF:[26,22,1], HF:[-24,-28,1], FF:[8,58,0],  NH:[10,54,0]}},
+ {name:'PASSING', legs:{NF:[-2,-2,1], HF:[-2,-4,1],   FF:[12,42,0], NH:[16,44,0]}},
+ {name:'LIFT',    legs:{FF:[26,22,1], NH:[-24,-28,1], NF:[-26,36,0],HF:[-24,30,0]}},
+ {name:'REACH',   legs:{FF:[4,6,1],   NH:[-6,-10,1],  NF:[34,26,0], HF:[26,34,0]}}
+];
+function buildSection(v,T){
+  const neutralLegs={NF:[6,4,1],FF:[0,-2,1],NH:[-8,-10,1],HF:[-14,-16,1]};
+  const walkPoses=WALK.map(w=>({kind:'stand', legs:w.legs, head:{rot:2, earRot:4}, tail:'neutral'}));
+  const sitPose={kind:'sit', tilt:32, bow:0};
+  const bowPose={kind:'sit', tilt:30, bow:1};
+  const leapExt={kind:'leap', legs:{NF:[56,50,0],FF:[46,42,0],NH:[-54,-48,0],HF:[-44,-38,0]},
+                 tilt:-10, bodyRot:-8, dy:-46, head:{rot:-8, earRot:-42, mouth:0.5}, tail:'stream', shadowOp:0.05, shadowRy:5, shadowScale:0.48};
+  const leapTuck={kind:'leap', legs:{NF:[30,98,0],FF:[22,92,0],NH:[36,88,0],HF:[26,80,0]},
+                  tilt:6, bodyRot:6, dy:-42, head:{rot:8, earRot:-10}, tail:'up', shadowOp:0.06, shadowRy:5, shadowScale:0.5};
+  const dej={kind:'stand', legs:{NF:[8,10,1],FF:[2,6,1],NH:[-8,-10,1],HF:[-14,-16,1]},
+             jointFactor:0.93, tilt:5, slump:1,
+             head:{rot:30, dx:4, dy:v.torsoDepth*0.5+6, earRot:-72, eye:'half', brow:-0.2}, tail:'droop'};
+  const wags=[
+    {kind:'stand', legs:neutralLegs, head:{rot:0, earRot:2}, tail:'wagLow'},
+    {kind:'stand', legs:neutralLegs, head:{rot:0, earRot:2}, tail:'neutral'},
+    {kind:'stand', legs:neutralLegs, head:{rot:0, earRot:2}, tail:'wagUp'}
+  ];
+  const turns=[
+    {kind:'stand', legs:neutralLegs, head:{rot:0, earRot:2}, tail:'neutral'},
+    {kind:'stand', legs:neutralLegs, head:{mode:'front', rot:-3, earRot:0, dy:-2}, tail:'neutral'},
+    {kind:'stand', legs:neutralLegs, head:{rot:-34, dx:2, dy:-4, earRot:8, mouth:0.12}, tail:'neutral'},
+    {kind:'stand', legs:neutralLegs, head:{mode:'flip', rot:16, dx:-2, dy:-2, earRot:-6}, tail:'neutral'}
+  ];
+  const stripTop=`<text x="${720-8}" y="20" text-anchor="end" font-size="11" font-weight="700" fill="#8a6a2a" letter-spacing="1.5">TRAVEL →</text>`;
+  const cells=[];
+  cells.push(`<div class="cell"><div class="clabel">WALK / TROT — FORWARD →<span>diagonal pairs · planted feet on ground line · travel right</span></div>${multiSvg(v,T,walkPoses,['CONTACT','PASSING','LIFT','REACH'],{w:720,spacing:180,extraTop:stripTop})}</div>`);
+  cells.push(`<div class="cell"><div class="clabel">SIT — ATTENTIVE</div>${singleSvg(v,T,sitPose)}</div>`);
+  cells.push(`<div class="cell"><div class="clabel">SIT + COURTLY BOW</div>${singleSvg(v,T,bowPose)}</div>`);
+  cells.push(`<div class="cell"><div class="clabel">LEAP — AIRBORNE EXTENSION</div>${singleSvg(v,T,leapExt)}</div>`);
+  cells.push(`<div class="cell"><div class="clabel">LEAP — TUCKED LANDING</div>${singleSvg(v,T,leapTuck)}</div>`);
+  cells.push(`<div class="cell"><div class="clabel">DEJECTED</div>${singleSvg(v,T,dej)}</div>`);
+  cells.push(`<div class="cell"><div class="clabel">TAIL WAG — 3 STILLS<span>left sweep / centre / right sweep (side view: back-low → neutral → up-curl)</span></div>${multiSvg(v,T,wags,['LEFT (back/low)','CENTRE','RIGHT (up/curl)'],{w:540,spacing:180})}</div>`);
+  cells.push(`<div class="cell"><div class="clabel">HEAD TURNS — 4 STILLS<span>profile → three-quarter to viewer → looking up → looking back over shoulder</span></div>${multiSvg(v,T,turns,['PROFILE','THREE-QUARTER','LOOKING UP','LOOKING BACK'],{w:720,spacing:180})}</div>`);
+  const params=`<b>BODY (A Sleek — unchanged):</b> legL ${v.legL} · legT ${v.legT} · torso ${v.torsoLen}×${v.torsoDepth} · tuck ${v.tuck} · chest ${v.chest} · neck ${v.neckDX}/${v.neckDY} · headR ${v.headR} · snout ${v.snout} · ear ${v.earH}×${v.earW} (tilt ${v.earTilt}) · uf ${v.uf}/${v.ufH} · fur ${v.fur} · bib ${v.bib} · cheekRuff ${v.cheekRuff} · bellyCream ${v.bellyCream} · backFur ${v.backFur} · blackEar ${v.blackEar} · blaze ${v.blaze} · mask ${v.mask}<br>
+  <b>TAIL (D Plush — grafted):</b> len ${T.len} · w ${T.w} · bulge ${T.bulge} · tipW ${T.tipW} · tipFrac ${T.tipFrac} · fur ${T.fur} · rootScale ${T.rootScale}<br>
+  coat<span class="swatch" style="background:${v.coat}"></span>${v.coat} · dark<span class="swatch" style="background:${v.dark}"></span>${v.dark} · cream/tip<span class="swatch" style="background:${v.cream}"></span>${v.cream} · sock<span class="swatch" style="background:${v.sock}"></span>${v.sock} · earIn<span class="swatch" style="background:${v.earIn}"></span>${v.earIn}`;
+  return `<section class="var">
+    <div class="vhead"><span class="letter">A★</span><h2>A SLEEK + D PLUSH TAIL</h2><p class="vnote">Sleek body/legs/head/muzzle/ears/markings unchanged · D Plush tail volume, fur and cream tip grafted with tapered root and coat collar</p></div>
+    <div class="poses">${cells.join('')}</div>
+    <div class="params">${params}</div>
+  </section>`;
+}
+document.getElementById('sheet').innerHTML=buildSection(A,T);
+</script>
+</body>
+</html>
