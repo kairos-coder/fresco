@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crow Keyframe Animation — Ealdforn Studios</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#070912;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:Georgia,serif}
+#stage{position:relative;width:min(100vw,56.25vh);aspect-ratio:720/1280;overflow:hidden;background:#0b1020;box-shadow:0 0 60px #000}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+#moonGlow{position:absolute;width:130%;aspect-ratio:1;left:-15%;top:-18%;border-radius:50%;background:radial-gradient(circle,rgba(240,235,215,.20) 0%,rgba(190,200,230,.08) 45%,transparent 68%);mix-blend-mode:screen;pointer-events:none}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(2,3,10,.55) 100%);pointer-events:none}
+#cap{position:absolute;top:6.5%;left:50%;transform:translateX(-50%);max-width:88%;text-align:center;background:rgba(8,10,22,.62);color:#f3e7d2;border:1px solid rgba(246,205,94,.45);border-radius:999px;padding:.55em 1.1em;font-size:clamp(15px,4.4vw,30px);letter-spacing:.02em;white-space:nowrap}
+#bar{position:absolute;left:0;bottom:0;height:5px;background:#d19a2f;width:0}
+#btns{position:absolute;bottom:3.2%;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+#btns button{background:rgba(8,10,22,.72);color:#f3e7d2;border:1px solid rgba(246,205,94,.5);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+</style></head><body>
+<div id="stage">
+  <img class="layer" id="L-fly-up" src="keyframes/fly-up.jpg" alt="">
+  <img class="layer" id="L-fly-down" src="keyframes/fly-down.jpg" alt="">
+  <img class="layer" id="L-landing" src="keyframes/landing.jpg" alt="">
+  <img class="layer" id="L-perch-holds" src="keyframes/perch-holds.jpg" alt="">
+  <img class="layer" id="L-preen" src="keyframes/preen.jpg" alt="">
+  <img class="layer" id="L-caw" src="keyframes/caw.jpg" alt="">
+  <img class="layer" id="L-drops" src="keyframes/drops.jpg" alt="">
+  <div id="moonGlow"></div><canvas id="snow" width="720" height="1280"></canvas>
+  <div id="vig"></div><div id="cap"></div><div id="bar"></div>
+  <div id="btns"><button data-t="4.1">Holds</button><button data-t="6.3">Eats</button><button data-t="10.3">Drops</button></div>
+</div>
+<script>
+"use strict";
+// Layered keyframe morph: Meta variation images as keyframes, crossfade + transform
+// interpolation between poses. Deterministic & seekable via window.__scene.setBeat(t).
+const DUR=14;
+const L={};document.querySelectorAll(".layer").forEach(e=>L[e.id.slice(2)]=e);
+const cap=document.getElementById("cap"),bar=document.getElementById("bar"),glow=document.getElementById("moonGlow"),snow=document.getElementById("snow"),sx=snow.getContext("2d");
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
+const smooth=k=>{k=clamp(k,0,1);return k*k*(3-2*k)};
+let seed=1234567;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+const flakes=Array.from({length:170},()=>({x:rnd()*720,y:rnd()*1280,r:1+rnd()*2.6,s:22+rnd()*55,ph:rnd()*6.28,dep:.35+rnd()*.65}));
+const SEG=[
+ [0,2.4,"fly-up","fly-down","The crow came through the snow.",1.06,1.10,-14,6],
+ [2.4,4.0,"landing","perch-holds","She landed on the branch.",1.08,1.04,0,10],
+ [4.0,6.2,"perch-holds","perch-holds","She held the cheese.",1.04,1.12,0,-6],
+ [6.2,8.2,"preen","preen","She bent to eat.",1.10,1.16,-8,-4],
+ [8.2,10.2,"caw","caw","Then — she sang.",1.08,1.15,0,-10],
+ [10.2,12.4,"drops","drops","And the cheese fell.",1.06,1.18,10,26],
+ [12.4,14.0,"drops","drops","Flattery is not a friend.",1.18,1.22,12,30]
+];
+const FADE=0.55;
+function poseAt(t){
+  const op={};let zoom=1.08,panX=0,panY=0,caption="";
+  for(let i=0;i<SEG.length;i++){
+    const s=SEG[i],a=s[0],b=s[1],from=s[2],to=s[3];
+    if(t<a-FADE||t>b)continue;
+    const k=smooth((t-a)/(b-a));let w=1;
+    if(i>0&&t<a)w=smooth((t-(a-FADE))/FADE);
+    if(i===0){
+      const ph=((t-a)/(b-a))*2%1,up=ph<0.5?smooth(1-Math.abs(ph*2-0.5)*2):0;
+      op["fly-up"]=(op["fly-up"]||0)+w*(0.25+0.75*up);
+      op["fly-down"]=(op["fly-down"]||0)+w*(1-0.75*up);
+    }else if(from===to){op[from]=(op[from]||0)+w}
+    else{op[from]=(op[from]||0)+w*(1-k);op[to]=(op[to]||0)+w*k}
+    if(t>=a){zoom=lerp(s[5],s[6],k);panX=s[7]*k;panY=s[8]*k;caption=s[4]}
+  }
+  return{op:op,zoom:zoom,panX:panX,panY:panY,caption:caption};
+}
+function setBeat(t){
+  t=clamp(t,0,DUR-0.001);
+  const p=poseAt(t),bob=Math.sin(t*2.1)*4;
+  for(const name in L){
+    const o=p.op[name]||0,e=L[name];
+    e.style.opacity=o.toFixed(3);
+    e.style.transform="scale("+p.zoom.toFixed(4)+") translate("+p.panX.toFixed(1)+"px,"+(p.panY+bob*(o>0?1:0)).toFixed(1)+"px)";
+  }
+  glow.style.transform="translate("+(-p.panX*1.6).toFixed(1)+"px,"+(-p.panY*1.2+Math.sin(t*.5)*6).toFixed(1)+"px)";
+  cap.textContent=p.caption;bar.style.width=(t/DUR*100)+"%";
+  sx.clearRect(0,0,720,1280);sx.fillStyle="rgba(245,248,255,.85)";
+  for(const f of flakes){
+    const y=(f.y+t*f.s)%1280,x=f.x+Math.sin(t*.9+f.ph)*14*f.dep;
+    sx.globalAlpha=.25+.6*f.dep;sx.beginPath();sx.arc(x,y,f.r*f.dep,0,6.283);sx.fill();
+  }
+  sx.globalAlpha=1;
+}
+let playing=false,raf=0,t0=0,offset=0;
+function play(){if(playing)return;playing=true;t0=performance.now();
+  const step=now=>{if(!playing)return;setBeat((offset+(now-t0)/1000)%DUR);raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step)}
+function pause(){playing=false;cancelAnimationFrame(raf)}
+window.__scene={duration:DUR,beats:SEG.map(s=>({start:s[0],end:s[1],caption:s[4]})),setBeat:setBeat,play:play,pause:pause,
+  seek:function(t){offset=t;setBeat(t);if(playing)t0=performance.now()}};
+document.querySelectorAll("#btns button").forEach(b=>b.onclick=()=>{window.__scene.seek(+b.dataset.t);play()});
+const q=new URLSearchParams(location.search);
+if(q.has("still")){document.getElementById("btns").style.display="none";setBeat(parseFloat(q.get("still"))||0)}
+else if(q.has("t")){window.__scene.seek(parseFloat(q.get("t"))||0);play()}
+else{setBeat(0);play()}
+</script></body></html>

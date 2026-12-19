@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crow Library Pass 2 — Slim Rebuild — Stills Only</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#efeae0;color:#1c1813;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.sheet{max-width:1500px;margin:0 auto;padding:26px 24px 64px}
+header.top{border-bottom:2px solid #1c1813;padding-bottom:14px;margin-bottom:18px}
+header.top h1{font-size:27px;letter-spacing:.04em;margin:0 0 8px}
+header.top .sub{font-size:13.5px;color:#554d40;line-height:1.55;max-width:1300px}
+.tag{display:inline-block;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;background:#1c1813;color:#f6f1e6;padding:5px 9px;border-radius:6px;margin-right:8px}
+.ratio{background:#f8f5ee;border:1px solid #d8d1c1;border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.ratiobar{display:flex;height:26px;border-radius:7px;overflow:hidden;font:700 10.5px/26px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#f6f1e6;text-align:center}
+.ratiobar div{white-space:nowrap;overflow:hidden}
+.rationote{font:12px/1.65 ui-monospace,Menlo,monospace;color:#554d40;margin-top:9px}
+section.var{margin:0 0 30px;padding:16px 16px 12px;background:#f8f5ee;border:1px solid #d8d1c1;border-radius:16px}
+.vhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.letter{font:800 30px/1 ui-sans-serif;background:#1c1813;color:#f8f5ee;border-radius:10px;padding:6px 12px}
+.vhead h2{margin:0;font-size:20px;letter-spacing:.1em}
+.vnote{font-size:13.5px;color:#554d40;margin:0}
+.poses{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.cell{background:#fffdf8;border:1px solid #ddd5c4;border-radius:12px;padding:8px 8px 6px}
+.clabel{font:700 11px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#2b251d;margin:0 2px 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.clabel span{font-weight:500;color:#7a705e;letter-spacing:.02em;text-transform:none}
+.params{margin-top:12px;font:12px/1.6 ui-monospace,Menlo,monospace;color:#554d40;background:#efe9db;border-radius:8px;padding:8px 10px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle;margin:0 3px 0 4px;border:1px solid #0002}
+svg{display:block}
+footer.foot{margin-top:8px;padding-top:12px;border-top:1px solid #c9c1b0;font-size:12.5px;color:#554d40;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <h1><span class="tag">STILLS ONLY · PASS 2</span>CROW — SLIM REBUILD (A SLEEK DIRECTION)</h1>
+    <div class="sub">
+      Daedalus for Matthew, 2026-12-15. Matthew's verdict applied: too fat and too round → slimmed right down. Method: traced silhouette ratios from the attached reel frame (Meta reel template pixel-extraction) and rebuilt from those ratios rather than eyeballing a round body.
+      <b>Rebuilt as reusable HTML parts:</b> <code>bodyPath()/bodyTexture()</code>, <code>foldedWing()/spreadWing()</code>, <code>tailSvg()</code>, <code>beakSvg()</code>, <code>legSvg()</code>, <code>headShape()/eyeSvg()</code>, <code>cheeseSvg()</code>, assembled by <code>drawCrow(pose)</code> — the approved crow drops into a scene later.
+      Poses kept: fly (up/down/glide), land (reach/squash), perch proud, preen, chest puff 1 &amp; 2 (action only), caw, dejected, head turns, tail fan, blink. No animation and no Fox &amp; Crow v3 in this file.
+    </div>
+  </header>
+
+  <div class="ratio">
+    <div class="ratiobar">
+      <div style="flex:17.5;background:#1c1813">HEAD+NECK 17.5%</div>
+      <div style="flex:37;background:#5a5245">TORSO 37%</div>
+      <div style="flex:45.5;background:#9a8f78">TAIL 45.5%</div>
+    </div>
+    <div class="rationote">
+      <b>Extracted from attached reel frame (crown→tail tip = 100%):</b> head+neck 17.5% · torso 36.2% · tail 46.3% · beak 14.6% of total (≈1.45× head height) · torso depth 18.8% · head 9.0% tall × 10.6% wide · eye ⌀ ≈2.1%.
+      <b>Built to match:</b> headR 20.5 · neck 20 wide (~60 long) · torso 144 × 70 teardrop (2.06:1) · tail 176 · beak 56 × 9.5 sharp · wing 150 · eyeR 5.8 · default puff 0.
+      <b>Pass 1 A Sleek was</b> 112 × 84 ellipse (1.33:1), tail 112, headR 25, chest fluff 0.15 — pass 2: tail +57%, head −18%, body ratio ~2.06:1, longer neck, no resting fluff.
+    </div>
+  </div>
+
+  <div id="sheet"></div>
+
+  <footer class="foot">
+    <b>Pose notes:</b> Cheese held only where the brief puts it — fly, land, perch, caw. Preen/puff/head-turns/tail-fan/blink omit cheese so the crow silhouette and head reads are clean.
+    <b>Tail:</b> perched tail hangs down-left past the branch like the reel frame; flight tail streams; dejected droops further. <b>Puff</b> is an action pose (1 &amp; 2) — resting shape has no chest fluff.
+    <b>Silhouette:</b> pointed teardrop at tail base, rounded breast at front, long slim neck lifting a small head, long pointed beak; purple-blue sheen strokes on crown, wing coverts, primaries and tail.
+  </footer>
+</div>
+<script>
+"use strict";
+const R2D=Math.PI/180;
+const f=x=>Math.round(x*10)/10;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const SCALE=0.5;
+
+/* ===================== CROW BASE (A SLEEK — SLIMMED) ===================== */
+const C={
+  xL:-72, xR:72, y0:-80, depth:70,
+  headX:58, headY:-158, headR:20.5,
+  beakLen:56, beakDepth:9.5, eyeR:5.8,
+  tailBase:[-72,-76], tailLen:176,
+  wingRoot:[26,-102], wingLen:150,
+  colors:{
+    coat:'#141823', coatDark:'#080b11', wing:'#1c2232', wingDark:'#0c1018',
+    tail:'#11151e', neck:'#161b26',
+    sheenA:'#5a4cae', sheenB:'#35629c',
+    scallop:'#3b4a63', featherLine:'#4a5d7c',
+    beak:'#3a3c42', beakDark:'#1a1b1f', beakHi:'#7b808b',
+    eye:'#cf8a2c', eyeRing:'#e9b95e', pupil:'#120d08',
+    leg:'#1d1f26', talon:'#101116', talonHi:'#31353d'
+  }
+};
+
+/* ===================== BODY PART ===================== */
+function bodyPath(puff){
+  const v=C, y=v.y0, xL=v.xL, xR=v.xR, D=v.depth;
+  const top=y-D*0.50, bot=y+D*0.46;
+  const p=(puff||0)*9;
+  return `M${f(xL)} ${f(y+2)}
+    C${f(xL+22)} ${f(top-4)} ${f(xR-56)} ${f(top-8)} ${f(xR-22)} ${f(top-2)}
+    C${f(xR-4+p*0.3)} ${f(top+2)} ${f(xR+8+p)} ${f(y-8)} ${f(xR+6+p)} ${f(y+8)}
+    C${f(xR+4+p)} ${f(y+22)} ${f(xR-12+p*0.6)} ${f(bot-2)} ${f(xR-34)} ${f(bot+1)}
+    C${f(xR-62)} ${f(bot+3)} ${f(xL+28)} ${f(bot-2)} ${f(xL+10)} ${f(y+14)}
+    C${f(xL+4)} ${f(y+8)} ${f(xL)} ${f(y+4)} ${f(xL)} ${f(y+2)} Z`;
+}
+function bodyTexture(puff){
+  const v=C; let s='';
+  for(let r=0;r<5;r++){
+    const y=-102+r*10;
+    for(let c=0;c<4;c++){
+      const x=36+c*9-r*1.5;
+      s+=`<path d="M${f(x)} ${f(y)} q4 ${f(4+(puff||0)*2)} 8 0" stroke="${v.colors.scallop}" stroke-width="1.4" fill="none" opacity=".55"/>`;
+    }
+  }
+  for(let i=0;i<4;i++){
+    const x=8+i*12, y=-48+Math.sin(i)*2;
+    s+=`<path d="M${x} ${f(y)} l5 4 l-10 0 Z" fill="${v.colors.coat}" opacity=".9"/>`;
+  }
+  s+=`<path d="M-44 -96 C-14 -116 26 -120 54 -110" stroke="${v.colors.sheenA}" stroke-width="3.2" fill="none" opacity=".38" stroke-linecap="round"/>`;
+  s+=`<path d="M-36 -86 C-10 -100 22 -104 46 -98" stroke="${v.colors.sheenB}" stroke-width="2.2" fill="none" opacity=".32" stroke-linecap="round"/>`;
+  s+=`<path d="M60 -104 C70 -90 72 -74 64 -58" stroke="${v.colors.sheenB}" stroke-width="2.4" fill="none" opacity=".35"/>`;
+  return s;
+}
+function puffTufts(puff){
+  if(puff<=0.05) return '';
+  let s='';
+  for(let i=0;i<5;i++){
+    const y=-100+i*11*(1+puff*0.08);
+    const x=66+puff*6+Math.sin(i*1.3)*2;
+    s+=`<path d="M${f(x-8)} ${f(y)} q${f(8+puff*5)} 2 ${f(12+puff*6)} 6 q-8 0 -12 5" fill="${C.colors.coat}" stroke="${C.colors.coatDark}" stroke-width="1.2" opacity=".95"/>`;
+  }
+  return s;
+}
+
+/* ===================== WING PARTS ===================== */
+function foldedWing(droop){
+  const v=C;
+  let s=`<g transform="rotate(${f(-(droop||0)*14)} 36 -104)">`;
+  s+=`<path d="M42 -110 C60 -102 60 -82 46 -66 C28 -46 -18 -44 -66 -60 C-46 -68 -24 -82 -8 -98 C10 -114 28 -114 42 -110 Z" fill="${v.colors.wing}" stroke="${v.colors.coatDark}" stroke-width="2"/>`;
+  for(let r=0;r<3;r++){
+    for(let i=0;i<5;i++){
+      const x=34-i*15-r*4, y=-101+r*8+i*2.6;
+      s+=`<path d="M${f(x)} ${f(y)} q6 5 12 0" stroke="${v.colors.scallop}" stroke-width="1.4" fill="none" opacity=".55"/>`;
+    }
+  }
+  for(let i=0;i<4;i++){
+    const yy=-92+i*6;
+    s+=`<path d="M-6 ${f(yy)} C-26 ${f(yy+6)} -46 ${f(yy+12)} -64 ${f(yy+18)}" stroke="${v.colors.featherLine}" stroke-width="1.2" fill="none" opacity=".5"/>`;
+  }
+  s+=`<path d="M38 -106 C20 -110 2 -100 -14 -86 C-30 -72 -48 -66 -62 -62" stroke="${v.colors.sheenA}" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>`;
+  s+=`<path d="M30 -98 C12 -102 -4 -92 -18 -80" stroke="${v.colors.sheenB}" stroke-width="2" fill="none" opacity=".38"/>`;
+  s+=`</g>`;
+  return s;
+}
+function spreadWing(angle, far, spread){
+  const v=C, col=far? v.colors.wingDark : v.colors.wing;
+  const root=v.wingRoot;
+  let s=`<g transform="translate(${root[0]},${root[1]}) rotate(${f(angle)})" opacity="${far?0.95:1}">`;
+  for(let i=-3;i<=3;i++){
+    const a=i*4.4;
+    const len=v.wingLen*(1-Math.abs(i)*0.055);
+    s+=`<g transform="rotate(${f(a)})">`;
+    s+=`<path d="M0 0 C${f(-len*0.35)} ${f(-6-i*1.2)} ${f(-len*0.72)} ${f(-4-i*1.6)} ${f(-len)} ${f(0.5-i*1.2)} C${f(-len*0.7)} ${f(5+i*1.2)} ${f(-len*0.35)} ${f(6+i*0.6)} 0 4 Z" fill="${col}" stroke="${v.colors.coatDark}" stroke-width="1.4"/>`;
+    s+=`<path d="M-2 1 C${f(-len*0.3)} 0.2 ${f(-len*0.6)} -0.2 ${f(-len*0.94)} 0.4" stroke="${v.colors.featherLine}" stroke-width="1.1" opacity=".55" fill="none"/>`;
+    s+=`<path d="M${f(-len*0.15)} -2.4 L${f(-len*0.55)} -3" stroke="${v.colors.sheenA}" stroke-width="2" opacity=".28"/>`;
+    s+=`</g>`;
+  }
+  s+=`<path d="M4 2 C-30 -14 -70 -16 -96 -6 C-80 14 -36 20 6 14 Z" fill="${col}" stroke="${v.colors.coatDark}" stroke-width="1.8"/>`;
+  for(let r=0;r<2;r++){
+    for(let i=0;i<5;i++){
+      const x=-6-i*17-r*5, y=-4+r*8+i*1.2;
+      s+=`<path d="M${f(x)} ${f(y)} q5 6 10 0" stroke="${v.colors.scallop}" stroke-width="1.3" fill="none" opacity=".55"/>`;
+    }
+  }
+  s+=`<path d="M0 -4 C-30 -18 -66 -18 -94 -8" stroke="${v.colors.sheenA}" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>`;
+  s+=`<path d="M-8 -6 C-32 -16 -60 -16 -86 -9" stroke="${v.colors.sheenB}" stroke-width="1.8" fill="none" opacity=".35"/>`;
+  s+=`<path d="M-2 -6 C-14 -20 -30 -26 -46 -24 C-34 -12 -18 -4 -4 0 Z" fill="${col}" stroke="${v.colors.coatDark}" stroke-width="1.2"/>`;
+  s+=`</g>`;
+  return s;
+}
+
+/* ===================== TAIL PART ===================== */
+function tailSvg(tailRot, tailFan){
+  const v=C, base=v.tailBase, n=7;
+  let s=`<g transform="translate(${base[0]},${base[1]}) rotate(${f(tailRot)})">`;
+  for(let i=-3;i<=3;i++){
+    const t=i/3;
+    const spread=(4+(tailFan||0)*26);
+    const a=t*spread;
+    const len=v.tailLen*(1-Math.abs(t)*0.10);
+    const w=8.6*(1-Math.abs(t)*0.12);
+    s+=`<g transform="rotate(${f(a)})">`;
+    s+=`<path d="M0 0 C${f(-len*0.3)} ${f(-w)} ${f(-len*0.7)} ${f(-w*0.9)} ${f(-len)} -0.5 C${f(-len*0.7)} ${f(w*0.9)} ${f(-len*0.3)} ${f(w)} 0 ${f(w*0.6)} Z" fill="${v.colors.tail}" stroke="${v.colors.coatDark}" stroke-width="1.4"/>`;
+    s+=`<path d="M-2 0 L${f(-len*0.94)} 0" stroke="${v.colors.featherLine}" stroke-width="1.2" opacity=".55"/>`;
+    s+=`<path d="M${f(-len*0.15)} ${f(-w*0.4)} L${f(-len*0.55)} ${f(-w*0.35)}" stroke="${v.colors.sheenA}" stroke-width="1.8" opacity=".35"/>`;
+    s+=`<path d="M${f(-len*0.55)} ${f(-w*0.35)} L${f(-len*0.85)} ${f(-w*0.25)}" stroke="${v.colors.sheenB}" stroke-width="1.4" opacity=".3"/>`;
+    s+=`</g>`;
+  }
+  s+=`<path d="M4 2 C-14 -8 -34 -8 -52 -2 C-34 6 -14 10 4 8 Z" fill="${v.colors.tail}" stroke="${v.colors.coatDark}" stroke-width="1.5"/>`;
+  s+=`<path d="M-4 -2 q-10 2 -20 0 M-6 3 q-12 2 -22 0" stroke="${v.colors.scallop}" stroke-width="1.3" fill="none" opacity=".5"/>`;
+  s+=`</g>`;
+  return s;
+}
+
+/* ===================== LEG PART ===================== */
+function legSvg(far, footY, grip){
+  const v=C;
+  const hipX=far?-2:4, hipY=-42;
+  const fx=far?1:9, fy=footY;
+  const col=far? v.colors.coatDark : v.colors.leg;
+  const tcol=far? '#0b0c10' : v.colors.talon;
+  let s='';
+  s+=`<path d="M${hipX} ${hipY} L${f(fx-1)} ${f(fy-8)}" stroke="${col}" stroke-width="${far?5:5.5}" stroke-linecap="round" fill="none"/>`;
+  s+=`<path d="M${f(fx-1)} ${f(fy-8)} L${fx} ${f(fy)}" stroke="${tcol}" stroke-width="${far?4:4.4}" stroke-linecap="round" fill="none"/>`;
+  const spread=lerp(32,8,clamp(grip,0,1));
+  const tl=11;
+  const angles=[90-spread,90,90+spread*0.6];
+  angles.forEach((a,i)=>{
+    const r=a*R2D;
+    const ex=fx+Math.cos(r)*tl, ey=fy+Math.sin(r)*tl+(i===1?2:0);
+    s+=`<path d="M${fx} ${f(fy)} Q${f(fx+Math.cos(r)*tl*0.55)} ${f(fy+Math.sin(r)*tl*0.55+1)} ${f(ex)} ${f(ey)}" stroke="${tcol}" stroke-width="${far?3.2:3.6}" fill="none" stroke-linecap="round"/>`;
+    s+=`<path d="M${f(ex)} ${f(ey)} l${f(Math.cos(r)*3)} ${f(Math.sin(r)*3)}" stroke="${tcol}" stroke-width="${far?2.4:2.8}" stroke-linecap="round"/>`;
+  });
+  s+=`<path d="M${fx} ${f(fy)} Q${fx-5} ${f(fy+2)} ${fx-8} ${f(fy+6)}" stroke="${tcol}" stroke-width="${far?3:3.4}" fill="none" stroke-linecap="round"/>`;
+  s+=`<path d="M${f(fx-0.5)} ${f(fy-6)} L${fx} ${f(fy-1)}" stroke="${v.colors.talonHi}" stroke-width="1.2" opacity=".6"/>`;
+  return s;
+}
+
+/* ===================== HEAD / EYE / BEAK PARTS ===================== */
+function eyeSvg(state){
+  const r=C.eyeR;
+  if(state==='closed'){
+    return `<path d="M${f(-r*1.2)} 0 Q0 ${f(r*0.7)} ${f(r*1.2)} 0" stroke="#07080a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M${f(-r*1.4)} ${f(-r*0.9)} Q0 ${f(-r*1.5)} ${f(r*1.4)} ${f(-r*0.8)}" stroke="${C.colors.coatDark}" stroke-width="2.4" fill="none"/>`;
+  }
+  let s='';
+  s+=`<circle cx="0" cy="0" r="${f(r*1.32)}" fill="#0a0b0e"/>`;
+  s+=`<circle cx="0" cy="0" r="${f(r*1.18)}" fill="${C.colors.eyeRing}"/>`;
+  s+=`<circle cx="0" cy="0" r="${f(r)}" fill="${C.colors.eye}"/>`;
+  s+=`<circle cx="${f(r*0.18)}" cy="${f(-r*0.05)}" r="${f(r*0.58)}" fill="${C.colors.pupil}"/>`;
+  s+=`<circle cx="${f(-r*0.3)}" cy="${f(-r*0.38)}" r="${f(r*0.22)}" fill="#fff" opacity=".95"/>`;
+  s+=`<circle cx="${f(r*0.35)}" cy="${f(r*0.32)}" r="${f(r*0.1)}" fill="#fff" opacity=".5"/>`;
+  if(state==='half'){
+    s+=`<path d="M${f(-r*1.35)} ${f(-r*0.1)} L${f(r*1.35)} ${f(-r*0.1)} L${f(r*1.45)} ${f(-r*1.5)} L${f(-r*1.45)} ${f(-r*1.5)} Z" fill="${C.colors.neck}"/>`;
+    s+=`<path d="M${f(-r*1.3)} ${f(-r*0.12)} L${f(r*1.3)} ${f(-r*0.12)}" stroke="#07080a" stroke-width="1.8"/>`;
+  }
+  s+=`<path d="M${f(-r*1.45)} ${f(-r*1.2)} Q0 ${f(-r*1.8)} ${f(r*1.45)} ${f(-r*1.1)}" stroke="${C.colors.coatDark}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  return s;
+}
+function beakSvg(open){
+  const L=C.beakLen;
+  const lowerRot=(open||0)*26;
+  let s='';
+  s+=`<g transform="rotate(${f(lowerRot)} 0 4)"><path d="M0 3 C${f(L*0.3)} 5 ${f(L*0.65)} 4 ${f(L*0.94)} 1.5 L${f(L*0.9)} 0.5 C${f(L*0.55)} 2.5 ${f(L*0.25)} 1.5 0 1.2 Z" fill="${C.colors.beakDark}" stroke="#0a0b0d" stroke-width="1.2"/></g>`;
+  s+=`<path d="M0 -5 C${f(L*0.32)} -8 ${f(L*0.62)} -6.5 ${f(L)} 1.5 L${f(L*0.96)} 2.8 C${f(L*0.62)} -1.5 ${f(L*0.3)} -1 0 3.5 Z" fill="${C.colors.beak}" stroke="${C.colors.beakDark}" stroke-width="1.6"/>`;
+  s+=`<path d="M2 -3.6 C${f(L*0.3)} -6.2 ${f(L*0.6)} -5 ${f(L*0.93)} 1" stroke="${C.colors.beakHi}" stroke-width="1.4" fill="none" opacity=".65"/>`;
+  s+=`<ellipse cx="7" cy="-2.6" rx="2" ry="1.1" fill="#0b0c0f" opacity=".8"/>`;
+  if((open||0)>0.05){
+    s+=`<path d="M6 2.5 L${f(L*0.85)} 1.5 L${f(L*0.25)} ${f(2.5+open*5)} Z" fill="#4b1d1b" opacity=".9"/>`;
+  }
+  return s;
+}
+function headShape(mode, eye, open){
+  const R=C.headR;
+  let g='';
+  if(mode==='threequarter'){
+    g+=`<ellipse cx="0" cy="0" rx="${f(R*1.08)}" ry="${f(R*0.97)}" fill="${C.colors.neck}" stroke="${C.colors.coatDark}" stroke-width="2.2"/>`;
+    g+=`<path d="M${f(-R*0.9)} ${f(-R*0.2)} C${f(-R*0.3)} ${f(-R*0.95)} ${f(R*0.35)} ${f(-R*0.9)} ${f(R*0.78)} ${f(-R*0.25)}" stroke="${C.colors.sheenA}" stroke-width="3" fill="none" opacity=".45"/>`;
+    g+=`<g transform="translate(${f(-R*0.36)},${f(-R*0.12)}) scale(.86)">${eyeSvg(eye)}</g>`;
+    g+=`<g transform="translate(${f(R*0.3)},${f(-R*0.1)}) scale(.92)">${eyeSvg(eye)}</g>`;
+    g+=`<g transform="translate(${f(R*0.16)},${f(R*0.16)}) scale(.62)"><g transform="rotate(-2)">${beakSvg(open)}</g></g>`;
+  } else {
+    g+=`<ellipse cx="0" cy="0" rx="${f(R*1.03)}" ry="${f(R*0.95)}" fill="${C.colors.neck}" stroke="${C.colors.coatDark}" stroke-width="2.2"/>`;
+    g+=`<path d="M${f(-R*0.8)} ${f(R*0.15)} q${f(R*0.22)} ${f(R*0.18)} ${f(R*0.44)} 0 M${f(-R*0.68)} ${f(R*0.4)} q${f(R*0.22)} ${f(R*0.18)} ${f(R*0.44)} 0" stroke="${C.colors.scallop}" stroke-width="1.3" fill="none" opacity=".55"/>`;
+    g+=`<path d="M${f(-R*0.75)} ${f(-R*0.35)} C${f(-R*0.25)} ${f(-R*0.95)} ${f(R*0.32)} ${f(-R*0.88)} ${f(R*0.7)} ${f(-R*0.32)}" stroke="${C.colors.sheenA}" stroke-width="3" fill="none" opacity=".5"/>`;
+    g+=`<path d="M${f(R*0.2)} ${f(-R*0.65)} C${f(R*0.45)} ${f(-R*0.45)} ${f(R*0.6)} ${f(-R*0.2)} ${f(R*0.62)} ${f(R*0.02)}" stroke="${C.colors.sheenB}" stroke-width="1.8" fill="none" opacity=".4"/>`;
+    g+=`<g transform="translate(${f(R*0.2)},${f(-R*0.26)})">${eyeSvg(eye)}</g>`;
+    g+=`<g transform="translate(${f(R*0.58)},1.5)">${beakSvg(open)}</g>`;
+    g+=`<path d="M${f(R*0.12)} ${f(-R*0.4)} Q${f(R*0.5)} ${f(-R*0.5)} ${f(R*0.82)} ${f(-R*0.16)}" stroke="${C.colors.coatDark}" stroke-width="2" fill="none" opacity=".85"/>`;
+  }
+  return g;
+}
+function headPoint(hx,hy,rot,flip,lx,ly){
+  let x=flip?-lx:lx, y=ly;
+  const a=rot*R2D, c=Math.cos(a), s=Math.sin(a);
+  return [hx+x*c-y*s, hy+x*s+y*c];
+}
+function cheeseSvg(){
+  return `<g>
+    <path d="M-30 12 L-30 -12 L26 -20 L30 6 L0 24Z" fill="#e9b442"/>
+    <path d="M-30 12 L0 24 L30 6 L30 16 L0 34 L-30 24Z" fill="#c8912d"/>
+    <path d="M-30 -12 L26 -20 L30 6 L-30 12Z" fill="#f6cd5e"/>
+    <ellipse cx="-12" cy="0" rx="7" ry="6" fill="#d19a2f"/>
+    <ellipse cx="7" cy="-7" rx="5.4" ry="4.4" fill="#d19a2f"/>
+    <ellipse cx="5" cy="5" rx="4.4" ry="3.8" fill="#d19a2f"/>
+    <ellipse cx="19" cy="-5" rx="3" ry="2.6" fill="#d19a2f"/>
+    <path d="M-30 12 L0 24 L30 6" fill="none" stroke="#a87420" stroke-width="2.2"/>
+    <path d="M-24 -8 L14 -16" stroke="#fff0b0" stroke-width="2.6" opacity=".85" stroke-linecap="round"/>
+  </g>`;
+}
+
+/* ===================== ASSEMBLE CROW ===================== */
+function drawCrow(P){
+  const v=C;
+  const dy=P.dy||0;
+  const spread=(P.wing&&P.wing.spread)||0;
+  const wangle=(P.wing&&P.wing.angle)||0;
+  const footY=P.footY??0;
+  const grip=P.grip??1;
+  const puff=P.puff||0;
+  const droop=P.droop||0;
+  const h=P.head||{};
+  const mode=h.mode||'profile';
+
+  let hx=v.headX, hy=v.headY;
+  if(mode==='preen'){ hx=36; hy=-100; }
+  else if(mode==='back'){ hx=24; hy=-150; }
+  else if(mode==='down'){ hx=60; hy=-152; }
+  else { hx += (h.dx||0); hy += (h.dy||0); }
+  if(droop>0){ hy += 34*droop; hx -= 2*droop; }
+  const hrot=(h.rot||0)+(droop>0?38*droop:0);
+  const flip = mode==='back' || !!h.flip;
+
+  const shadow=`<ellipse cx="0" cy="0" rx="70" ry="5" fill="#000" opacity="${dy<-10?0.06:0.13}"/>`;
+
+  const useSpread = spread>0.45;
+  let g='';
+  if(useSpread) g+=spreadWing(wangle+7,true,spread);
+  g+=legSvg(true,footY,grip);
+  g+=tailSvg((P.tailRot??-48)-droop*18, P.tailFan??0.12);
+  g+=`<path d="${bodyPath(puff)}" fill="${v.colors.coat}" stroke="${v.colors.coatDark}" stroke-width="2.4"/>`;
+  g+=bodyTexture(puff);
+  if(puff>0.05) g+=puffTufts(puff);
+  if(useSpread) g+=spreadWing(wangle,false,spread);
+  else g+=foldedWing(droop);
+
+  const bx=26, by=-102;
+  const cx=(bx+hx)/2 - 6, cy=(by+hy)/2 + 4;
+  g+=`<path d="M${bx} ${by} Q${f(cx)} ${f(cy)} ${f(hx)} ${f(hy)}" stroke="${v.colors.coatDark}" stroke-width="26" fill="none" stroke-linecap="round"/>`;
+  g+=`<path d="M${bx} ${by} Q${f(cx)} ${f(cy)} ${f(hx)} ${f(hy)}" stroke="${v.colors.neck}" stroke-width="20" fill="none" stroke-linecap="round"/>`;
+  g+=`<path d="M${bx+4} ${by-4} Q${f(cx+4)} ${f(cy-2)} ${f(hx+2)} ${f(hy-5)}" stroke="${v.colors.sheenB}" stroke-width="2" fill="none" opacity=".35"/>`;
+  for(let i=1;i<=3;i++){
+    const t=i/4, u=1-t;
+    const px=u*u*bx+2*u*t*cx+t*t*hx, py=u*u*by+2*u*t*cy+t*t*hy;
+    g+=`<path d="M${f(px-4)} ${f(py)} q4 4 8 0" stroke="${v.colors.scallop}" stroke-width="1.3" fill="none" opacity=".55"/>`;
+  }
+
+  const headMode = mode==='threequarter'?'threequarter':'profile';
+  g+=`<g transform="translate(${f(hx)},${f(hy)}) rotate(${f(hrot)}) scale(${flip?-1:1},1)">${headShape(headMode,h.eye||'open',P.beakOpen||0)}</g>`;
+
+  if(P.cheese){
+    const tipL = headMode==='threequarter'
+      ? [v.headR*0.16+0.62*v.beakLen, v.headR*0.16+0.62*2]
+      : [v.headR*0.58+v.beakLen, 3.5];
+    const tip=headPoint(hx,hy,hrot,flip,tipL[0],tipL[1]);
+    const crot=(P.cheeseRot??-8)+(P.cheeseWobble||0);
+    const off=(flip?-1:1)*15;
+    g+=`<g transform="translate(${f(tip[0]+off)},${f(tip[1]+6+(P.cheeseDy||0))}) rotate(${f(crot)}) scale(.78)">${cheeseSvg()}</g>`;
+  }
+
+  g+=legSvg(false,footY,grip);
+
+  const squash=P.squash||0;
+  return shadow+`<g transform="translate(0,${f(dy)}) rotate(${f(P.bodyRot||0)}) scale(1,${f(1-squash*0.20)})">${g}</g>`;
+}
+
+/* ===================== SHEET HELPERS ===================== */
+function branchLine(w,ground,dip){
+  const d=dip||0;
+  const ctrl=ground+d*2;
+  let s=`<path d="M8 ${ground} Q${w/2} ${ctrl} ${w-8} ${ground}" stroke="#2a1e13" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  s+=`<path d="M8 ${ground} Q${w/2} ${ctrl} ${w-8} ${ground}" stroke="#5a4128" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".85"/>`;
+  s+=`<path d="M8 ${ground} Q${w/2} ${ctrl} ${w-8} ${ground}" stroke="#0e0a06" stroke-width="1.4" fill="none" opacity=".5"/>`;
+  for(let i=0;i<4;i++){
+    const x=24+i*(w-48)/3, y=ground+d*Math.sin(Math.PI*(i/3));
+    s+=`<ellipse cx="${f(x)}" cy="${f(y-3)}" rx="${f(7+(i%2)*4)}" ry="3" fill="#3f5f35" opacity=".7"/>`;
+  }
+  return s;
+}
+function cellSvg(pose,o){
+  const w=(o&&o.w)||270, h=(o&&o.h)||300, ground=(o&&o.ground)||195;
+  const dip=pose.branchDip||0;
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+    ${branchLine(w,ground,dip)}
+    <g transform="translate(${w/2},${ground+dip}) scale(${SCALE})">${drawCrow(pose)}</g>
+  </svg>`;
+}
+function multiSvg(poses,labels,o){
+  const w=o.w, h=o.h||300, ground=o.ground||195, spacing=o.spacing||190, startX=o.startX||95;
+  let inner=branchLine(w,ground,0);
+  poses.forEach((p,i)=>{
+    const cx=startX+i*spacing;
+    const dip=p.branchDip||0;
+    inner+=`<g transform="translate(${cx},${ground+dip}) scale(${SCALE})">${drawCrow(p)}</g>`;
+    inner+=`<text x="${cx}" y="${h-9}" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#5a5245">${labels[i]}</text>`;
+  });
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${inner}</svg>`;
+}
+function cell(title,sub,svg){
+  return `<div class="cell"><div class="clabel">${title}${sub?`<span>${sub}</span>`:''}</div>${svg}</div>`;
+}
+
+/* ===================== POSES ===================== */
+const POSES={
+  flyUp:{dy:-46,bodyRot:-3,footY:-14,grip:0.2,wing:{spread:1,angle:54},tailRot:5,tailFan:0.32,head:{rot:-2},cheese:true,cheeseRot:-8},
+  flyDown:{dy:-46,bodyRot:-2,footY:-14,grip:0.2,wing:{spread:1,angle:-40},tailRot:8,tailFan:0.32,head:{rot:1},cheese:true,cheeseRot:-8},
+  flyGlide:{dy:-44,bodyRot:-1,footY:-14,grip:0.2,wing:{spread:1,angle:6},tailRot:3,tailFan:0.42,head:{rot:0},cheese:true,cheeseRot:-8},
+  landReach:{dy:-22,bodyRot:0,footY:22,grip:0.2,wing:{spread:0.85,angle:32},tailRot:-10,tailFan:0.3,head:{rot:3},cheese:true,cheeseRot:-8,branchDip:5},
+  landSquash:{dy:0,bodyRot:0,squash:0.22,footY:0,grip:1,wing:{spread:0.2,angle:10},tailRot:-20,tailFan:0.22,head:{rot:2,dy:4},cheese:true,cheeseRot:-8,branchDip:8},
+  perch:{dy:0,bodyRot:-10,footY:0,grip:1,wing:{spread:0,angle:0},tailRot:-48,tailFan:0.12,head:{rot:-2},cheese:true,cheeseRot:-8},
+  preen:{dy:0,bodyRot:-10,footY:0,grip:1,wing:{spread:0,angle:0},tailRot:-48,tailFan:0.12,head:{mode:'preen',rot:78,eye:'half'},cheese:false},
+  puff1:{dy:0,bodyRot:-10,footY:0,grip:1,wing:{spread:0,angle:0},tailRot:-48,tailFan:0.12,puff:0.55,head:{rot:-4},cheese:false},
+  puff2:{dy:0,bodyRot:-10,footY:0,grip:1,wing:{spread:0,angle:0},tailRot:-48,tailFan:0.12,puff:1.1,head:{rot:-8},cheese:false},
+  caw:{dy:0,bodyRot:-10,footY:0,grip:1,wing:{spread:0,angle:0},tailRot:-44,tailFan:0.18,head:{rot:-6},beakOpen:1.25,cheese:true,cheeseRot:-8,cheeseWobble:16,cheeseDy:3},
+  dejected:{dy:0,bodyRot:-5,footY:0,grip:1,wing:{spread:0,angle:0},tailRot:-50,tailFan:0.08,droop:1,head:{mode:'profile',eye:'half'},cheese:false},
+  blink:{dy:0,bodyRot:-10,footY:0,grip:1,wing:{spread:0,angle:0},tailRot:-48,tailFan:0.12,head:{eye:'closed'},cheese:false}
+};
+const turns=[
+  Object.assign({},POSES.perch,{cheese:false,head:{rot:0}}),
+  Object.assign({},POSES.perch,{cheese:false,head:{mode:'threequarter',rot:-2}}),
+  Object.assign({},POSES.perch,{cheese:false,head:{mode:'down',rot:24}}),
+  Object.assign({},POSES.perch,{cheese:false,head:{mode:'back',rot:-8}})
+];
+const fans=[
+  Object.assign({},POSES.perch,{cheese:false,tailFan:0.05}),
+  Object.assign({},POSES.perch,{cheese:false,tailFan:0.55}),
+  Object.assign({},POSES.perch,{cheese:false,tailFan:1.0})
+];
+
+/* ===================== BUILD SHEET ===================== */
+function buildSheet(){
+  const cells=[];
+  cells.push(cell('FLY — WINGS UP','cheese in beak',cellSvg(POSES.flyUp)));
+  cells.push(cell('FLY — WINGS DOWN','cheese in beak',cellSvg(POSES.flyDown)));
+  cells.push(cell('FLY — GLIDE','cheese in beak',cellSvg(POSES.flyGlide)));
+  cells.push(cell('LAND — TALONS REACH','branch flex',cellSvg(POSES.landReach)));
+  cells.push(cell('LAND — SQUASH / GRIP','branch flex',cellSvg(POSES.landSquash)));
+  cells.push(cell('PERCH PROUD','cheese held',cellSvg(POSES.perch)));
+  cells.push(cell('PREEN','cheese omitted for pose read',cellSvg(POSES.preen)));
+  cells.push(cell('CHEST PUFF 1','action pose · slight',cellSvg(POSES.puff1)));
+  cells.push(cell('CHEST PUFF 2','action pose · full',cellSvg(POSES.puff2)));
+  cells.push(cell('CAW','beak open · cheese wobble',cellSvg(POSES.caw)));
+  cells.push(cell('DEJECTED DROOP','head low · wings slumped',cellSvg(POSES.dejected)));
+  cells.push(cell('HEAD TURNS — 4 STILLS','profile → three-quarter → looking down at fox → looking back',
+    multiSvg(turns,['PROFILE','THREE-QUARTER','LOOKING DOWN','LOOKING BACK'],{w:760,spacing:190,startX:95})));
+  cells.push(cell('TAIL FAN — 3 STILLS','closed → half-fan → full-fan',
+    multiSvg(fans,['CLOSED','HALF-FAN','FULL-FAN'],{w:570,spacing:190,startX:95})));
+  cells.push(cell('BLINK','eye closed',cellSvg(POSES.blink)));
+
+  const params=`<b>PARTS (reusable):</b> bodyPath(puff)/bodyTexture · foldedWing(droop)/spreadWing(angle,far,spread) · tailSvg(tailRot,tailFan) · beakSvg(open) · legSvg(far,footY,grip) · headShape(mode,eye,open) · eyeSvg(state) · cheeseSvg · drawCrow(pose)<br>
+  <b>BODY:</b> torso ${144}×${70} teardrop · headR ${C.headR} · beak ${C.beakLen}×${C.beakDepth} · eyeR ${C.eyeR} · tailLen ${C.tailLen} · wingLen ${C.wingLen} · neck base (26,−102) to head (${C.headX},${C.headY}) · default puff 0 · bodyRot −10 perched<br>
+  coat<span class="swatch" style="background:${C.colors.coat}"></span>${C.colors.coat} · wing<span class="swatch" style="background:${C.colors.wing}"></span>${C.colors.wing} · sheen<span class="swatch" style="background:${C.colors.sheenA}"></span>${C.colors.sheenA} / <span class="swatch" style="background:${C.colors.sheenB}"></span>${C.colors.sheenB} · beak<span class="swatch" style="background:${C.colors.beak}"></span>${C.colors.beak} · eye<span class="swatch" style="background:${C.colors.eye}"></span>${C.colors.eye}`;
+  return `<section class="var">
+    <div class="vhead"><span class="letter">A</span><h2>A SLEEK — SLIM REBUILD</h2><p class="vnote">teardrop torso 144×70 · long neck · small head · long sharp beak · long tail 176 · no default chest fluff</p></div>
+    <div class="poses">${cells.join('')}</div>
+    <div class="params">${params}</div>
+  </section>`;
+}
+document.getElementById('sheet').innerHTML=buildSheet();
+</script>
+</body>
+</html>

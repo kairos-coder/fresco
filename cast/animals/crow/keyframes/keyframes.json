@@ -1,0 +1,426 @@
+{
+ "fly-up": {
+  "source_file": "1000007936_19_354u.jpg",
+  "pose": "FLY-UP wings raised",
+  "size": [
+   1152,
+   2048
+  ],
+  "crow_bbox_frac": [
+   0.0,
+   0.0,
+   0.997,
+   0.922
+  ],
+  "crow_w_over_h": 0.608,
+  "crow_coverage": 0.429,
+  "cheese_bbox_frac": [
+   0.795,
+   0.381,
+   0.892,
+   0.436
+  ],
+  "cheese_center_frac": [
+   0.844,
+   0.408
+  ],
+  "crow_palette": [
+   {
+    "hex": "#222329",
+    "share": 0.236
+   },
+   {
+    "hex": "#0d0e13",
+    "share": 0.211
+   },
+   {
+    "hex": "#2c2e35",
+    "share": 0.164
+   },
+   {
+    "hex": "#414248",
+    "share": 0.141
+   },
+   {
+    "hex": "#35363c",
+    "share": 0.132
+   },
+   {
+    "hex": "#53545a",
+    "share": 0.115
+   }
+  ],
+  "note": "mask lum<105 & B-R>=2, largest component, 288x512 working size; trees/branch may leak into crow component on perch frames"
+ },
+ "fly-down": {
+  "source_file": "1000007937_18_depm.jpg",
+  "pose": "FLY-DOWN downstroke",
+  "size": [
+   1152,
+   2048
+  ],
+  "crow_bbox_frac": [
+   0.0,
+   0.0,
+   0.997,
+   0.914
+  ],
+  "crow_w_over_h": 0.613,
+  "crow_coverage": 0.45,
+  "cheese_bbox_frac": [
+   0.795,
+   0.359,
+   0.896,
+   0.414
+  ],
+  "cheese_center_frac": [
+   0.845,
+   0.387
+  ],
+  "crow_palette": [
+   {
+    "hex": "#21232a",
+    "share": 0.231
+   },
+   {
+    "hex": "#0e0f15",
+    "share": 0.218
+   },
+   {
+    "hex": "#2b2e36",
+    "share": 0.161
+   },
+   {
+    "hex": "#57585f",
+    "share": 0.132
+   },
+   {
+    "hex": "#42444b",
+    "share": 0.132
+   },
+   {
+    "hex": "#35363d",
+    "share": 0.126
+   }
+  ],
+  "note": "mask lum<105 & B-R>=2, largest component, 288x512 working size; trees/branch may leak into crow component on perch frames"
+ },
+ "landing": {
+  "source_file": "1000007938_17_tni3.jpg",
+  "pose": "LANDING talons reach",
+  "size": [
+   1152,
+   2048
+  ],
+  "crow_bbox_frac": [
+   0.0,
+   0.0,
+   0.997,
+   0.879
+  ],
+  "crow_w_over_h": 0.638,
+  "crow_coverage": 0.477,
+  "cheese_bbox_frac": [
+   0.764,
+   0.533,
+   0.875,
+   0.594
+  ],
+  "cheese_center_frac": [
+   0.819,
+   0.563
+  ],
+  "crow_palette": [
+   {
+    "hex": "#20232b",
+    "share": 0.238
+   },
+   {
+    "hex": "#0c0e14",
+    "share": 0.225
+   },
+   {
+    "hex": "#2c3039",
+    "share": 0.155
+   },
+   {
+    "hex": "#454850",
+    "share": 0.137
+   },
+   {
+    "hex": "#383a41",
+    "share": 0.124
+   },
+   {
+    "hex": "#5a5c63",
+    "share": 0.122
+   }
+  ],
+  "note": "mask lum<105 & B-R>=2, largest component, 288x512 working size; trees/branch may leak into crow component on perch frames"
+ },
+ "perch-holds": {
+  "source_file": "1000007940_16_u3xj.jpg",
+  "pose": "PERCH-HOLDS cheese",
+  "size": [
+   1152,
+   2048
+  ],
+  "crow_bbox_frac": [
+   0.0,
+   0.0,
+   0.997,
+   0.881
+  ],
+  "crow_w_over_h": 0.636,
+  "crow_coverage": 0.422,
+  "cheese_bbox_frac": [
+   0.729,
+   0.332,
+   0.851,
+   0.395
+  ],
+  "cheese_center_frac": [
+   0.79,
+   0.363
+  ],
+  "crow_palette": [
+   {
+    "hex": "#090b11",
+    "share": 0.206
+   },
+   {
+    "hex": "#2e333d",
+    "share": 0.196
+   },
+   {
+    "hex": "#3f444e",
+    "share": 0.164
+   },
+   {
+    "hex": "#20252f",
+    "share": 0.158
+   },
+   {
+    "hex": "#171b24",
+    "share": 0.156
+   },
+   {
+    "hex": "#545862",
+    "share": 0.119
+   }
+  ],
+  "note": "mask lum<105 & B-R>=2, largest component, 288x512 working size; trees/branch may leak into crow component on perch frames"
+ },
+ "preen": {
+  "source_file": "1000007941_15_b0kk.jpg",
+  "pose": "PREEN / EATS head down",
+  "size": [
+   1152,
+   2048
+  ],
+  "crow_bbox_frac": [
+   0.0,
+   0.0,
+   0.997,
+   0.883
+  ],
+  "crow_w_over_h": 0.635,
+  "crow_coverage": 0.416,
+  "cheese_bbox_frac": [
+   0.632,
+   0.436,
+   0.753,
+   0.506
+  ],
+  "cheese_center_frac": [
+   0.693,
+   0.471
+  ],
+  "crow_palette": [
+   {
+    "hex": "#0a0c13",
+    "share": 0.203
+   },
+   {
+    "hex": "#2f343f",
+    "share": 0.197
+   },
+   {
+    "hex": "#404651",
+    "share": 0.164
+   },
+   {
+    "hex": "#22252f",
+    "share": 0.16
+   },
+   {
+    "hex": "#171c27",
+    "share": 0.159
+   },
+   {
+    "hex": "#545862",
+    "share": 0.117
+   }
+  ],
+  "note": "mask lum<105 & B-R>=2, largest component, 288x512 working size; trees/branch may leak into crow component on perch frames"
+ },
+ "caw": {
+  "source_file": "1000007942_14_49iz.jpg",
+  "pose": "CAW head up beak open",
+  "size": [
+   1152,
+   2048
+  ],
+  "crow_bbox_frac": [
+   0.0,
+   0.0,
+   0.997,
+   0.939
+  ],
+  "crow_w_over_h": 0.597,
+  "crow_coverage": 0.495,
+  "cheese_bbox_frac": [
+   0.694,
+   0.283,
+   0.802,
+   0.33
+  ],
+  "cheese_center_frac": [
+   0.748,
+   0.307
+  ],
+  "crow_palette": [
+   {
+    "hex": "#0c0e15",
+    "share": 0.229
+   },
+   {
+    "hex": "#1f242e",
+    "share": 0.224
+   },
+   {
+    "hex": "#2a333d",
+    "share": 0.163
+   },
+   {
+    "hex": "#434956",
+    "share": 0.141
+   },
+   {
+    "hex": "#383c48",
+    "share": 0.125
+   },
+   {
+    "hex": "#555b66",
+    "share": 0.118
+   }
+  ],
+  "note": "mask lum<105 & B-R>=2, largest component, 288x512 working size; trees/branch may leak into crow component on perch frames"
+ },
+ "drops": {
+  "source_file": "1000007943_13_lmi8.jpg",
+  "pose": "DROPS cheese falling",
+  "size": [
+   1152,
+   2048
+  ],
+  "crow_bbox_frac": [
+   0.0,
+   0.0,
+   0.997,
+   0.953
+  ],
+  "crow_w_over_h": 0.588,
+  "crow_coverage": 0.487,
+  "cheese_bbox_frac": [
+   0.712,
+   0.799,
+   0.872,
+   0.877
+  ],
+  "cheese_center_frac": [
+   0.792,
+   0.838
+  ],
+  "crow_palette": [
+   {
+    "hex": "#0c0f16",
+    "share": 0.212
+   },
+   {
+    "hex": "#323944",
+    "share": 0.195
+   },
+   {
+    "hex": "#19212c",
+    "share": 0.158
+   },
+   {
+    "hex": "#252834",
+    "share": 0.158
+   },
+   {
+    "hex": "#434c58",
+    "share": 0.157
+   },
+   {
+    "hex": "#575c68",
+    "share": 0.121
+   }
+  ],
+  "note": "mask lum<105 & B-R>=2, largest component, 288x512 working size; trees/branch may leak into crow component on perch frames"
+ },
+ "template": {
+  "source_file": "1000007935_12_fprz.jpg",
+  "pose": "TEMPLATE perch",
+  "size": [
+   1152,
+   2048
+  ],
+  "crow_bbox_frac": [
+   0.16,
+   0.158,
+   0.795,
+   0.91
+  ],
+  "crow_w_over_h": 0.475,
+  "crow_coverage": 0.176,
+  "cheese_bbox_frac": [
+   0.719,
+   0.211,
+   0.847,
+   0.281
+  ],
+  "cheese_center_frac": [
+   0.783,
+   0.246
+  ],
+  "crow_palette": [
+   {
+    "hex": "#08090f",
+    "share": 0.211
+   },
+   {
+    "hex": "#292a37",
+    "share": 0.191
+   },
+   {
+    "hex": "#1a1c2b",
+    "share": 0.166
+   },
+   {
+    "hex": "#15161c",
+    "share": 0.159
+   },
+   {
+    "hex": "#3a3b49",
+    "share": 0.159
+   },
+   {
+    "hex": "#525362",
+    "share": 0.114
+   }
+  ],
+  "note": "mask lum<105 & B-R>=2, largest component, 288x512 working size; trees/branch may leak into crow component on perch frames"
+ }
+}

@@ -1,0 +1,7 @@
+# Crow refinement brief — next seat pass (stills first, Matthew 2026-12-15)
+Same pass as fox: visual refinement on HTML animal BEFORE animating. No animation, no episode v3 until Matthew picks/markups stills.
+Seat: one at a time (Daedalus incumbent for Fox & Crow unless Matthew reorders). Attach: SCENE-SPEC.md, fox stills sheet as format exemplar, daedalus-fox-crow-v2.html crow() helpers, frames 2/10/45/55.
+Deliver ONE self-contained HTML stills sheet, 4 variants labelled A-D: A Sleek (glossy, sharp beak), B Stocky (round, short beak), C Long-beaked (raven-ish), D Plush (fluffy chest, big eye). Consistent scale/ground/branch line, labels, reusable crow(opts) helper with per-variant params.
+Poses per variant: fly (wings up / down / glide, cheese in beak), land (talons reach, squash, branch flex), perch proud (cheese held), preen, chest puff x2 stages, caw (beak open, cheese wobble), dejected droop, head turns (profile / three-quarter / looking down at fox / looking back), tail fan x3, blink.
+Detail pack: feather scallops, wing finger feathers, iridescent sheen strokes, talon grip on bark, eye highlight. Big silhouette, readable muted at phone width, no empty bands.
+Stop after stills. Matthew picks variant / mixes parts (fox precedent: A body + D tail) -> pass 2 stills -> approve -> only then animate Fox & Crow v3 with approved fox (A+D tail) + crow, dense sequential narration no overlap.

@@ -1,0 +1,318 @@
+{
+ "source": "meta-template-crow.jpg",
+ "orig_size": [
+  1152,
+  2048
+ ],
+ "working_size": [
+  576,
+  1024
+ ],
+ "roi_working": [
+  74,
+  143,
+  518,
+  1018
+ ],
+ "threshold": "crow: lum<105 and (B-R)>=2 and B>=G-2, anatomical ROI caps, close5, keep largest+head/tail-box comps>=120px ; cheese: R>115,G>80,B<140,R-B>50",
+ "crow": {
+  "components": 71,
+  "largest": 87903,
+  "second": 926,
+  "kept_components": [
+   {
+    "px": 87903,
+    "bbox_orig": [
+     208,
+     324,
+     930,
+     1880
+    ]
+   },
+   {
+    "px": 886,
+    "bbox_orig": [
+     398,
+     1944,
+     494,
+     2034
+    ]
+   },
+   {
+    "px": 154,
+    "bbox_orig": [
+     496,
+     1270,
+     530,
+     1294
+    ]
+   }
+  ],
+  "holes_filled_px": 2300,
+  "final_px": 91243
+ },
+ "cheese": {
+  "components": 3,
+  "largest": 4321,
+  "second": 41,
+  "kept_components": [
+   {
+    "px": 4321,
+    "bbox_orig": [
+     826,
+     432,
+     982,
+     580
+    ]
+   }
+  ],
+  "holes_filled_px": 0,
+  "final_px": 4321
+ },
+ "crow_bbox_working": [
+  104,
+  162,
+  465,
+  1017
+ ],
+ "crow_bbox_orig": [
+  208,
+  324,
+  930,
+  2034
+ ],
+ "cheese_bbox_orig": [
+  826,
+  432,
+  982,
+  580
+ ],
+ "crow_bbox_w_h_orig": [
+  724,
+  1712
+ ],
+ "crow_w_over_h": 0.423,
+ "contour_points_raw": 3318,
+ "contour_points_simplified": 307,
+ "contour_loops": 3,
+ "cheese_contour_points_simplified": 29,
+ "palette": [
+  {
+   "hex": "#3b3c50",
+   "rgb": [
+    59,
+    60,
+    80
+   ],
+   "share": 0.1011
+  },
+  {
+   "hex": "#0a0b12",
+   "rgb": [
+    10,
+    11,
+    18
+   ],
+   "share": 0.091
+  },
+  {
+   "hex": "#05060b",
+   "rgb": [
+    5,
+    6,
+    11
+   ],
+   "share": 0.091
+  },
+  {
+   "hex": "#1b1e2a",
+   "rgb": [
+    27,
+    30,
+    42
+   ],
+   "share": 0.0901
+  },
+  {
+   "hex": "#030407",
+   "rgb": [
+    3,
+    4,
+    7
+   ],
+   "share": 0.0899
+  },
+  {
+   "hex": "#2c2c3d",
+   "rgb": [
+    44,
+    44,
+    61
+   ],
+   "share": 0.0875
+  },
+  {
+   "hex": "#010106",
+   "rgb": [
+    1,
+    1,
+    6
+   ],
+   "share": 0.0834
+  },
+  {
+   "hex": "#151520",
+   "rgb": [
+    21,
+    21,
+    32
+   ],
+   "share": 0.0827
+  },
+  {
+   "hex": "#54546c",
+   "rgb": [
+    84,
+    84,
+    108
+   ],
+   "share": 0.081
+  },
+  {
+   "hex": "#232534",
+   "rgb": [
+    35,
+    37,
+    52
+   ],
+   "share": 0.076
+  },
+  {
+   "hex": "#0f111a",
+   "rgb": [
+    15,
+    17,
+    26
+   ],
+   "share": 0.0727
+  },
+  {
+   "hex": "#7e7c93",
+   "rgb": [
+    126,
+    124,
+    147
+   ],
+   "share": 0.0535
+  }
+ ],
+ "pixel_map": {
+  "w": 72,
+  "h": 159,
+  "palette": [
+   "#030405",
+   "#07080b",
+   "#0d0e13",
+   "#13141c",
+   "#191b26",
+   "#212333",
+   "#303143",
+   "#44445b",
+   "#69677c",
+   "#c99a3e"
+  ],
+  "filled_cells": 3396
+ },
+ "row_widths": [
+  {
+   "y_frac": 0.05,
+   "y_orig": 408,
+   "width_orig_px": 288,
+   "x_span_orig": [
+    596,
+    882
+   ]
+  },
+  {
+   "y_frac": 0.15,
+   "y_orig": 580,
+   "width_orig_px": 262,
+   "x_span_orig": [
+    496,
+    756
+   ]
+  },
+  {
+   "y_frac": 0.25,
+   "y_orig": 750,
+   "width_orig_px": 388,
+   "x_span_orig": [
+    370,
+    756
+   ]
+  },
+  {
+   "y_frac": 0.35,
+   "y_orig": 922,
+   "width_orig_px": 408,
+   "x_span_orig": [
+    328,
+    734
+   ]
+  },
+  {
+   "y_frac": 0.45,
+   "y_orig": 1092,
+   "width_orig_px": 308,
+   "x_span_orig": [
+    284,
+    590
+   ]
+  },
+  {
+   "y_frac": 0.55,
+   "y_orig": 1264,
+   "width_orig_px": 206,
+   "x_span_orig": [
+    274,
+    478
+   ]
+  },
+  {
+   "y_frac": 0.65,
+   "y_orig": 1434,
+   "width_orig_px": 118,
+   "x_span_orig": [
+    356,
+    472
+   ]
+  },
+  {
+   "y_frac": 0.75,
+   "y_orig": 1606,
+   "width_orig_px": 114,
+   "x_span_orig": [
+    352,
+    464
+   ]
+  },
+  {
+   "y_frac": 0.85,
+   "y_orig": 1776,
+   "width_orig_px": 110,
+   "x_span_orig": [
+    386,
+    494
+   ]
+  },
+  {
+   "y_frac": 0.95,
+   "y_orig": 1948,
+   "width_orig_px": 6,
+   "x_span_orig": [
+    448,
+    452
+   ]
+  }
+ ]
+}

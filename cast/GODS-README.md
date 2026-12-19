@@ -1,0 +1,88 @@
+# Gods cast — sliced 2026-12-16, Hestia+Zeus+Hera+Poseidon+Hermes+Demeter+Hephaestus+Dionysus+new Artemis+Hades+chthonic (Nemesis/Moros/Eris/Hypnos/Charon/Thanatos/Hecate/Melinoe/Zagreus/Nyx/Persephone/Erinyes)+Aphrodite roses+Hades cast+Hades axe spin+mythical beasts+Hades walk v2+liminal NPCs (Prometheus/Phaethon/Icarus/Pegasus/Orpheus) + hero states (Hades victory/hurt, Hestia axe swing) + Moirae (Clotho/Lachesis/Atropos/trio) + Hippocrates/Euclid/Aristotle/Plato/Socrates/Homer/Virgil/Bellerophon added 2026-12-17 — liminal cast complete, zero cloaked placeholders
+
+- **athena-thrust** (Athena spear thrust) — `1000007993_10_154k.jpg` · 8 frames · clean; frames 5-6 near-duplicate thrust hold
+- **athena-walk** (Athena walk) — `1000007992_11_zpyq.jpg` · 8 frames · skirt turns blue frames 6-7 (source drift)
+- **ares-attack** (Ares sword attack) — `1000007995_0_xy66.jpg` · 8 frames · slash arc + sparks frames 5-6
+- **ares-walk** (Ares walk) — `1000007994_9_6i2o.jpg` · 8 frames · clean
+- **artemis-bowrun** (Artemis bow run) — `1000007996_1_pbmc.jpg` · 8 frames · long hair, gold bow; identity vs Apollo to confirm
+- **apollo-walk** (Apollo walk (gold laurel, no bow)) — `1000007997_2_lpyr.jpg` · 8 frames · duplicate-ish of apollo-walk-green, laurel/hair drift
+- **apollo-bowwalk** (Apollo bow walk (gold laurel)) — `1000007998_5_3cqg.jpg` · 8 frames · same walk cycle as apollo-walk + bow
+- **apollo-shoot** (Apollo shoot (green laurel)) — `1000008003_6_d0hp.jpg` · 8 frames · arrow release frame 6; quiver appears/disappears
+- **apollo-walk-green** (Apollo walk (green laurel)) — `1000008001_7_xlne.jpg` · 8 frames · duplicate-ish of apollo-walk, laurel/hair drift
+- **apollo-lyre** (Apollo lyre (green laurel)) — `1000008002_8_gsg1.jpg` · 8 frames · bow+quiver on back
+- **aphrodite-walk** (Aphrodite walk) — `1000007999_3_d6dh.jpg` · 8 frames · last frame front-facing (kept, reads as turn-to-camera)
+- **chariot-goddess** (Chariot goddess) — `1000008000_4_s8va.jpg` · 8 frames · gold chariot, black horse; extra/missing wheel some frames (source)
+- **hestia-walk** (Hestia hearth walk) — `1000008060_15_m0rr.webp` · 8 frames · lamp cupped both hands, veil, undyed wool; clean
+- **hestia-tend** (Hestia tend the flame) — `1000008061_14_fovx.webp` · 8 frames · kneel, shield flame, rise, lamp raised; frame order jumps kneel again at 5 (source)
+- **zeus-walk** (Zeus walk) — `1000008063_13_10t5.webp` · 8 frames · blue himation gold trim, grey beard; clean
+- **zeus-bolt** (Zeus raise/hurl (bolt separate prop)) — `1000008064_12_8luc.webp` · 8 frames · raise overhead, hurl forward, recover; no bolt in hand per pack law
+- **hera-walk** (Hera walk) — `1000008065_17_gqrm.webp` · 8 frames · blue dress, peacock-eye hem, crown diadem, long veil; clean
+- **hera-decree** (Hera decree) — `1000008066_16_4wgo.webp` · 8 frames · lotus sceptre raised then pointed in command; sceptre absent frame 0 (source)
+- **poseidon-walk** (Poseidon walk) — `1000008067_18_ed67.webp` · 8 frames · seaweed-dark beard/hair, fishing net over shoulder, trident carried low; clean
+- **poseidon-strike** (Poseidon strike the ground) — `1000008068_19_hh9v.webp` · 8 frames · trident raised overhead, driven point-first to ground, wrenched free; clean
+- **hermes-caduceus** (Hermes caduceus sweep) — `1000008073_21_tmb5.webp` · 8 frames · winged hat/sandals, red cloak, teal tunic; raise caduceus overhead, sweep down, recover; clean
+- **hermes-axe** (Hermes golden axe) — `1000008072_23_l3io.webp` · 8 frames · same Hermes with double-headed golden axe; raise overhead, chop down, recover; clean
+- **demeter-walk** (Demeter walk) — `1000008071_22_pbbw.webp` · 8 frames · wheat sheaf on shoulder, wheat-ear wreath, earth-toned dress; clean
+- **demeter-scatter** (Demeter scatter seed) — `1000008084_24_zuhc.webp` · 8 frames · orange dress, sheaf in arm, seed scattered in arc; speckled bg, rembg cut
+- **hephaestus-hammer** (Hephaestus hammer strike) — `1000008083_25_rghl.webp` · 8 frames · leather apron, sledge raised overhead, brought down hard; speckled bg, rembg cut
+- **hephaestus-walk** (Hephaestus walk) — `1000008082_26_99jm.webp` · 8 frames · limping stride, hammer on shoulder, apron; speckled bg, rembg cut
+- **dionysus-cup** (Dionysus raise the cup) — `1000008081_27_daan.webp` · 8 frames · purple robe, leopard skin, ivy wreath, cup raised high; speckled bg, rembg cut
+- **artemis-walk** (Artemis walk (new)) — `1000008080_28_yvq4.webp` · 8 frames · green hunting dress, silver bow lowered, quiver, braid; speckled bg, rembg cut
+- **dionysus-thyrsus** (Dionysus thyrsus sway) — `1000008077_29_9oja.webp` · 8 frames · purple robe, leopard skin, pinecone thyrsus swept in dance; speckled bg, rembg cut
+- **artemis-loose** (Artemis loose (new)) — `1000008078_30_dqe4.webp` · 8 frames · green hunting dress, draw to cheek, loose, reach to quiver; speckled bg, rembg cut
+- **hades-axe-walk** (Hades golden-axe walk) — `1000008075_33_wm7r.webp` · 8 frames · iron crown, black-purple robe, red-black cape streaming, double-headed golden axe carried low; speckled bg, isnet brightened cut (u2net eats dark robe)
+- **hades-axe-swing** (Hades golden-axe swing) — `1000008076_34_z9sn.webp` · 8 frames · same Hades, axe raised overhead two-handed, chopped down, recovered; speckled bg, isnet brightened cut
+- **nemesis-sword** (Nemesis sword and scales) — `1000008109_37_8j4a.webp` · 8 frames · white dress, red sash/cape, sword raised then scales held out; solid black bg, isnet brightened cut
+- **nemesis-scales** (Nemesis walk and scales) — `1000008108_38_3e2w.webp` · 8 frames · same Nemesis walking, sword low, scales extended frames 6-7; solid black bg, isnet brightened cut
+- **moros-doom** (Moros doom) — `1000008107_39_nxcy.webp` · 8 frames · hooded black shroud, gaunt arms, hand extended in doom frames 6-7; solid black bg, isnet brightened cut
+- **eris-apple** (Eris golden apple) — `1000008106_40_qgj1.webp` · 8 frames · dark wings/hair, torn red-black dress, glowing golden apple offered frames 6-7; solid black bg, isnet brightened cut
+- **eris-offer** (Eris offer the apple) — `1000008105_41_ijdf.webp` · 8 frames · same Eris, apple dimmer in open palm frames 6-7; solid black bg, isnet brightened cut
+- **hypnos-poppy** (Hypnos poppies) — `1000008104_42_s6ma.webp` · 8 frames · temple wings, poppies in hair, blue-black robe, scattering seeds frames 6-7; solid black bg, isnet brightened cut
+- **charon-ferry** (Charon the ferryman) — `1000008111_44_kt8y.webp` · 8 frames · gaunt bearded ferryman poling his boat, glowing eyes, open hand for the coin frames 6-7; boat baked in (source); solid black bg, isnet brightened cut
+- **hypnos-drift** (Hypnos drift) — `1000008103_43_j62t.webp` · 8 frames · same Hypnos dimmer, poppy low, seeds scattered frames 6-7; solid black bg, isnet brightened cut
+- **thanatos-sword** (Thanatos sword) — `1000008114_5_q417.webp` · 8 frames · black wings, black himation, long sword carried low then planted point-down frames 6-7; solid black bg, luminance-alpha cut (isnet ate dark veil/cape)
+- **hecate-torches** (Hecate torches) — `1000008115_4_klln.webp` · 8 frames · twin torches low, iron key at belt, one torch raised high frame 7; solid black bg, luminance-alpha cut (isnet ate dark veil/cape)
+- **melinoe-nightmare** (Melinoe nightmare) — `1000008116_3_ei2x.webp` · 8 frames · half pale half dark, saffron-orange dress/veil streaming, arm raised frames 6-7; solid black bg, luminance-alpha cut (isnet ate dark veil/cape)
+- **zagreus-pomegranate** (Zagreus pomegranate) — `1000008117_2_zwhx.webp` · 8 frames · small horns, black-red cape streaming, halved pomegranate offered/raised frames 6-7; solid black bg, luminance-alpha cut (isnet ate dark veil/cape)
+- **nyx-veil** (Nyx veil) — `1000008118_1_bkcu.webp` · 8 frames · star-speckled black veil/hair streaming, arm raised to night frame 7; solid black bg, luminance-alpha cut (isnet ate dark veil/cape)
+- **aphrodite-roses** (Aphrodite scatter roses) — `1000008121_6_023e.webp` · 8 frames · rose crown, pink-gold dress, petals scattered from open hand frames 2-7; solid black bg, flood-fill cut, right-edge neighbour bleed cleared
+- **persephone-pomegranate** (Persephone pomegranate) — `1000008120_7_fwpn.webp` · 8 frames · pomegranate crown, black-red dress streaming, halved pomegranate offered/raised frames 2-7; solid black bg, luminance-alpha cut
+- **erinyes-whip** (Erinyes whip) — `1000008119_8_fl7d.webp` · 8 frames · snake hair, black-red dress, torch low in left hand, whip raised and cracked frames 2-7; solid black bg, luminance-alpha cut
+- **hades-cast** (Hades cast (Gate of the Dead)) — `935262961_1176266084851358_6174986852303028335_n.webp` · 8 frames · iron crown, purple robe, red-black cape streaming, golden axe low in left hand, free right hand raised in cast frames 2-6 then lowered; solid black bg, luminance-alpha cut; wired as Hades special in Pugna Olympi
+- **hades-axe-spin** (Hades axe spin (combo finisher)) — `1000008146_0_grgc.webp` · 8 frames · iron crown, purple robe, red-black cape whirling, double-headed golden axe raised, spun through cape whirl frames 2-3, low sweep, recover; solid black bg, luminance-alpha cut; cape/axe touch cell edges (source); wired as every-3rd-Strike finisher in Pugna Olympi
+- **zeus-eagle** (Zeus eagle) — `1000008159_1_inpo.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **chrysomallos-ram** (Chrysomallos the golden ram) — `1000008158_2_toto.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **hera-peacock** (Hera peacock) — `1000008157_3_smyd.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **ares-boar** (Ares boar) — `1000008154_4_5lfg.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **aphrodite-dove** (Aphrodite dove) — `1000008155_5_im9x.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **athena-owl** (Athena owl) — `1000008156_6_6df8.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **apollo-wolf** (Apollo wolf) — `1000008151_7_aheu.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **demeter-serpent** (Demeter winged serpent) — `1000008152_8_giaw.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **hephaestus-bronze-bull** (Hephaestus bronze bull) — `1000008153_9_hes2.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **ceryneian-hind** (Ceryneian Hind) — `1000008150_10_ubpl.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **dionysus-panther** (Dionysus panther) — `1000008149_11_m6od.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **poseidon-ketos** (Poseidon Ketos) — `1000008148_12_k7fg.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **poseidon-hippocamp** (Poseidon hippocamp) — `1000008147_13_0n64.webp` · 8 frames · mythical beast of the Twelve; sliced 2026-12-17
+- **hades-walk-v2** (Hades walk v2) — `1000008160_14_uihg.webp` · 8 frames · iron crown clear, long black hair, black-purple robe, red-black cape billowing behind, double-headed golden axe carried low trailing in right hand, long alternating strides, sandals; solid black bg, luminance-alpha cut, faint ground shadow line stripped; wired as Hades movement sprite in Pugna Olympi (old hades-axe-walk kept as fallback)
+- **prometheus-chained** (Prometheus chained) — `1000008165_15_cxt0.webp` · 8 frames · liminal NPC of the first-ring commons; Meta ignored the cupped-flame idle prompt and gave the torture scene — chained to the rock, strains, eagle dives and tears, slumps; scene sprite (rock+eagle in frame), stationary in Ring 1; solid black bg, flood-fill cut
+- **phaethon-sun** (Phaethon scorched) — `1000008164_16_33go.webp` · 8 frames · liminal NPC, Ring 1 commons; scorched gold-trim tunic, walks, shields eyes looking up, bows head; solid black bg, flood-fill cut, faint ground line stripped
+- **icarus-feather** (Icarus feather) — `1000008163_17_hoxz.webp` · 8 frames · liminal NPC, both commons; white tunic, bare feet, singed hair, walks holding one feather up to the light, lets it fall; solid black bg, flood-fill cut, faint ground line stripped
+- **pegasus** (Pegasus) — `1000008161_18_zsn8.webp` · 8 frames · liminal ambient, Ring 1 commons; white winged horse paws, unfolds great wings, grazes; visits, does not carry anyone up; solid black bg, flood-fill cut, faint ground line stripped
+- **orpheus-lyre** (Orpheus lyre) — `1000008162_19_5cz8.webp` · 8 frames · liminal NPC, both commons; dark green cloak, laurel wreath, walks playing lyre, glances back over shoulder frames 4-5; solid black bg, flood-fill cut, faint ground line stripped
+- **hades-victory** (Hades victory raise) — `1000008182_24_q88q.webp` · 8 frames · iron crown, long black hair, black-purple robe, red-black cape billowing, double-headed golden axe raised overhead and held aloft frames 3-7; solid black bg, luminance-alpha cut; wired as summit/reunion victory pose in Pugna Olympi
+- **hades-hurt** (Hades hurt stagger) — `1000008181_25_lh07.webp` · 8 frames · bearded variant with boots (identity drift vs clean-shaven sandalled house Hades — flagged), iron crown, purple robe, red-black cape, recoils/staggers back frames 2-3 then recovers stance gripping golden axe; solid black bg, luminance-alpha cut; wired as hit flinch in Pugna Olympi
+- **hestia-axe-swing** (Hestia golden axe swing) — `1000008180_26_0pip.webp` · 8 frames · cream and amber robe, dark braid, laurel, hearth flame glowing at chest, double-headed golden axe swung overhead down through follow-through; solid black bg, flood-fill cut; wired as Hestia Strike in Pugna Olympi (finally)
+- **clotho-spindle** (Clotho spins the thread) — `1000008177_27_67g3.webp` · 8 frames · youngest Moira, dark veil and robe, spindle in hand, golden thread drawn out and glowing; solid black bg, luminance-alpha cut; Persephone court phase I
+- **lachesis-measure** (Lachesis measures the thread) — `1000008178_28_rybs.webp` · 8 frames · middle Moira, dark veil and robe, measuring rod, golden thread stretched taut between hands; solid black bg, luminance-alpha cut; Persephone court phase II
+- **atropos-shears** (Atropos raises the shears) — `1000008179_29_85kk.webp` · 8 frames · eldest Moira, aged face, dark veil and robe, great shears raised to the golden thread, cut sparks frame 4; 8-wide strip layout, connected slicing; solid black bg, luminance-alpha cut; Persephone court phase III
+- **moirae-trio** (The Moirae together) — `1000008176_30_hqhx.webp` · 8 frames · Clotho spindle, Lachesis measure, Atropos shears in one procession, golden thread passing sister to sister, shears raised frames 4-6; solid black bg, luminance-alpha cut; reunion tableau scene sprite
+- **hippocrates-herbs** (Hippocrates herb counsel) — `1000008175_31_5kii.webp` · 8 frames · liminal NPC, Descent commons; white beard, white himation, walks holding herb bundle, raises one finger in counsel; solid black bg, flood-fill cut
+- **euclid-circle** (Euclid draws the circle) — `1000008174_32_0drd.webp` · 8 frames · liminal NPC, both commons; slate-blue robe, kneels drawing circle in dust with stick, stands with compass; solid black bg, flood-fill cut
+- **aristotle-lecture** (Aristotle lectures) — `1000008173_33_vkx9.webp` · 8 frames · liminal NPC, Descent commons; russet himation, scroll under arm, walking lecture with open palm; solid black bg, flood-fill cut
+- **plato-forms** (Plato points up) — `1000008172_34_oqno.webp` · 8 frames · liminal NPC, Descent commons; broad shoulders, dark blue himation, walks then points one finger up at the forms; uploaded twice 2026-12-17 (1000008172_34_oqno.webp = 1000008171_35_wfhs.webp, identical md5) — sliced once, not double-counted; solid black bg, flood-fill cut
+- **socrates-question** (Socrates questions) — `1000008170_36_zusa.webp` · 8 frames · liminal NPC, both commons; snub nose, bare feet, plain grey himation, strokes beard, raises one finger in question, shrugs; solid black bg, flood-fill cut
+- **homer-recite** (Homer recites) — `1000008185_37_4waf.webp` · 8 frames · liminal NPC, both commons; blind poet, laurel, staff and lyre, walks reciting with hand raised; solid black bg, flood-fill cut
+- **virgil-guide** (Virgil guides) — `1000008184_38_ax89.webp` · 8 frames · liminal NPC, both commons; purple toga, laurel wreath, scroll in hand, walks then gestures forward guiding; solid black bg, flood-fill cut
+- **bellerophon-bridle** (Bellerophon and the bridle) — `1000008183_39_t21g.webp` · 8 frames · liminal NPC, Ring 1 commons; bronze cuirass and helmet, red cloak, golden bridle and spear, walks looking up for Pegasus; solid black bg, flood-fill cut
+
+Duplicates/drift: Apollo walk exists x3 (gold no-bow, gold bow, green) — same cycle, laurel/hair drift; keep all, pick canonical later. Artemis bow-run identity to confirm vs Apollo. Chariot goddess unnamed (Eos/Selene?). Nyx grid uploaded twice 2026-12-17 (1000008118_1_bkcu.webp = 1000008118_9_y3ch.webp, identical md5) — sliced once as nyx-veil, not double-counted.
