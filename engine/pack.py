@@ -3,14 +3,14 @@
 
 The GitHub connector pushes UTF-8 only (<=2000 files, <=16MiB per snapshot,
 no binary) — the house spr-*.js pattern from Gaia. pack.py writes
-packs/pack-NN.json {path: base64} chunks under 12MiB each plus a manifest
+packs/pack-NN.json {path: base64} chunks under ~2.8MiB each plus a manifest
 with sha256 per file; unpack.py side: `pack.py unpack packs/ .` restores
 the tree byte-identical. Text files push as themselves, never packed.
 """
 import base64, hashlib, json, os, sys
 
 TEXT_EXT = {".md", ".json", ".py", ".html", ".txt", ".ass", ".svg", ".gitignore"}
-CHUNK = 12 * 1024 * 1024
+CHUNK = 2800 * 1024  # connector 413s well under 16MiB; ~2.8MiB chunks proven
 
 def pack(root, outdir):
     os.makedirs(outdir, exist_ok=True)
