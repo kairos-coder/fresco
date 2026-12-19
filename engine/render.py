@@ -43,36 +43,75 @@ def sky(w, h, seed):
               fill=(240, 246, 255, 255))
     return im
 
+def aurora_plate(w, h, seed=7):
+    """Detailed fallback plate: deep indigo gradient + aurora ribbons + stars.
+    Plate-ready: story plate/background_plate asset replaces this when present."""
+    import numpy as np
+    y=np.linspace(0,1,h)[:,None]; x=np.linspace(0,1,w)[None,:]
+    a=np.zeros((h,w,3),dtype=np.float32)
+    a[...,0]=8+14*y+6*x; a[...,1]=10+16*(1-y); a[...,2]=42-18*y+10*x
+    for k,(amp,ph,col) in enumerate([(0.16,0.0,(40,220,170)),(0.11,1.7,(90,160,255)),(0.08,3.4,(170,90,255))]):
+        band=np.exp(-((y-(0.22+0.10*k+amp*np.sin(2*np.pi*(x*1.3)+ph)))**2)/(2*0.045**2))
+        for c in range(3): a[...,c]+=band*(col[c]*0.45)
+    rng=np.random.default_rng(seed)
+    sx=rng.integers(0,w,260); sy=rng.integers(0,int(h*0.75),260)
+    a[sy,sx]=np.maximum(a[sy,sx],[235,240,220])
+    # distant ridge silhouette
+    ridge=(0.82+0.05*np.sin(2*np.pi*x*2.1+1.0))
+    a=np.where((y>ridge)[...,None], a*0.35+np.array([10,12,30]), a)
+    return Image.fromarray(np.clip(a,0,255).astype("uint8"))
+
+def plate_for(w,h,story=None,seed=7):
+    plate=(story or {}).get("plate") or (story or {}).get("background_plate") or os.environ.get("FRESCO_PLATE")
+    if plate:
+        path=plate if os.path.isabs(plate) else os.path.join(ROOT,plate)
+        if os.path.exists(path):
+            im=Image.open(path).convert("RGB")
+            scale=max(w/im.width,h/im.height)
+            im=im.resize((int(im.width*scale)+1,int(im.height*scale)+1),Image.LANCZOS)
+            return im.crop(((im.width-w)//2,(im.height-h)//2,(im.width-w)//2+w,(im.height-h)//2+h))
+    return aurora_plate(w,h,seed)
+
 def dekey(panel, bg):
-    """Green-screen panels: replace dominant green with sky plate."""
-    px, sk = panel.load(), bg.load()
-    out = Image.new("RGB", panel.size); op = out.load()
-    for y in range(panel.height):
-        for x in range(panel.width):
-            r, g, b = px[x, y]; dom = g - max(r, b)
-            if g > 150 and dom > 70:
-                a = min(1.0, (dom-70)/80.0); sr, sg, sb = sk[x, y]
-                g2 = min(g, int((r+b)/2)+30)
-                op[x, y] = (int(r*(1-a)+sr*a), int(g2*(1-a)+sg*a), int(b*(1-a)+sb*a))
-            else:
-                op[x, y] = (r, g, b)
-    return out
+    """Port of pick-a-card v2 key_green: chroma green (or magenta) -> plate,
+    soft alpha edge + despill. No raw chroma survives."""
+    import numpy as np
+    a=np.asarray(panel).astype(np.float32); plate=np.asarray(bg.resize(panel.size)).astype(np.float32)
+    r,g,b=a[...,0],a[...,1],a[...,2]
+    dom_g=g-np.maximum(r,b); dom_m=np.minimum(r,b)-g
+    # alpha 1 = plate. Green key: g dominant; magenta key: r&b dominant over g
+    alpha_g=np.clip((dom_g-28)/70.0,0,1)*np.clip((g-70)/70.0,0,1)
+    alpha_m=np.clip((dom_m-35)/70.0,0,1)*np.clip((np.minimum(r,b)-70)/70.0,0,1)
+    alpha=np.maximum(alpha_g,alpha_m)[...,None]
+    out=a*(1-alpha)+plate*alpha
+    # despill fringe on remaining subject pixels
+    spill=(dom_g>22)&(alpha[...,0]<0.9)
+    out[...,1]=np.where(spill,np.maximum(r,b)+8,out[...,1])
+    spill_m=(dom_m>22)&(alpha[...,0]<0.9)
+    cap=g+18
+    out[...,0]=np.where(spill_m,np.minimum(r,cap),out[...,0])
+    out[...,2]=np.where(spill_m,np.minimum(b,cap),out[...,2])
+    return Image.fromarray(np.clip(out,0,255).astype("uint8"))
 
 def load_panels(story):
     if story.get("panels"):
-        return [Image.open(os.path.join(ROOT, p)).convert("RGB") for p in story["panels"]]
-    im = Image.open(os.path.join(ROOT, story["grid"])).convert("RGB")
-    layout = story.get("layout", "stack4")
-    panels = []
-    if layout == "2x2":
-        pw, ph = im.width//2, im.height//2
-        cells = [(0, 0), (pw, 0), (0, ph), (pw, ph)]
-        crops = [im.crop((x+6, y+6, x+pw-6, y+ph-6)) for x, y in cells]
+        panels=[]
+        for i,p in enumerate(story["panels"]):
+            path=p if os.path.isabs(p) else os.path.join(ROOT,p)
+            panel=Image.open(path).convert("RGB")
+            panels.append(dekey(panel, plate_for(panel.width,panel.height,story,90+i)))
+        return panels
+    im=Image.open(os.path.join(ROOT,story["grid"])).convert("RGB")
+    layout=story.get("layout","stack4"); panels=[]
+    if layout=="2x2":
+        pw,ph=im.width//2,im.height//2
+        cells=[(0,0),(pw,0),(0,ph),(pw,ph)]
+        crops=[im.crop((x+6,y+6,x+pw-6,y+ph-6)) for x,y in cells]
     else:
-        ph = im.height // 4
-        crops = [im.crop((6, i*ph+6, im.width-6, (i+1)*ph-6)) for i in range(4)]
-    for i, panel in enumerate(crops):
-        panels.append(dekey(panel, sky(panel.width, panel.height, 90+i)))
+        ph=im.height//4
+        crops=[im.crop((6,i*ph+6,im.width-6,(i+1)*ph-6)) for i in range(4)]
+    for i,panel in enumerate(crops):
+        panels.append(dekey(panel, plate_for(panel.width,panel.height,story,90+i)))
     return panels
 
 def slide_frame(panel, focal, k, bg):
@@ -134,7 +173,7 @@ def render(story, out):
     panels = load_panels(story)
     panel_of = [min(i, len(panels)-1) for i in range(n)]
     focal = story.get("focal", [0.5]*len(panels))
-    bg = sky(W, H, 7)
+    bg = plate_for(W, H, story, 7)
 
     ainputs, afilt, starts, acc = [], [], [], 0.0
     for i, v in enumerate(voices):
