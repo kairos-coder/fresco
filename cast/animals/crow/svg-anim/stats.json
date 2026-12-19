@@ -1,0 +1,48 @@
+{
+ "background": {
+  "file": "background.svg",
+  "bytes": 228701,
+  "paths": 201
+ },
+ "body": {
+  "file": "body.svg",
+  "bytes": 177162,
+  "paths": 381
+ },
+ "wing": {
+  "file": "wing.svg",
+  "bytes": 119828,
+  "paths": 253
+ },
+ "head": {
+  "file": "head.svg",
+  "bytes": 38913,
+  "paths": 101
+ },
+ "cheese": {
+  "file": "cheese.svg",
+  "bytes": 14551,
+  "paths": 39
+ },
+ "full-perch-holds": {
+  "file": "full-perch-holds.svg",
+  "bytes": 647307,
+  "paths": 967
+ },
+ "full-caw": {
+  "file": "full-caw.svg",
+  "bytes": 650563,
+  "paths": 1011
+ },
+ "full-drops": {
+  "file": "full-drops.svg",
+  "bytes": 665341,
+  "paths": 987
+ },
+ "full-fly-up": {
+  "file": "full-fly-up.svg",
+  "bytes": 644839,
+  "paths": 955
+ },
+ "html_bytes": 581507
+}
